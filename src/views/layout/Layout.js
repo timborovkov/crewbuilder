@@ -7,24 +7,23 @@ import logIn from '../../actions/logIn'
 import FirebaseAuth from '../misc/FirebaseAuth'
 import {
   HeaderFooterWrapper,
-  Header,
   Footer,
 } from '../../styles/layout'
-import {
-  HeaderLink,
-} from '../../styles/links'
+
+import AppBar from '@material-ui/core/AppBar';
+import Toolbar from '@material-ui/core/Toolbar';
+import Typography from '@material-ui/core/Typography';
+
+import { Link } from 'react-router-dom'
 
 const Layout = ({children}) => (
   <HeaderFooterWrapper>
 
-    <Header>
-      <HeaderLink to="/">Crewbuilder</HeaderLink>
-
-      <div style={{float: 'right'}}>
-        <HeaderLink to="/search">
-          <span role="img" aria-label="search">🔎</span>
-        </HeaderLink>
-        {' '}
+    <AppBar position="static">
+      <Toolbar>
+        <Typography variant="h6">
+          <Link to="/">Crewbuilder</Link>
+        </Typography>
         <FirebaseAuth>
           { ({isLoading, error, auth}) => {
             if (isLoading) {
@@ -34,16 +33,17 @@ const Layout = ({children}) => (
               return '⚠️ login error'
             }
             if (auth) {
-              return <HeaderLink to={`/account`}>
+              return <Link to={`/account`}>
                 <span role="img" aria-label="account">👤</span>
-              </HeaderLink>
+              </Link>
             } else {
-              return <button onClick={logIn}>log in</button>
+              return <a color="inherit" onClick={logIn}>Login</a>
             }
           }}
         </FirebaseAuth>
-      </div>
-    </Header>
+        <Link color="inherit" to="/search"><span role="img" aria-label="search">🔎</span></Link>
+      </Toolbar>
+    </AppBar>
 
     {children}
 
