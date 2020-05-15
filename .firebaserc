@@ -1,0 +1,7 @@
+{
+  "projects": {
+    "dev": "crewbuilder-fi",
+    "stage": "PROJECT_ID_GOES_HERE",
+    "live": "PROJECT_ID_GOES_HERE"
+  }
+}
