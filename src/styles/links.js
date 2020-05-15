@@ -12,13 +12,13 @@ const InternalLink = styled(Link)`
     text-decoration: underline;
   }
 `
-const HeaderLink = styled(Link)`
-  color: ${colors.black};
+const HomeLink = styled(Link)`
+  color: ${colors.white};
   text-decoration: none;
   font-size: 1.2rem;
 `
 
 export {
   InternalLink,
-  HeaderLink,
+  HomeLink,
 }
