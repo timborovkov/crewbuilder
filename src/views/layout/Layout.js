@@ -30,6 +30,8 @@ import PeopleIcon from '@material-ui/icons/People';
 import FolderIcon from '@material-ui/icons/Folder';
 import WebIcon from '@material-ui/icons/Web';
 import BusinessCenterIcon from '@material-ui/icons/BusinessCenter';
+import ShareIcon from '@material-ui/icons/Share';
+import ContactMailIcon from '@material-ui/icons/ContactMail';
 
 const drawerWidth = 240;
 
@@ -109,6 +111,14 @@ function Layout(props) {
                   <ListItem button key="My Company" component={Link} to="/">
                     <ListItemIcon><BusinessCenterIcon /></ListItemIcon>
                     <ListItemText primary="My Company" />
+                  </ListItem>
+                  <ListItem button key="Open positions" component={Link} to="/">
+                    <ListItemIcon><ContactMailIcon /></ListItemIcon>
+                    <ListItemText primary="Open positions" />
+                  </ListItem>
+                  <ListItem button key="Promote listings" component={Link} to="/">
+                    <ListItemIcon><ShareIcon /></ListItemIcon>
+                    <ListItemText primary="Promote listings" />
                   </ListItem>
                 </div>
               } else {
