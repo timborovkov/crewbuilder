@@ -1,4 +1,5 @@
 import React from 'react'
+import Firebase from 'firebase/app'
 
 import {
   Page,
@@ -30,7 +31,35 @@ const Home = () => (
               <Button onClick={logIn} variant="contained" color="primary">Log in with Google</Button>
             </div>
           }
-  
+          
+          var userRef = Firebase.firestore().collection("users").doc(auth.uid);
+          userRef.get().then((doc) => {
+              if (doc.exists) {
+                  console.log("Document data:", doc.data());
+              } else {
+                  console.log("No such document!");
+                  userRef.set({
+                      name: auth.displayName,
+                      company: "",
+                      role: "",
+                      phone: "",
+                      email: auth.email,
+                      country: "",
+                      city: "",
+                      zip: "",
+                      address: "",
+                  })
+                  .then(() => {
+                      console.log("Document successfully written!");
+                  })
+                  .catch((error) => {
+                      console.error("Error writing document: ", error);
+                  });
+              }
+          }).catch((error) => {
+              console.log("Error getting document:", error);
+          });
+
           return <div>
             <Grid container spacing={3}>
               <Grid item xs={12}>

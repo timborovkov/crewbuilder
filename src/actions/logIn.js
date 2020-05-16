@@ -13,7 +13,6 @@ const logIn = () => {
   return Firebase.auth()
     .signInWithRedirect(provider)
     .then( result => {
-      console.log(result);
       console.log(`logged in as ${result.user.displayName}`)
     }).catch( error => {
       console.error('could not sign in', error)
