@@ -8,25 +8,28 @@ import {
   Footer,
 } from '../../styles/layout'
 import Button from '@material-ui/core/Button';
-import SearchIcon from '@material-ui/icons/Search';
-import AccountCircle from '@material-ui/icons/AccountCircle';
 import { Link } from 'react-router-dom'
 import PropTypes from 'prop-types';
 import AppBar from '@material-ui/core/AppBar';
 import CssBaseline from '@material-ui/core/CssBaseline';
-import Divider from '@material-ui/core/Divider';
 import Drawer from '@material-ui/core/Drawer';
 import Hidden from '@material-ui/core/Hidden';
-import IconButton from '@material-ui/core/IconButton';
-import InboxIcon from '@material-ui/icons/MoveToInbox';
 import List from '@material-ui/core/List';
 import ListItem from '@material-ui/core/ListItem';
-import ListItemIcon from '@material-ui/core/ListItemIcon';
 import ListItemText from '@material-ui/core/ListItemText';
-import MailIcon from '@material-ui/icons/Mail';
-import MenuIcon from '@material-ui/icons/Menu';
 import Toolbar from '@material-ui/core/Toolbar';
 import { makeStyles, useTheme } from '@material-ui/core/styles';
+
+import AccountCircle from '@material-ui/icons/AccountCircle';
+import ListItemIcon from '@material-ui/core/ListItemIcon';
+import IconButton from '@material-ui/core/IconButton';
+import MenuIcon from '@material-ui/icons/Menu';
+
+import HomeIcon from '@material-ui/icons/Home';
+import PeopleIcon from '@material-ui/icons/People';
+import FolderIcon from '@material-ui/icons/Folder';
+import WebIcon from '@material-ui/icons/Web';
+import BusinessCenterIcon from '@material-ui/icons/BusinessCenter';
 
 const drawerWidth = 240;
 
@@ -76,23 +79,27 @@ function Layout(props) {
   const drawer = (
     <div>
       <div className={classes.toolbar} />
-      <Divider />
       <List>
-        {['Inbox', 'Starred', 'Send email', 'Drafts'].map((text, index) => (
-          <ListItem button key={text}>
-            <ListItemIcon>{index % 2 === 0 ? <InboxIcon /> : <MailIcon />}</ListItemIcon>
-            <ListItemText primary={text} />
-          </ListItem>
-        ))}
-      </List>
-      <Divider />
-      <List>
-        {['All mail', 'Trash', 'Spam'].map((text, index) => (
-          <ListItem button key={text}>
-            <ListItemIcon>{index % 2 === 0 ? <InboxIcon /> : <MailIcon />}</ListItemIcon>
-            <ListItemText primary={text} />
-          </ListItem>
-        ))}
+        <ListItem button key="Home" component={Link} to="/">
+          <ListItemIcon><HomeIcon /></ListItemIcon>
+          <ListItemText primary="Home" />
+        </ListItem>
+        <ListItem button key="Projects" component={Link} to="/">
+          <ListItemIcon><FolderIcon /></ListItemIcon>
+          <ListItemText primary="Projects" />
+        </ListItem>
+        <ListItem button key="Applicants" component={Link} to="/">
+          <ListItemIcon><PeopleIcon /></ListItemIcon>
+          <ListItemText primary="Applicants" />
+        </ListItem>
+        <ListItem button key="Landing page" component={Link} to="/">
+          <ListItemIcon><WebIcon /></ListItemIcon>
+          <ListItemText primary="Landing page" />
+        </ListItem>
+        <ListItem button key="My Company" component={Link} to="/">
+          <ListItemIcon><BusinessCenterIcon /></ListItemIcon>
+          <ListItemText primary="My Company" />
+        </ListItem>
       </List>
     </div>
   );
@@ -128,11 +135,10 @@ function Layout(props) {
                 if (auth) {
                   return <Button color="inherit" to={`/account`} component={Link}><AccountCircle/></Button>
                 } else {
-                  return <a color="inherit" onClick={logIn}><AccountCircle/></a>
+                  return <Button color="inherit" onClick={logIn}><AccountCircle/></Button>
                 }
               }}
             </FirebaseAuth>
-            <Button color="inherit" component={Link} to={"/search"}><SearchIcon /></Button>
           </div>
         </Toolbar>
       </AppBar>
@@ -170,10 +176,10 @@ function Layout(props) {
       <main className={classes.content}>
         <div className={classes.toolbar} />
         {children}
+        <Footer>
+          Copyright © Nyxone Capital Oy {(new Date()).getFullYear()}
+        </Footer>
       </main>
-      <Footer>
-        © {(new Date()).getFullYear()}
-      </Footer>
     </div>
   );
 }

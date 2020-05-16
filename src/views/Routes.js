@@ -4,7 +4,8 @@
 import React from 'react'
 import { Switch, Route } from 'react-router-dom'
 
-import PostList from './posts/PostList'
+import Home from './home/Home'
+
 import PostNew from './posts/PostNew'
 import Search from './search/Search'
 import Account from './account/Account'
@@ -14,7 +15,7 @@ import Error from './misc/Error'
 
 const Routes = () => (
   <Switch>
-    <Route exact path="/" component={PostList} />
+    <Route exact path="/" component={Home} />
     <Route path="/new" component={PostNew} />
     <Route path="/search" component={Search} />
     <Route path="/account" component={Account} />
