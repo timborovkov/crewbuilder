@@ -1,6 +1,9 @@
 const functions = require('firebase-functions')
 const Algolia = require('algoliasearch')
 
+console.log(functions.config());
+
+/*
 const ALGOLIA_APP_ID = functions.config().algolia.app_id
 const ALGOLIA_ADMIN_KEY = functions.config().algolia.admin_key
 let algolia = Algolia(ALGOLIA_APP_ID, ALGOLIA_ADMIN_KEY)
@@ -18,3 +21,4 @@ exports.updatePostInSearchIndex = (change, context) => {
   post.objectID = context.params.postId
   return postIndex.saveObject(post)
 }
+*/
