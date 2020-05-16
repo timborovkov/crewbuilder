@@ -89,7 +89,7 @@ function Layout(props) {
         <FirebaseAuth>
             { ({isLoading, error, auth}) => {
               if (isLoading) {
-                return '...'
+                return ''
               }
               if (error) {
                 return 'login error'
