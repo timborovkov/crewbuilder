@@ -84,22 +84,41 @@ function Layout(props) {
           <ListItemIcon><HomeIcon /></ListItemIcon>
           <ListItemText primary="Home" />
         </ListItem>
-        <ListItem button key="Projects" component={Link} to="/">
-          <ListItemIcon><FolderIcon /></ListItemIcon>
-          <ListItemText primary="Projects" />
-        </ListItem>
-        <ListItem button key="Applicants" component={Link} to="/">
-          <ListItemIcon><PeopleIcon /></ListItemIcon>
-          <ListItemText primary="Applicants" />
-        </ListItem>
-        <ListItem button key="Landing page" component={Link} to="/">
-          <ListItemIcon><WebIcon /></ListItemIcon>
-          <ListItemText primary="Landing page" />
-        </ListItem>
-        <ListItem button key="My Company" component={Link} to="/">
-          <ListItemIcon><BusinessCenterIcon /></ListItemIcon>
-          <ListItemText primary="My Company" />
-        </ListItem>
+        <FirebaseAuth>
+            { ({isLoading, error, auth}) => {
+              if (isLoading) {
+                return '...'
+              }
+              if (error) {
+                return 'login error'
+              }
+              if (auth) {
+                return <div>
+                  <ListItem button key="Projects" component={Link} to="/">
+                    <ListItemIcon><FolderIcon /></ListItemIcon>
+                    <ListItemText primary="Projects" />
+                  </ListItem>
+                  <ListItem button key="Applicants" component={Link} to="/">
+                    <ListItemIcon><PeopleIcon /></ListItemIcon>
+                    <ListItemText primary="Applicants" />
+                  </ListItem>
+                  <ListItem button key="Landing page" component={Link} to="/">
+                    <ListItemIcon><WebIcon /></ListItemIcon>
+                    <ListItemText primary="Landing page" />
+                  </ListItem>
+                  <ListItem button key="My Company" component={Link} to="/">
+                    <ListItemIcon><BusinessCenterIcon /></ListItemIcon>
+                    <ListItemText primary="My Company" />
+                  </ListItem>
+                </div>
+              } else {
+                return <ListItem button key="Login with Google" onClick={logIn}>
+                <ListItemIcon><AccountCircle /></ListItemIcon>
+                <ListItemText primary="Login with Google" />
+              </ListItem>
+              }
+            }}
+        </FirebaseAuth>
       </List>
     </div>
   );
@@ -142,7 +161,7 @@ function Layout(props) {
           </div>
         </Toolbar>
       </AppBar>
-      <nav className={classes.drawer} aria-label="mailbox folders">
+      <nav className={classes.drawer} aria-label="side menu">
         {/* The implementation can be swapped with js to avoid SEO duplication of links. */}
         <Hidden smUp implementation="css">
           <Drawer

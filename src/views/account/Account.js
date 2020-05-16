@@ -25,7 +25,7 @@ const Account = () => (
         if (!auth) {
           return <div>
             <p>Log in to see your account</p>
-            <button onClick={logIn}>Log in</button>
+            <button onClick={logIn}>Log in with Google</button>
           </div>
         }
 

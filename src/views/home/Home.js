@@ -5,6 +5,7 @@ import {
 } from '../../styles/layout'
 
 import Grid from '@material-ui/core/Grid';
+import Button from '@material-ui/core/Button';
 
 import logIn from '../../actions/logIn'
 import FirebaseAuth from '../misc/FirebaseAuth'
@@ -25,8 +26,8 @@ const Home = () => (
   
           if (!auth) {
             return <div>
-              <p>Log in to see your account</p>
-              <button onClick={logIn}>Log in</button>
+              <h2>Log in or create new account</h2>
+              <Button onClick={logIn} variant="contained" color="primary">Log in with Google</Button>
             </div>
           }
   
