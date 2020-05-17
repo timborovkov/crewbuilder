@@ -35,7 +35,7 @@ const Home = () => (
           var userRef = Firebase.firestore().collection("users").doc(auth.uid);
           userRef.get().then((doc) => {
               if (doc.exists) {
-                  console.log("Document data:", doc.data());
+                  //console.log("Document data:", doc.data());
               } else {
                   console.log("No such document!");
                   userRef.set({

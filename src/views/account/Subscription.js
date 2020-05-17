@@ -6,6 +6,8 @@ import updateSubscription from '../../actions/updateSubscription'
 import deleteSubscription from '../../actions/deleteSubscription'
 import FireflySubscription from '../misc/FireflySubscription'
 
+import Button from '@material-ui/core/Button';
+
 class Subscription extends React.Component {
 
   // https://stripe.com/docs/checkout#integration-custom
@@ -14,8 +16,8 @@ class Subscription extends React.Component {
       key: process.env.REACT_APP_STRIPE_PUBLIC_KEY,
       locale: 'auto',
       image: 'https://stripe.com/img/documentation/checkout/marketplace.png',
-      name: 'Firefly',
-      description: 'Subscribe to Firefly',
+      name: 'Crewbuilder',
+      description: 'Subscribe to Crewbuilder Premium',
       email: this.props.auth.email,
       allowRememberMe: false,
       amount: 20 * 100, // in cents
@@ -52,9 +54,9 @@ class Subscription extends React.Component {
 
         if (!subscription) {
           return <div>
-            <p><strong>Subscribe to get paid features</strong></p>
+            <p><strong>Upgrade to premium</strong></p>
             <p>Use Stripe test card number <span style={{fontFamily: 'monospace'}}>4242 4242 4242 4242</span>, any pin, and any future expiration date</p>
-            <button onClick={this.newSubscription}>Subscribe now</button>
+            <Button variant="contained" color="primary" onClick={this.newSubscription}>Upgrade now</Button>
           </div>
         }
 
@@ -62,7 +64,7 @@ class Subscription extends React.Component {
           return <div style={{color: 'red'}}>
             <p>Whoops&mdash;there was an error updating your subscription.</p>
             <p style={{fontFamily: 'monospace'}}>{subscription.stripeSubscriptionError}</p>
-            <button onClick={() => deleteSubscription(subscription)}>Delete and try again</button>
+            <Button variant="contained" color="primary" onClick={() => deleteSubscription(subscription)}>Delete and try again</Button>
           </div>
         }
 
@@ -75,12 +77,12 @@ class Subscription extends React.Component {
         return <div>
           <p>You are subscribed!</p>
           <p>Status: {subscription.stripeSubscriptionStatus}</p>
-          <button onClick={() => this.updatePaymentMethod(subscription.id)}>Update payment method</button>
-          <button onClick={() => {
+          <Button variant="contained" color="primary" onClick={() => this.updatePaymentMethod(subscription.id)}>Update payment method</Button>
+          <Button variant="contained" color="primary" onClick={() => {
             if (window.confirm(cancelConfirmation)) {
               deleteSubscription(subscription)
             }
-          }}>Cancel subscription</button>
+          }}>Cancel subscription</Button>
         </div>
 
       }}
