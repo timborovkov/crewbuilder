@@ -55,32 +55,32 @@ class Profile extends Component {
             <div>
             <Grid container spacing={3} style={{maxWidth: '1200px', paddingBottom: '100px'}}>
                 <Grid item md={4}>
-                <img src={auth.photoURL} alt={auth.displayName} width="100" height="100" />
+                <img src={auth.photoURL} alt={auth.displayName} width="200" height="200" />
                 <p><strong>{auth.displayName}</strong></p>
                 <p>{auth.email}</p>
                 <Button variant="contained" color="primary" onClick={() => logOut().then( () => history.push(`/`)) }>log out</Button>
                 </Grid>
-                <Grid container md={8} spacing={3}>
-                <Grid container spacing={3}>
-                    <Grid item xs={12}>
-                    <h2>Update profile</h2>
+                <Grid item md={8}>
+                    <Grid container spacing={3}>
+                        <Grid item xs={12}>
+                        <h2>Update profile</h2>
+                        </Grid>
+                        <Grid item xs={6}>
+                            <TextField label="Phone" fullWidth value={this.state.phone} onChange={(e)=>this.setState({phone: e.target.value})} />
+                        </Grid>
+                        <Grid item xs={6}>
+                            <TextField label="Address" fullWidth value={this.state.address} onChange={(e)=>this.setState({address: e.target.value})} />
+                        </Grid>
+                        <Grid item xs={6}>
+                            <TextField label="City" fullWidth value={this.state.city} onChange={(e)=>this.setState({city: e.target.value})} />
+                        </Grid>
+                        <Grid item xs={6}>
+                            <TextField label="Postal code" fullWidth value={this.state.zip} onChange={(e)=>this.setState({zip: e.target.value})} />
+                        </Grid>
+                        <Grid item xs={12}>
+                        <Button variant="contained" color="primary" onClick={()=>this.updateProfile(auth)}>Update</Button>
+                        </Grid>
                     </Grid>
-                    <Grid item xs={6}>
-                        <TextField label="Phone" fullWidth value={this.state.phone} onChange={(e)=>this.setState({phone: e.target.value})} />
-                    </Grid>
-                    <Grid item xs={6}>
-                        <TextField label="Address" fullWidth value={this.state.address} onChange={(e)=>this.setState({address: e.target.value})} />
-                    </Grid>
-                    <Grid item xs={6}>
-                        <TextField label="City" fullWidth value={this.state.city} onChange={(e)=>this.setState({city: e.target.value})} />
-                    </Grid>
-                    <Grid item xs={6}>
-                        <TextField label="Postal code" fullWidth value={this.state.zip} onChange={(e)=>this.setState({zip: e.target.value})} />
-                    </Grid>
-                    <Grid item xs={12}>
-                    <Button variant="contained" color="primary" onClick={()=>this.updateProfile(auth)}>Update</Button>
-                    </Grid>
-                </Grid>
                 </Grid>
             </Grid>
             </div>

@@ -7,7 +7,6 @@ import { Switch, Route } from 'react-router-dom'
 import Home from './home/Home'
 
 import PostNew from './posts/PostNew'
-import Search from './search/Search'
 import Account from './account/Account'
 import PostEdit from './posts/PostEdit'
 import Post from './posts/Post'
@@ -17,7 +16,6 @@ const Routes = () => (
   <Switch>
     <Route exact path="/" component={Home} />
     <Route path="/new" component={PostNew} />
-    <Route path="/search" component={Search} />
     <Route path="/account" component={Account} />
     <Route path="/:slug/edit" component={PostEdit} />
     <Route path="/:slug" component={Post} />
