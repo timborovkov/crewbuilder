@@ -10,7 +10,8 @@ import EditCompany from './EditCompany'
 const MyCompany = () => {
     const [authData, setAuthData] = useState({});
     const [userData, setUserData] = useState({});
-    const [companyData, setCompanyData] = useState(0);
+    const [companyData, setCompanyData] = useState({});
+    const [companyId, setCompanyId] = useState("");
 
     return <div>
         <FirebaseAuth>
@@ -23,12 +24,20 @@ const MyCompany = () => {
                             setUserData(doc.data())
                             if(doc.data().company !== "") {
                                 // User is assigned to a company
-                                var companyRef = Firebase.firestore().collection("company").doc(doc.data().company);
-                                companyRef.get().then((doc) => {
-                                    if (doc.exists) {
-                                        setCompanyData(doc.data())
-                                    }
-                                });
+                                var theCompanyId = doc.data().company;
+                                if(theCompanyId) {
+                                    var companyRef = Firebase.firestore().collection("company").doc(theCompanyId);
+                                    companyRef.get().then((doc) => {
+                                        if (doc.exists) {
+                                            setCompanyData(doc.data())
+                                            setCompanyId(theCompanyId)
+                                        } else {
+                                            setCompanyId("none")
+                                        }
+                                    });
+                                } else {
+                                    setCompanyId("none")
+                                }
                             } else {
                                 // User is not assigned to a company
                             }
@@ -39,10 +48,14 @@ const MyCompany = () => {
 
                     return (
                         <Grid container spacing={3}>
-                            {companyData === 0 ? (
-                                <AddCompany auth={authData} />
+                            {companyId === "" ? (
+                                <h1>Loading...</h1>
                             ) : (
-                                <EditCompany />
+                                companyId === "none" ? (
+                                    <AddCompany auth={authData} />
+                                ) : (
+                                    <EditCompany auth={authData} company={companyData} companyId={companyId} />
+                                )
                             )}
                         </Grid>
                     )

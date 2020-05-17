@@ -15,7 +15,7 @@ const createCompany = (company, auth) => {
         userRef.update({
             company: companyId,
             role: "admin"
-        });
+        })
         alert("Company created")
     })
     .catch( error => {
