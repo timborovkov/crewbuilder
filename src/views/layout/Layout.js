@@ -96,27 +96,27 @@ function Layout(props) {
               }
               if (auth) {
                 return <div>
-                  <ListItem button key="Projects" component={Link} to="/">
+                  <ListItem button key="Projects" component={Link} to="/projects">
                     <ListItemIcon><FolderIcon /></ListItemIcon>
                     <ListItemText primary="Projects" />
                   </ListItem>
-                  <ListItem button key="Applicants" component={Link} to="/">
+                  <ListItem button key="Applicants" component={Link} to="/applicants">
                     <ListItemIcon><PeopleIcon /></ListItemIcon>
                     <ListItemText primary="Applicants" />
                   </ListItem>
-                  <ListItem button key="Landing page" component={Link} to="/">
+                  <ListItem button key="Landing pages" component={Link} to="/landingpages">
                     <ListItemIcon><WebIcon /></ListItemIcon>
-                    <ListItemText primary="Landing page" />
+                    <ListItemText primary="Landing pages" />
                   </ListItem>
-                  <ListItem button key="My Company" component={Link} to="/">
+                  <ListItem button key="My Company" component={Link} to="/mycompany">
                     <ListItemIcon><BusinessCenterIcon /></ListItemIcon>
                     <ListItemText primary="My Company" />
                   </ListItem>
-                  <ListItem button key="Open positions" component={Link} to="/">
+                  <ListItem button key="Open positions" component={Link} to="/openpositions">
                     <ListItemIcon><ContactMailIcon /></ListItemIcon>
                     <ListItemText primary="Open positions" />
                   </ListItem>
-                  <ListItem button key="Promote listings" component={Link} to="/">
+                  <ListItem button key="Promote listings" component={Link} to="/promote">
                     <ListItemIcon><ShareIcon /></ListItemIcon>
                     <ListItemText primary="Promote listings" />
                   </ListItem>
