@@ -8,6 +8,7 @@
     "firebase": "^6.1.0",
     "react": "^16.13.1",
     "react-dom": "^16.13.1",
+    "react-firebase-file-uploader": "^2.4.3",
     "react-firestore": "^0.8.1",
     "react-ga": "^2.5.3",
     "react-instantsearch-dom": "^5.2.3",

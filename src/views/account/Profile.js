@@ -78,7 +78,7 @@ class Profile extends Component {
                             <TextField label="Postal code" fullWidth value={this.state.zip} onChange={(e)=>this.setState({zip: e.target.value})} />
                         </Grid>
                         <Grid item xs={12}>
-                        <Button variant="contained" color="primary" onClick={()=>this.updateProfile(auth)}>Update</Button>
+                            <Button variant="contained" color="primary" onClick={()=>this.updateProfile(auth)}>Update</Button>
                         </Grid>
                     </Grid>
                 </Grid>
