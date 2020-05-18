@@ -9,6 +9,7 @@ import EditCompany from './EditCompany'
 
 const MyCompany = () => {
     const [authData, setAuthData] = useState({});
+    const [userData, setUserData] = useState({});
     const [companyId, setCompanyId] = useState("");
 
     return <div>
@@ -16,9 +17,11 @@ const MyCompany = () => {
             { ({isLoading, error, auth}) => {
                 if (!isLoading && !error && auth) {
                     setAuthData(auth)
+
                     var userRef = Firebase.firestore().collection("users").doc(auth.uid);
                     userRef.get().then((doc) => {
                         if (doc.exists) {
+                            setUserData(doc.data())
                             if(doc.data().company !== "") {
                                 // User is assigned to a company
                                 var theCompanyId = doc.data().company
@@ -29,6 +32,7 @@ const MyCompany = () => {
                                 }
                             } else {
                                 // User is not assigned to a company
+                                setCompanyId("none")
                             }
                         }
                     }).catch((error) => {
@@ -36,7 +40,7 @@ const MyCompany = () => {
                     });
 
                     return (
-                        <Grid container spacing={3}>
+                        <div>
                             {companyId === "" ? ( 
                                 <Grid container spacing={3} style={{maxWidth: 800, paddingBottom: 100, marginLeft: 'auto', marginRight: 'auto'}}>
                                     <Grid item xs={12}>
@@ -47,14 +51,18 @@ const MyCompany = () => {
                                 companyId === "none" ? (
                                     <AddCompany auth={authData} />
                                 ) : (
-                                    <EditCompany auth={authData} companyId={companyId} />
+                                    <EditCompany auth={authData} companyId={companyId} userData={userData} />
                                 )
                             )}
-                        </Grid>
+                        </div>
                     )
 
                 } else {
-                    return <h1>Loading...</h1>
+                    return  <Grid container spacing={3} style={{maxWidth: 800, paddingBottom: 100, marginLeft: 'auto', marginRight: 'auto'}}>
+                                <Grid item xs={12}>
+                                    <h1>Loading...</h1>
+                                </Grid>
+                            </Grid>
                 }
             }}
         </FirebaseAuth>

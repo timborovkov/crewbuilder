@@ -27,20 +27,20 @@ const createCompany = (company, auth) => {
     })
 }
 
-const handleUploadError = error => {
-  console.error(error);
-};
-
 const AddCompany = (props) => {
     var auth = props.auth;
 
-    const [company, setCompany] = useState({});
+    const [company, setCompany] = useState({
+        members: [
+            auth.email
+        ]
+    });
     const [uploadprogress, setUploadProgress] = useState(0);
     const [uploadingNow, setUploadingNow] = useState(false);
 
     return <Grid container spacing={3} style={{maxWidth: 800, paddingBottom: 100, marginLeft: 'auto', marginRight: 'auto'}}>
         <Grid item xs={12}>
-            <h1>You are not yet member of any company, get started by creating a new one.</h1>
+            <h2>You are not yet member of any company, get started by creating a new one.</h2>
         </Grid>
         <Grid item sm={6}>
             <Grid spacing={3} container>
@@ -99,7 +99,6 @@ const AddCompany = (props) => {
                         .child(filename)
                         .getDownloadURL()
                         .then((url) => {
-                            alert("Image uploaded")
                             setUploadingNow(false)
                             setCompany({
                                 ...company,
