@@ -9,8 +9,6 @@ import EditCompany from './EditCompany'
 
 const MyCompany = () => {
     const [authData, setAuthData] = useState({});
-    const [userData, setUserData] = useState({});
-    const [companyData, setCompanyData] = useState({});
     const [companyId, setCompanyId] = useState("");
 
     return <div>
@@ -21,20 +19,11 @@ const MyCompany = () => {
                     var userRef = Firebase.firestore().collection("users").doc(auth.uid);
                     userRef.get().then((doc) => {
                         if (doc.exists) {
-                            setUserData(doc.data())
                             if(doc.data().company !== "") {
                                 // User is assigned to a company
-                                var theCompanyId = doc.data().company;
+                                var theCompanyId = doc.data().company
                                 if(theCompanyId) {
-                                    var companyRef = Firebase.firestore().collection("company").doc(theCompanyId);
-                                    companyRef.get().then((doc) => {
-                                        if (doc.exists) {
-                                            setCompanyData(doc.data())
-                                            setCompanyId(theCompanyId)
-                                        } else {
-                                            setCompanyId("none")
-                                        }
-                                    });
+                                    setCompanyId(theCompanyId)
                                 } else {
                                     setCompanyId("none")
                                 }
@@ -49,12 +38,16 @@ const MyCompany = () => {
                     return (
                         <Grid container spacing={3}>
                             {companyId === "" ? ( 
-                                    <h1>Loading...</h1>
+                                <Grid container spacing={3} style={{maxWidth: 800, paddingBottom: 100, marginLeft: 'auto', marginRight: 'auto'}}>
+                                    <Grid item xs={12}>
+                                        <h1>Loading...</h1>
+                                    </Grid>
+                                </Grid>
                             ) : (
                                 companyId === "none" ? (
                                     <AddCompany auth={authData} />
                                 ) : (
-                                    <EditCompany auth={authData} company={companyData} companyId={companyId} />
+                                    <EditCompany auth={authData} companyId={companyId} />
                                 )
                             )}
                         </Grid>

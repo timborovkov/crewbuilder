@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Firebase from 'firebase/app'
 import 'firebase/storage';
 import FileUploader from "react-firebase-file-uploader";
@@ -29,13 +29,34 @@ const updateCompany = (companyId, company) => {
 }
 
 const EditCompany = (props) => {
-    var auth = props.auth;
-    const companyData = props.company;
+    const auth = props.auth;
     const companyId = props.companyId;
 
-    const [company, setCompany] = useState(companyData);
+    const [company, setCompany] = useState({
+        address:"",
+        business_id:"",
+        city:"",
+        country:"",
+        description:"",
+        industry:"",
+        logo:"",
+        name:"",
+        state:"",
+        zip:"00180"
+    });
     const [uploadprogress, setUploadProgress] = useState(0);
     const [uploadingNow, setUploadingNow] = useState(false);
+
+    // Similar to componentDidMount and componentDidUpdate:
+    useEffect(() => {
+        var companyRef = Firebase.firestore().collection("company").doc(companyId);
+        companyRef.get().then((doc) => {
+            if (doc.exists) {
+                setCompany(doc.data())
+                console.log(JSON.stringify(doc.data()))
+            }
+        });
+    }, []); // Empty array to make it run only 1 time
 
     return (
         <Grid container spacing={3} style={{maxWidth: 800, paddingBottom: 100, marginLeft: 'auto', marginRight: 'auto'}}>
@@ -91,7 +112,6 @@ const EditCompany = (props) => {
                             setUploadProgress(progress)
                         }}
                         onUploadStart={() => {
-                            alert("Starting image upload, please wait")
                             setUploadingNow(true)
                         }}
                         onUploadSuccess={(filename)=>{

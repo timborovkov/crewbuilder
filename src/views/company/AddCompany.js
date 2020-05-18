@@ -90,7 +90,6 @@ const AddCompany = (props) => {
                         setUploadProgress(progress)
                     }}
                     onUploadStart={() => {
-                        alert("Starting image upload, please wait")
                         setUploadingNow(true)
                     }}
                     onUploadSuccess={(filename)=>{
