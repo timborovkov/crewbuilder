@@ -1,13 +1,20 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react'
 import Firebase from 'firebase/app'
-import 'firebase/storage';
-import FileUploader from "react-firebase-file-uploader";
+import 'firebase/storage'
+import FileUploader from "react-firebase-file-uploader"
 
 import Grid from '@material-ui/core/Grid'
 import Button from '@material-ui/core/Button'
-import TextField from '@material-ui/core/TextField';
-import LinearProgress from '@material-ui/core/LinearProgress';
+import TextField from '@material-ui/core/TextField'
+import LinearProgress from '@material-ui/core/LinearProgress'
 import CircularProgress from '@material-ui/core/CircularProgress'
+import IconButton from '@material-ui/core/IconButton'
+import ListItemSecondaryAction from '@material-ui/core/ListItemSecondaryAction'
+import ListItem from '@material-ui/core/ListItem'
+import List from '@material-ui/core/List'
+import ListItemText from '@material-ui/core/ListItemText'
+
+import CloseIcon from '@material-ui/icons/Close';
 
 import Image from 'material-ui-image';
 
@@ -28,9 +35,64 @@ const updateCompany = (companyId, company) => {
     alert("Company updated")
 }
 
+const inviteToCompany = (email, companyId, company) => {
+    const existingMembers = company.members
+    var alreadyMember = false
+    for (let i = 0; i < existingMembers.length; i++) {
+        const member = existingMembers[i]
+        if(member === email) alreadyMember=true
+    }
+    if (!alreadyMember) {
+        var companyRef = Firebase.firestore().collection("company").doc(companyId);
+        companyRef.update({
+            members: [
+                ...company.members,
+                email
+            ]
+        })
+        alert("Member successfully added")
+    } else {
+        alert("Member already added")
+    }
+}
+
+const removeFromCompany = (email, companyId, company) => {
+    var r = window.confirm(`Are you sure you want to remove ${email} from the company?`);
+    if (r === true) {
+        const existingMembers = company.members
+        const newMembers = removeItemAll(existingMembers, email)
+        var companyRef = Firebase.firestore().collection("company").doc(companyId);
+        companyRef.update({
+            members: newMembers
+        })
+        alert("Member successfully removed")
+    }
+}
+
+const removeItemAll = (arr, value) => {
+    var i = 0;
+    while (i < arr.length) {
+        if(arr[i] === value) {
+            arr.splice(i, 1);
+        } else {
+            ++i;
+        }
+    }
+    return arr;
+}
+
+const leaveCompany = (auth) => {
+    var userRef = Firebase.firestore().collection("users").doc(auth.uid);
+    userRef.update({
+        role: "",
+        company: "",
+    })
+}
+
 const EditCompany = (props) => {
     const auth = props.auth;
     const companyId = props.companyId;
+    const user = props.userData;
 
     const [company, setCompany] = useState({
         address:"",
@@ -42,10 +104,14 @@ const EditCompany = (props) => {
         logo:"",
         name:"",
         state:"",
-        zip:"00180"
+        zip:"",
+        members:[
+            auth.uid
+        ]
     });
     const [uploadprogress, setUploadProgress] = useState(0);
     const [uploadingNow, setUploadingNow] = useState(false);
+    const [emailToInvite, setEmailToInvite] = useState("");
 
     // Similar to componentDidMount and componentDidUpdate:
     useEffect(() => {
@@ -53,7 +119,6 @@ const EditCompany = (props) => {
         companyRef.get().then((doc) => {
             if (doc.exists) {
                 setCompany(doc.data())
-                console.log(JSON.stringify(doc.data()))
             }
         });
     }, []); // Empty array to make it run only 1 time
@@ -61,7 +126,7 @@ const EditCompany = (props) => {
     return (
         <Grid container spacing={3} style={{maxWidth: 800, paddingBottom: 100, marginLeft: 'auto', marginRight: 'auto'}}>
             <Grid item xs={12}>
-                <h1>Edit company</h1> 
+                <h2>Edit company</h2> 
             </Grid>
             <Grid item sm={6}>
                 <Grid container spacing={3}>
@@ -121,7 +186,6 @@ const EditCompany = (props) => {
                             .child(filename)
                             .getDownloadURL()
                             .then((url) => {
-                                alert("Image uploaded")
                                 setUploadingNow(false)
                                 setCompany({
                                     ...company,
@@ -184,6 +248,47 @@ const EditCompany = (props) => {
             <Grid item xs={12}>
                 <Button variant="contained" color="primary" onClick={()=>updateCompany(companyId,company)}>Update</Button>
             </Grid>
+            <Grid item xs={12}>
+                <hr/>
+            </Grid>
+            {user.role === "admin" ? ( 
+                <Grid container spacing={3}>
+                    <Grid item xs={12}>
+                        <h2>Invite member to company</h2>
+                    </Grid>
+                    <Grid item xs={12}>
+                        <TextField label="Email to invite (user must be registered)" fullWidth value={emailToInvite} onChange={(e)=>{
+                            setEmailToInvite(e.target.value)
+                        }} />
+                    </Grid>
+                    <Grid item xs={12}>
+                        <Button variant="contained" color="primary" onClick={()=>inviteToCompany(emailToInvite, companyId, company)}>Invite</Button>
+                    </Grid>
+                    <Grid item xs={12}>
+                        <h2>Members</h2>
+                        <List>
+                            {company.members.map((value, index) => {
+                                if (value !== auth.email) return <ListItem key={`item-${index}`}>
+                                            <ListItemText
+                                                primary={value}
+                                            />
+                                            <ListItemSecondaryAction>
+                                                <IconButton edge="end" aria-label="delete" onClick={()=>removeFromCompany(value, companyId, company)}>
+                                                    <CloseIcon />
+                                                </IconButton>
+                                            </ListItemSecondaryAction>
+                                        </ListItem>
+                            })}
+                        </List>
+                    </Grid>
+                </Grid>
+            ) : (
+                <Grid container spacing={3}>
+                    <Grid item xs={12}>
+                        <Button variant="contained" color="secondary" onClick={()=>leaveCompany(auth)}>Leave this company</Button>
+                    </Grid>
+                </Grid>
+            )}
         </Grid>
     )
 }
