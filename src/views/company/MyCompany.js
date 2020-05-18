@@ -48,8 +48,8 @@ const MyCompany = () => {
 
                     return (
                         <Grid container spacing={3}>
-                            {companyId === "" ? (
-                                <h1>Loading...</h1>
+                            {companyId === "" ? ( 
+                                    <h1>Loading...</h1>
                             ) : (
                                 companyId === "none" ? (
                                     <AddCompany auth={authData} />

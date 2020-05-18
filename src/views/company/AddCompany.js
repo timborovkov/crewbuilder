@@ -1,11 +1,15 @@
-import React, { useState } from 'react';
-import Firebase from 'firebase/app';
-import 'firebase/storage';
-import FileUploader from "react-firebase-file-uploader";
+import React, { useState } from 'react'
+import Firebase from 'firebase/app'
+import 'firebase/storage'
+import FileUploader from "react-firebase-file-uploader"
 
 import Grid from '@material-ui/core/Grid'
 import Button from '@material-ui/core/Button'
-import TextField from '@material-ui/core/TextField';
+import TextField from '@material-ui/core/TextField'
+import LinearProgress from '@material-ui/core/LinearProgress'
+import CircularProgress from '@material-ui/core/CircularProgress'
+
+import Image from 'material-ui-image';
 
 const createCompany = (company, auth) => {
     Firebase.firestore().collection('company').add(company)
@@ -31,29 +35,50 @@ const AddCompany = (props) => {
     var auth = props.auth;
 
     const [company, setCompany] = useState({});
+    const [uploadprogress, setUploadProgress] = useState(0);
+    const [uploadingNow, setUploadingNow] = useState(false);
 
     return <Grid container spacing={3} style={{maxWidth: 800, paddingBottom: 100, marginLeft: 'auto', marginRight: 'auto'}}>
         <Grid item xs={12}>
             <h1>You are not yet member of any company, get started by creating a new one.</h1>
         </Grid>
         <Grid item sm={6}>
-            <TextField label="Company name" fullWidth value={company.name} onChange={(e)=>{
-                setCompany({
-                    ...company,
-                    name: e.target.value
-                })
-            }} />
+            <Grid spacing={3} container>
+                <Grid item xs={12}>
+                    <TextField label="Company name" fullWidth value={company.name} onChange={(e)=>{
+                        setCompany({
+                            ...company,
+                            name: e.target.value
+                        })
+                    }} />
+                </Grid>
+                <Grid item xs={12}>
+                    <TextField label="Business ID" fullWidth value={company.business_id} onChange={(e)=>{
+                        setCompany({
+                            ...company,
+                            business_id: e.target.value
+                        })
+                    }} />
+                </Grid>
+                <Grid item xs={12}>
+                    <TextField label="Industry" fullWidth value={company.industry} onChange={(e)=>{
+                        setCompany({
+                            ...company,
+                            industry: e.target.value
+                        })
+                    }} />
+                </Grid>
+            </Grid>
         </Grid>
         <Grid item sm={6}>
-            <TextField label="Business ID" fullWidth value={company.business_id} onChange={(e)=>{
-                setCompany({
-                    ...company,
-                    business_id: e.target.value
-                })
-            }} />
-        </Grid>
-        <Grid item sm={6}>
-            <Button variant="contained" component="label" fullWidth style={{height:'100%'}}>
+            <center>
+                <Image
+                    onClick={() => console.log('onClick')}
+                    src={company.logo ? company.logo :  "https://via.placeholder.com/640x360?text=Upload+your+logo"}
+                    aspectRatio={(16/9)}
+                    />
+            </center>
+            <Button variant="contained" component="label" fullWidth>
                 Upload a logo
                 <FileUploader
                     hidden
@@ -61,7 +86,13 @@ const AddCompany = (props) => {
                     name="logo"
                     randomizeFilename
                     storageRef={Firebase.storage().ref("logos")}
-                    onUploadError={handleUploadError}
+                    onProgress={(progress)=>{
+                        setUploadProgress(progress)
+                    }}
+                    onUploadStart={() => {
+                        alert("Starting image upload, please wait")
+                        setUploadingNow(true)
+                    }}
                     onUploadSuccess={(filename)=>{
                         Firebase
                         .storage()
@@ -69,6 +100,8 @@ const AddCompany = (props) => {
                         .child(filename)
                         .getDownloadURL()
                         .then((url) => {
+                            alert("Image uploaded")
+                            setUploadingNow(false)
                             setCompany({
                                 ...company,
                                 logo: url
@@ -77,14 +110,7 @@ const AddCompany = (props) => {
                     }}
                 />
             </Button>
-        </Grid>
-        <Grid item sm={6}>
-            <TextField label="Industry" fullWidth value={company.industry} onChange={(e)=>{
-                setCompany({
-                    ...company,
-                    industry: e.target.value
-                })
-            }} />
+            { uploadingNow ? <center><br/><CircularProgress /><br/><LinearProgress variant="determinate" value={uploadprogress} /></center> : null }
         </Grid>
         <Grid item xs={12}>
             <TextField label="Description" fullWidth multiline rows={4} value={company.description} onChange={(e)=>{
