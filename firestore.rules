@@ -11,9 +11,17 @@ service cloud.firestore {
       allow read, write, create, update: if request.auth.uid == requid;
     }
     
+    match /skills/{requid} {
+      allow read: if true;
+    }
+    
     match /company/{companyid} {
       allow create: if get(/databases/$(database)/documents/users/$(request.auth.uid)).data.company == ""
       allow read, write, update: if get(/databases/$(database)/documents/users/$(request.auth.uid)).data.company == companyid
+    }
+    
+  	match /company/{companyid}/projects/{projectid} {
+      allow create, read, write, update: if get(/databases/$(database)/documents/users/$(request.auth.uid)).data.company == companyid
     }
     
   }
