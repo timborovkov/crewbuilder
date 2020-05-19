@@ -107,7 +107,7 @@ const EditCompany = (props) => {
         zip:"",
         members:[
             auth.uid
-        ]
+        ],
     });
     const [uploadprogress, setUploadProgress] = useState(0);
     const [uploadingNow, setUploadingNow] = useState(false);
