@@ -16,6 +16,8 @@ class Profile extends Component {
             address: "",
             city: "",
             zip: "",
+            country: "",
+            state: ""
         };
     }
 
@@ -28,6 +30,8 @@ class Profile extends Component {
                 this.setState({address: doc.data().address})
                 this.setState({city: doc.data().city})
                 this.setState({zip: doc.data().zip})
+                this.setState({country: doc.data().country})
+                this.setState({state: doc.data().state})
             } else {
                 console.log("No such document!");
             }
@@ -42,7 +46,9 @@ class Profile extends Component {
             phone: this.state.phone,
             address: this.state.address,
             city: this.state.city,
-            zip: this.state.zip
+            zip: this.state.zip,
+            country: this.state.country,
+            state: this.state.state
         });
         alert("Your profile has been updated")
     }
@@ -76,6 +82,12 @@ class Profile extends Component {
                         </Grid>
                         <Grid item xs={6}>
                             <TextField label="Postal code" fullWidth value={this.state.zip} onChange={(e)=>this.setState({zip: e.target.value})} />
+                        </Grid>
+                        <Grid item xs={6}>
+                            <TextField label="State" fullWidth value={this.state.state} onChange={(e)=>this.setState({state: e.target.value})} />
+                        </Grid>
+                        <Grid item xs={6}>
+                            <TextField label="Country" fullWidth value={this.state.country} onChange={(e)=>this.setState({country: e.target.value})} />
                         </Grid>
                         <Grid item xs={12}>
                             <Button variant="contained" color="primary" onClick={()=>this.updateProfile(auth)}>Update</Button>

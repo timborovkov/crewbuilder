@@ -41,6 +41,7 @@ const Home = () => (
                   email: auth.email,
                   country: "",
                   city: "",
+                  state: "",
                   zip: "",
                   address: "",
               })
