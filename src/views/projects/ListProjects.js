@@ -44,7 +44,7 @@ const ListProjects = (props) => {
             <List>
                 {
                     Object.keys(projects).map(key => 
-                        <ListItem key={key} button>
+                        <ListItem key={key}>
                             <ListItemIcon>
                                 <FolderIcon />
                             </ListItemIcon>
@@ -52,7 +52,7 @@ const ListProjects = (props) => {
                                 primary={projects[key].name}
                             />
                             <ListItemSecondaryAction>
-                                <IconButton edge="end" aria-label="view">
+                                <IconButton edge="end" aria-label="view"  href={"/projects/"+key}>
                                     <KeyboardArrowRightIcon />
                                 </IconButton>
                             </ListItemSecondaryAction>

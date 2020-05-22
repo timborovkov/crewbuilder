@@ -15,6 +15,9 @@ import Checkbox from '@material-ui/core/Checkbox'
 import MomentUtils from '@date-io/moment'
 import { MuiPickersUtilsProvider, KeyboardDatePicker } from '@material-ui/pickers'
 
+import IconButton from '@material-ui/core/IconButton'
+import ArrowBack from '@material-ui/icons/ArrowBack'
+
 var moment = require('moment');
 
 Array.prototype.remove = function() {
@@ -53,9 +56,8 @@ const CreateProject = (props) => {
         required_experience: "",
         end_date: moment().toString(),
         start_date: moment().toString()
-    });
+    })
 
-    // Similar to componentDidMount and componentDidUpdate:
     useEffect(() => {
         // Get skills
         var companyRef = Firebase.firestore().collection("skills")
@@ -66,10 +68,17 @@ const CreateProject = (props) => {
             });
             setSkills(skillsFound)
         });
-    }, []); // Empty array to make it run only 1 time
+    }, [])
 
     return (
         <MuiPickersUtilsProvider utils={MomentUtils}>
+        <Grid container>
+            <Grid item xs={12}>
+                <IconButton aria-label="back" href="/projects">
+                    <ArrowBack fontSize="large" />
+                </IconButton>
+            </Grid>
+        </Grid>
         <Grid container spacing={3} style={{maxWidth: 800, paddingBottom: 100, marginLeft: 'auto', marginRight: 'auto'}}>
         <FirebaseAuth>
             { ({isLoading, error, auth}) => {
