@@ -7,6 +7,7 @@ import { Switch, Route } from 'react-router-dom'
 import Home from './home/Home'
 import MyCompany from './company/MyCompany'
 import Projects from './projects/Projects'
+import ViewProject from './projects/ViewProject'
 import CreateProject from './projects/CreateProject'
 
 import ComingSoon from './comingsoon/ComingSoon'
@@ -22,6 +23,7 @@ const Routes = () => (
     <Route exact path="/" component={Home} />
     <Route exact path="/projects"component={Projects} />
     <Route exact path="/projects/new"component={CreateProject} />
+    <Route exact path="/projects/:projectId"component={ViewProject} />
     <Route exact path="/mycompany"component={MyCompany} />
 
     <Route exact path="/applicants"component={ComingSoon} />
