@@ -8,6 +8,9 @@ import React from 'react'
 import ReactDOM from 'react-dom'
 import ReactGA from 'react-ga'
 
+import {Provider} from 'react-redux'
+import store from './redux/store'
+
 import App from './views/App'
 
 console.log('create-react-app env:', process.env.NODE_ENV)
@@ -31,4 +34,4 @@ ReactGA.initialize(process.env.REACT_APP_GOOGLE_ANALYTICS_TRACKING_ID)
 window.Raven.config(process.env.REACT_APP_SENTRY_RAVEN_TRACKING_URL).install()
 
 // render the App component to our document root with React
-ReactDOM.render(<App />, document.getElementById('root'))
+ReactDOM.render(<Provider store={store}><App /></Provider>, document.getElementById('root'))
