@@ -12,10 +12,7 @@ import CreateProject from './projects/CreateProject'
 
 import ComingSoon from './comingsoon/ComingSoon'
 
-import PostNew from './posts/PostNew'
 import Account from './account/Account'
-import PostEdit from './posts/PostEdit'
-import Post from './posts/Post'
 import Error from './misc/Error'
 
 const Routes = () => (
@@ -31,10 +28,8 @@ const Routes = () => (
     <Route exact path="/openpositions"component={ComingSoon} />
     <Route exact path="/promote"component={ComingSoon} />
 
-    <Route path="/new" component={PostNew} />
     <Route path="/account" component={Account} />
-    <Route path="/:slug/edit" component={PostEdit} />
-    <Route path="/:slug" component={Post} />
+
     <Route component={Error} />
   </Switch>
 )
