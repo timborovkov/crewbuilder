@@ -18,15 +18,15 @@ import Error from './misc/Error'
 const Routes = () => (
   <Switch>
     <Route exact path="/" component={Home} />
-    <Route exact path="/projects"component={Projects} />
-    <Route exact path="/projects/new"component={CreateProject} />
+    <Route exact path="/projects" component={Projects} />
+    <Route exact path="/projects/new" component={CreateProject} />
     <Route exact path="/projects/:projectId"component={ViewProject} />
-    <Route exact path="/mycompany"component={MyCompany} />
+    <Route exact path="/mycompany" component={MyCompany} />
 
-    <Route exact path="/applicants"component={ComingSoon} />
-    <Route exact path="/landingpages"component={ComingSoon} />
+    <Route exact path="/applicants" component={ComingSoon} />
+    <Route exact path="/landingpages" component={ComingSoon} />
     <Route exact path="/openpositions"component={ComingSoon} />
-    <Route exact path="/promote"component={ComingSoon} />
+    <Route exact path="/promote" component={ComingSoon} />
 
     <Route path="/account" component={Account} />
 

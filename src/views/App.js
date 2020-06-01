@@ -2,7 +2,7 @@ import Firebase from 'firebase/app'
 import { FirestoreProvider } from 'react-firestore'
 import React from 'react'
 import ReactGA from 'react-ga'
-import { BrowserRouter, Route } from 'react-router-dom'
+import { BrowserRouter as Router, Route } from 'react-router-dom'
 
 import ErrorBoundary from './misc/ErrorBoundary'
 import Routes from './Routes'
@@ -11,7 +11,7 @@ import '../styles/global'
 
 const App = () => (
   <FirestoreProvider firebase={Firebase}>
-    <BrowserRouter>
+    <Router>
       <ErrorBoundary>
         <Layout>
           <Route path="/" component={ScrollToTop}/>
@@ -19,7 +19,7 @@ const App = () => (
           <Routes />
         </Layout>
       </ErrorBoundary>
-    </BrowserRouter>
+    </Router>
   </FirestoreProvider>
 )
 

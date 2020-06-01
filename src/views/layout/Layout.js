@@ -1,6 +1,5 @@
-import React from 'react';
-import logIn from '../../actions/logIn'
-import FirebaseAuth from '../misc/FirebaseAuth'
+import React from 'react'
+
 import {
   HomeLink,
 } from '../../styles/links'
@@ -8,7 +7,7 @@ import {
   Footer,
 } from '../../styles/layout'
 import Button from '@material-ui/core/Button';
-import { Link } from 'react-router-dom'
+
 import PropTypes from 'prop-types';
 import AppBar from '@material-ui/core/AppBar';
 import CssBaseline from '@material-ui/core/CssBaseline';
@@ -32,6 +31,11 @@ import WebIcon from '@material-ui/icons/Web';
 import BusinessCenterIcon from '@material-ui/icons/BusinessCenter';
 import ShareIcon from '@material-ui/icons/Share';
 import ContactMailIcon from '@material-ui/icons/ContactMail';
+
+import { Link, withRouter } from 'react-router-dom'
+
+import { connect } from 'react-redux'
+import { loginUser } from '../../redux/actions/userActions'
 
 const drawerWidth = 240;
 
@@ -69,7 +73,9 @@ const useStyles = makeStyles((theme) => ({
 }));
 
 function Layout(props) {
-  const { window, children } = props;
+
+  const { window, children, signedIn, dispatch } = props;
+
   const classes = useStyles();
   const theme = useTheme();
   const [mobileOpen, setMobileOpen] = React.useState(false);
@@ -86,49 +92,38 @@ function Layout(props) {
           <ListItemIcon><HomeIcon /></ListItemIcon>
           <ListItemText primary="Home" />
         </ListItem>
-        <FirebaseAuth>
-            { ({isLoading, error, auth}) => {
-              if (isLoading) {
-                return ''
-              }
-              if (error) {
-                return 'login error'
-              }
-              if (auth) {
-                return <div>
-                  <ListItem button key="Projects" component={Link} to="/projects">
-                    <ListItemIcon><FolderIcon /></ListItemIcon>
-                    <ListItemText primary="Projects" />
-                  </ListItem>
-                  <ListItem button key="Applicants" component={Link} to="/applicants">
-                    <ListItemIcon><PeopleIcon /></ListItemIcon>
-                    <ListItemText primary="Applicants" />
-                  </ListItem>
-                  <ListItem button key="Landing pages" component={Link} to="/landingpages">
-                    <ListItemIcon><WebIcon /></ListItemIcon>
-                    <ListItemText primary="Landing pages" />
-                  </ListItem>
-                  <ListItem button key="My Company" component={Link} to="/mycompany">
-                    <ListItemIcon><BusinessCenterIcon /></ListItemIcon>
-                    <ListItemText primary="My Company" />
-                  </ListItem>
-                  <ListItem button key="Open positions" component={Link} to="/openpositions">
-                    <ListItemIcon><ContactMailIcon /></ListItemIcon>
-                    <ListItemText primary="Open positions" />
-                  </ListItem>
-                  <ListItem button key="Promote listings" component={Link} to="/promote">
-                    <ListItemIcon><ShareIcon /></ListItemIcon>
-                    <ListItemText primary="Promote listings" />
-                  </ListItem>
-                </div>
-              } else {
-                return <ListItem button key="Login with Google" onClick={logIn}>
+        {signedIn
+            ? <div>
+                <ListItem button key="Projects" component={Link} to="/projects">
+                  <ListItemIcon><FolderIcon /></ListItemIcon>
+                  <ListItemText primary="Projects" />
+                </ListItem>
+                <ListItem button key="Applicants" component={Link} to="/applicants">
+                  <ListItemIcon><PeopleIcon /></ListItemIcon>
+                  <ListItemText primary="Applicants" />
+                </ListItem>
+                <ListItem button key="Landing pages" component={Link} to="/landingpages">
+                  <ListItemIcon><WebIcon /></ListItemIcon>
+                  <ListItemText primary="Landing pages" />
+                </ListItem>
+                <ListItem button key="My Company" component={Link} to="/mycompany">
+                  <ListItemIcon><BusinessCenterIcon /></ListItemIcon>
+                  <ListItemText primary="My Company" />
+                </ListItem>
+                <ListItem button key="Open positions" component={Link} to="/openpositions">
+                  <ListItemIcon><ContactMailIcon /></ListItemIcon>
+                  <ListItemText primary="Open positions" />
+                </ListItem>
+                <ListItem button key="Promote listings" component={Link} to="/promote">
+                  <ListItemIcon><ShareIcon /></ListItemIcon>
+                  <ListItemText primary="Promote listings" />
+                </ListItem>
+              </div>
+            : <ListItem button key="Login with Google" onClick={()=>dispatch(loginUser())}>
                 <ListItemIcon><AccountCircle /></ListItemIcon>
                 <ListItemText primary="Login with Google" />
               </ListItem>
-              }
-            }}
-        </FirebaseAuth>
+        }
       </List>
     </div>
   );
@@ -153,21 +148,11 @@ function Layout(props) {
             Crewbuilder
           </HomeLink>
           <div style={{position:"absolute",right:0}}>
-            <FirebaseAuth>
-              { ({isLoading, error, auth}) => {
-                if (isLoading) {
-                  return ''
-                }
-                if (error) {
-                  return 'login error'
-                }
-                if (auth) {
-                  return <Button color="inherit" to={`/account`} component={Link}><AccountCircle/></Button>
-                } else {
-                  return <Button color="inherit" onClick={logIn}><AccountCircle/></Button>
-                }
-              }}
-            </FirebaseAuth>
+            {
+              signedIn
+              ? <Button color="inherit" to={`/account`} component={Link}><AccountCircle/></Button>
+              : <Button color="inherit" onClick={()=>dispatch(loginUser())}><AccountCircle/></Button>
+            }
           </div>
         </Toolbar>
       </AppBar>
@@ -221,4 +206,9 @@ Layout.propTypes = {
   window: PropTypes.func,
 };
 
-export default Layout;
+
+export default withRouter(connect((state) => {
+  return {
+    signedIn: state.user.userSignedIn,
+  }
+})(Layout))
