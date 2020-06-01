@@ -10,6 +10,7 @@ import ReactGA from 'react-ga'
 
 import {Provider} from 'react-redux'
 import store from './redux/store'
+import initializeStore from './redux/initializeStore'
 
 import App from './views/App'
 
@@ -32,6 +33,9 @@ ReactGA.initialize(process.env.REACT_APP_GOOGLE_ANALYTICS_TRACKING_ID)
 // Sentry
 // https://docs.sentry.io/clients/javascript/integrations/react/
 window.Raven.config(process.env.REACT_APP_SENTRY_RAVEN_TRACKING_URL).install()
+
+// Init Redux data
+initializeStore(store);
 
 // render the App component to our document root with React
 ReactDOM.render(<Provider store={store}><App /></Provider>, document.getElementById('root'))

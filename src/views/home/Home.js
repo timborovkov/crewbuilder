@@ -1,19 +1,13 @@
-import React, { useEffect } from 'react'
+import React from 'react'
 
 import Grid from '@material-ui/core/Grid'
 import Button from '@material-ui/core/Button'
 
-import logIn from '../../actions/logIn'
-
 import { connect } from 'react-redux'
-import { fetchUser } from '../../redux/actions/userActions'
+import { loginUser } from '../../redux/actions/userActions'
 
 const Home = (props) => {
-  const {user, loading, error, signedIn} = props
-
-  useEffect(() => {
-    props.dispatch(fetchUser())
-  }, [])
+  const {user, loading, error, signedIn, dispatch} = props
 
   if (loading) {
     return <p>Loading...</p>
@@ -28,18 +22,16 @@ const Home = (props) => {
   if (!signedIn) {
     return <div>
       <h2>Log in or create new account</h2>
-      <Button onClick={logIn} variant="contained" color="primary">Log in with Google</Button>
+      <Button onClick={()=>dispatch(loginUser())} variant="contained" color="primary">Log in with Google</Button>
     </div>
-  }
-
-  if (user) {
+  } else {
     return (
-    <Grid container spacing={3}>
-      <Grid item xs={12}>
-          <h1>Welcome {user.displayName}</h1>
+      <Grid container spacing={3}>
+        <Grid item xs={12}>
+            <h1>Welcome {user.displayName}</h1>
+        </Grid>
       </Grid>
-    </Grid>
-    )
+      )
   }
 }
 

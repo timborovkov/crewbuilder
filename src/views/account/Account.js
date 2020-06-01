@@ -1,43 +1,41 @@
 import React from 'react'
 
-import logIn from '../../actions/logIn'
-import FirebaseAuth from '../misc/FirebaseAuth'
 import Error from '../misc/Error'
 import Profile from './Profile'
-import Subscription from './Subscription'
-import {
-  Page,
-} from '../../styles/layout'
 
-const Account = () => (
-  <Page>
-    <FirebaseAuth>
-      { ({isLoading, error, auth}) => {
+import Button from '@material-ui/core/Button';
 
-        if (isLoading) {
-          return <p>loading...</p>
-        }
+import { connect } from 'react-redux'
+import { loginUser } from '../../redux/actions/userActions'
 
-        if (error) {
-          return <Error error={error} />
-        }
+const Account = (props) => {
+  const {user, loading, error, signedIn, dispatch} = props
 
-        if (!auth) {
-          return <div>
-            <p>Log in to see your account</p>
-            <button onClick={logIn}>Log in with Google</button>
-          </div>
-        }
+  if (loading) {
+    return <p>loading...</p>
+  }
 
-        return <div>
-          <Profile auth={auth} />
-          <hr />
-          <Subscription auth={auth} />
-        </div>
+  if (error) {
+    return <Error error={error} />
+  }
 
-      }}
-    </FirebaseAuth>
-  </Page>
-)
+  if (!signedIn) {
+    return <div>
+      <p>Log in to see your account</p>
+      <Button onClick={()=>dispatch(loginUser())} variant="contained" color="primary">Log in with Google</Button>
+    </div>
+  }
 
-export default Account
+  return <div>
+    <Profile user={user} dispatch={dispatch} />
+  </div>
+}
+
+export default connect((state) => {
+  return {
+    user: state.user.user,
+    signedIn: state.user.userSignedIn,
+    loading: state.user.loadingUser,
+    error: state.user.error,
+  }
+})(Account)
