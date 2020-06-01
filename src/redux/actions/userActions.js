@@ -9,8 +9,20 @@ export function changeUser(change) {
 export function saveUser(user) {
     return function(dispatch) {
         const userRef = Firebase.firestore().collection("users").doc(user.uid);
-        userRef.update(user);
-        dispatch({ 'type': 'USER_SAVE' })
+        userRef.update({
+            company:  user.company,
+            role:  user.role,
+            phone:  user.phone,
+            country:  user.country,
+            city:  user.city,
+            state:  user.state,
+            zip:  user.zip,
+            address: user.address,
+            email: user.email,
+            name: user.name
+        }).then(()=>{
+            dispatch({ 'type': 'USER_SAVE' })
+        });
     }
 }
 
@@ -26,7 +38,6 @@ export function fetchUser() {
                         dispatch({ 'type': 'USER_FETCHED', 'payload': {...auth, ...doc.data()}})
                     } else {
                         const userDataDB = {
-                            ...auth,
                             company: "",
                             role: "",
                             phone: "",
@@ -35,6 +46,10 @@ export function fetchUser() {
                             state: "",
                             zip: "",
                             address: "",
+                            email: auth.email,
+                            name: auth.displayName,
+                            photoURL: auth.photoURL,
+                            displayName: auth.displayName
                         }
                         userRef.set(userDataDB)
                         .then(() => {

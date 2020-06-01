@@ -15,7 +15,7 @@ const Home = (props) => {
   
   if (error) {
     return <div>
-      <h1>{error}</h1>
+      <h1>Error occured</h1>
     </div>
   }
 
