@@ -38,6 +38,29 @@ export function saveCompany(user, payload) {
     }
 }
 
+export function createCompany (user, company) {
+    return function(dispatch) {
+        company['members'] = [user.email]
+        Firebase.firestore().collection('company').add(company)
+        .then( (e) => {
+            const companyId = e.id
+            var userRef = Firebase.firestore().collection("users").doc(user.uid);
+            userRef.update({
+                company: companyId,
+                role: "admin"
+            })
+            dispatch({
+                type: 'COMPANY_CREATE',
+                payload: {
+                    email: user.email,
+                    companyId: companyId
+                }
+            })
+            dispatch({ 'type': 'COMPANY_SAVE' })
+        })
+    }
+}
+
 export function inviteToCompany (user, company, email) {
     return function(dispatch) {
         const existingMembers = company.members
@@ -72,31 +95,13 @@ export function removeFromCompany (user, company, email) {
     }
 }
 
-export function createCompany (user, company) {
+export function leaveCompany (user, company) {
     return function(dispatch) {
-        company['members'] = [user.email]
-        Firebase.firestore().collection('company').add(company)
-        .then( (e) => {
-            const companyId = e.id
-            var userRef = Firebase.firestore().collection("users").doc(user.uid);
-            userRef.update({
-                company: companyId,
-                role: "admin"
-            })
-            dispatch({
-                type: 'COMPANY_CREATE',
-                payload: {
-                    email: user.email,
-                    companyId: companyId
-                }
-            })
-            dispatch({ 'type': 'COMPANY_SAVE' })
+        const newMembers = removeItemAll(company.members, user.email)
+        var companyRef = Firebase.firestore().collection("company").doc(user.company);
+        companyRef.update({
+            members: newMembers
         })
-    }
-}
-
-export function leaveCompany (user) {
-    return function(dispatch) {
         var userRef = Firebase.firestore().collection("users").doc(user.uid);
         userRef.update({
             role: "",

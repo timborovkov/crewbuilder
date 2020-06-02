@@ -70,7 +70,7 @@ const EditCompany = (props) => {
             <Grid item xs={12}>
                 <Grid container spacing={3}>
                     <Grid item xs={12}>
-                        <Button variant="contained" color="secondary" onClick={()=>dispatch(leaveCompany(user))}>Leave this company</Button>
+                        <Button variant="contained" color="secondary" onClick={()=>dispatch(leaveCompany(user, company))}>Leave this company</Button>
                     </Grid>
                 </Grid>
             </Grid>
