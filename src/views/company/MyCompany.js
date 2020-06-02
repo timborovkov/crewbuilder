@@ -14,8 +14,12 @@ const MyCompany = (props) => {
             <div>
                 {
                     !hasCompany ? (
-                        <h1>Add</h1>
-                        ) : (
+                        <AddCompany
+                        user={user} 
+                        company={company}
+                        dispatch={dispatch}
+                        />
+                    ) : (
                         <EditCompany
                         user={user} 
                         company={company}
@@ -30,8 +34,6 @@ const MyCompany = (props) => {
         )
     }
 } 
-
-// <AddCompany user={user} />
 
 export default connect((state) => {
   return {

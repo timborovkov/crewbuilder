@@ -36,6 +36,12 @@ export default (state=initial, action) => {
         case "USER_LOGIN_FAILED": {
             return {...state, error: action.payload}
         }
+        case "COMPANY_CREATE": {
+            return {...state, user: { ...state.user, companyId: action.payload.companyId, role: 'admin'}}
+        }
+        case "COMPANY_LEAVE": {
+            return {...state, user: { ...state.user, role: '', companyId: ''}}
+        }
         default: {
             return state
         }

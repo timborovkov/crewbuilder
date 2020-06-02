@@ -1,167 +1,27 @@
-import React, { useState } from 'react'
-import Firebase from 'firebase/app'
-import 'firebase/storage'
-import FileUploader from "react-firebase-file-uploader"
+import React from 'react'
 
 import Grid from '@material-ui/core/Grid'
 import Button from '@material-ui/core/Button'
-import TextField from '@material-ui/core/TextField'
-import LinearProgress from '@material-ui/core/LinearProgress'
-import CircularProgress from '@material-ui/core/CircularProgress'
 
-import Image from 'material-ui-image';
+import CompanyForm from './CompanyForm'
 
-const createCompany = (company, auth) => {
-    Firebase.firestore().collection('company').add(company)
-    .then( (e) => {
-        const companyId = e.id
-        var userRef = Firebase.firestore().collection("users").doc(auth.uid);
-        userRef.update({
-            company: companyId,
-            role: "admin"
-        })
-        alert("Company created")
-    })
-    .catch( error => {
-      alert(`Whoops, couldn't create the post: ${error.message}`)
-    })
-}
+import { createCompany } from '../../redux/actions/companyActions'
 
 const AddCompany = (props) => {
-    var auth = props.auth;
-
-    const [company, setCompany] = useState({
-        members: [
-            auth.email
-        ]
-    });
-    const [uploadprogress, setUploadProgress] = useState(0);
-    const [uploadingNow, setUploadingNow] = useState(false);
-
-    return <Grid container spacing={3} style={{maxWidth: 800, paddingBottom: 100, marginLeft: 'auto', marginRight: 'auto'}}>
+    var {user, company, dispatch} = props
+    return (
+    <Grid container spacing={3} style={{maxWidth: 800, paddingBottom: 100, marginLeft: 'auto', marginRight: 'auto'}}>
         <Grid item xs={12}>
             <h2>You are not yet member of any company, get started by creating a new one.</h2>
         </Grid>
-        <Grid item sm={6}>
-            <Grid spacing={3} container>
-                <Grid item xs={12}>
-                    <TextField label="Company name" fullWidth value={company.name} onChange={(e)=>{
-                        setCompany({
-                            ...company,
-                            name: e.target.value
-                        })
-                    }} />
-                </Grid>
-                <Grid item xs={12}>
-                    <TextField label="Business ID" fullWidth value={company.business_id} onChange={(e)=>{
-                        setCompany({
-                            ...company,
-                            business_id: e.target.value
-                        })
-                    }} />
-                </Grid>
-                <Grid item xs={12}>
-                    <TextField label="Industry" fullWidth value={company.industry} onChange={(e)=>{
-                        setCompany({
-                            ...company,
-                            industry: e.target.value
-                        })
-                    }} />
-                </Grid>
-            </Grid>
-        </Grid>
-        <Grid item sm={6}>
-            <center>
-                <Image
-                    onClick={() => console.log('onClick')}
-                    src={company.logo ? company.logo :  "https://via.placeholder.com/640x360?text=Upload+your+logo"}
-                    aspectRatio={(16/9)}
-                    />
-            </center>
-            <Button variant="contained" component="label" fullWidth>
-                Upload a logo
-                <FileUploader
-                    hidden
-                    accept="image/*"
-                    name="logo"
-                    randomizeFilename
-                    storageRef={Firebase.storage().ref("logos")}
-                    onProgress={(progress)=>{
-                        setUploadProgress(progress)
-                    }}
-                    onUploadStart={() => {
-                        setUploadingNow(true)
-                    }}
-                    onUploadSuccess={(filename)=>{
-                        Firebase
-                        .storage()
-                        .ref("logos")
-                        .child(filename)
-                        .getDownloadURL()
-                        .then((url) => {
-                            setUploadingNow(false)
-                            setCompany({
-                                ...company,
-                                logo: url
-                            })
-                        });
-                    }}
-                />
-            </Button>
-            { uploadingNow ? <center><br/><CircularProgress /><br/><LinearProgress variant="determinate" value={uploadprogress} /></center> : null }
+        <Grid item xs={12}>
+            <CompanyForm />
         </Grid>
         <Grid item xs={12}>
-            <TextField label="Description" fullWidth multiline rows={4} value={company.description} onChange={(e)=>{
-                setCompany({
-                    ...company,
-                    description: e.target.value
-                })
-            }} />
-        </Grid>
-        <Grid item sm={6}>
-            <TextField label="Billing address" fullWidth value={company.address} onChange={(e)=>{
-                setCompany({
-                    ...company,
-                    address: e.target.value
-                })
-            }} />
-        </Grid>
-        <Grid item sm={6}>
-            <TextField label="City" fullWidth value={company.city} onChange={(e)=>{
-                setCompany({
-                    ...company,
-                    city: e.target.value
-                })
-            }} />
-        </Grid>
-        <Grid item sm={6}>
-            <TextField label="State" fullWidth  value={company.state} onChange={(e)=>{
-                setCompany({
-                    ...company,
-                    state: e.target.value
-                })
-            }} />
-        </Grid>
-        <Grid item sm={6}>
-            <TextField label="Postal code" fullWidth  value={company.zip} onChange={(e)=>{
-                setCompany({
-                    ...company,
-                    zip: e.target.value
-                })
-            }} />
-        </Grid>
-        <Grid item sm={6}>
-            <TextField label="Country" fullWidth  value={company.country} onChange={(e)=>{
-                setCompany({
-                    ...company,
-                    country: e.target.value
-                })
-            }} />
-        </Grid>
-        <Grid item xs={12}>
-            <Button variant="contained" color="primary" onClick={()=>createCompany(company, auth)}>Create</Button>
+            <Button variant="contained" color="primary" onClick={()=>dispatch(createCompany(user, company))}>Create</Button>
         </Grid>
     </Grid>
+    )
 }
 
 export default AddCompany
