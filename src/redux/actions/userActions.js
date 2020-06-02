@@ -28,12 +28,13 @@ export function saveUser(user) {
     }
 }
 
+// TODO: as this one is mostly used like initial load functions, it should named appropriately and moved to a seperate file
+// Loads in addition to user data also company data and projects
 export function fetchUser() {
     return function(dispatch) {
         dispatch({ 'type': 'USER_FETCH_START'})
         Firebase.auth().onAuthStateChanged((auth)=>{
             if (auth) {
-                // Login success
                 var userRef = Firebase.firestore().collection("users").doc(auth.uid);
                 userRef.get().then((doc) => {
                     if (doc.exists) {
@@ -44,6 +45,16 @@ export function fetchUser() {
                             companyRef.get().then((doc) => {
                                 if (doc.exists) {
                                     dispatch({ 'type': 'COMPANY_FETCHED', 'payload': {...doc.data()}})
+                                    dispatch({type: 'PROJECTS_FETCH_START'})
+                                    Firebase.firestore().collection("company").doc(companyID).collection("projects").get().then((querySnapshot) => {
+                                        var projectsFound = {}
+                                        querySnapshot.forEach(function(doc) {
+                                            projectsFound[doc.id] = doc.data()
+                                        });
+                                        dispatch({type: 'PROJECTS_FETCHED', payload: projectsFound})
+                                    }).catch((error)=>{
+                                        dispatch({type: 'PROJECTS_FETCH_ERROR', error: error})
+                                    })
                                 } else {
                                     dispatch({ 'type': 'COMPANY_FETCHED_EMPTY'})
                                 }

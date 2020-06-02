@@ -15,6 +15,46 @@ import FolderIcon from '@material-ui/icons/Folder'
 import KeyboardArrowRightIcon from '@material-ui/icons/KeyboardArrowRight'
 
 const ListProjects = (props) => {
+    var { projects, dispatch } = props
+    return (
+        <Grid container spacing={3} style={{maxWidth: 800, paddingBottom: 100, marginLeft: 'auto', marginRight: 'auto'}}>
+            <Grid item xs={7}>
+                <h1>Project list</h1>
+            </Grid>
+            <Grid item xs={5}>
+                <Fab color="primary" aria-label="add" style={{float:'right', marginTop:10}} href="/projects/new">
+                    <AddIcon />
+                </Fab>
+            </Grid>
+            <Grid item xs={12}>
+                <List>
+                    {
+                        Object.keys(projects).map(key => 
+                            <ListItem key={key}>
+                                <ListItemIcon>
+                                    <FolderIcon />
+                                </ListItemIcon>
+                                <ListItemText
+                                    primary={projects[key].name}
+                                />
+                                <ListItemSecondaryAction>
+                                    <IconButton edge="end" aria-label="view" href={"/projects/"+key}>
+                                        <KeyboardArrowRightIcon />
+                                    </IconButton>
+                                </ListItemSecondaryAction>
+                            </ListItem>
+                        )
+                    }
+                </List>
+            </Grid>
+        </Grid>
+    )
+}
+
+export default ListProjects;
+
+/*
+const ListProjects = (props) => {
     const companyId = props.companyId
     const [projects, setProjects] = useState({})
 
@@ -65,3 +105,4 @@ const ListProjects = (props) => {
     )
 }
 export default ListProjects;
+*/
