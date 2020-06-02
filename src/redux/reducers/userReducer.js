@@ -37,10 +37,10 @@ export default (state=initial, action) => {
             return {...state, error: action.payload}
         }
         case "COMPANY_CREATE": {
-            return {...state, user: { ...state.user, companyId: action.payload.companyId, role: 'admin'}}
+            return {...state, user: { ...state.user, company: action.payload.companyId, role: 'admin'}}
         }
         case "COMPANY_LEAVE": {
-            return {...state, user: { ...state.user, role: '', companyId: ''}}
+            return {...state, user: { ...state.user, role: '', company: ''}}
         }
         default: {
             return state
