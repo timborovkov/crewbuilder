@@ -17,6 +17,9 @@ export default (state=initial, action) => {
         case "COMPANY_SAVE": {
             return {...state, companySaved: true}
         }
+        case "COMPANY_CREATE": {
+            return {...state, companySaved: true, company: {...state.company, members: [action.payload.email]}, userHasCompany: true}
+        }
         case "COMPANY_UPLOADING_LOGO_START": {
             return {...state, uploadingLogo: true}
         }
@@ -40,6 +43,9 @@ export default (state=initial, action) => {
         }
         case "COMPANY_FETCH_FAILED": {
             return {...state, error: action.payload, loadingCompany: false}
+        }
+        case "COMPANY_LEAVE": {
+            return {...state, userHasCompany: false, company: {}}
         }
         default: {
             return state
