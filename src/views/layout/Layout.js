@@ -190,9 +190,6 @@ function Layout(props) {
       <main className={classes.content}>
         <div className={classes.toolbar} />
         {children}
-        <Footer>
-          Copyright © Nyxone Capital Oy {(new Date()).getFullYear()}
-        </Footer>
       </main>
     </div>
   );

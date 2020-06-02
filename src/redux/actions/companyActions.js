@@ -5,41 +5,23 @@ export function changeCompany(change) {
     return { 'type': 'COMPANY_CHANGE', 'payload': change }
 }
 
-/*
-export function saveCompany(user) {
+export function saveCompany(user, payload) {
     return function(dispatch) {
-        // TODO: change this to company
-        const userRef = Firebase.firestore().collection("users").doc(user.uid);
+        const userRef = Firebase.firestore().collection("company").doc(user.company);
         userRef.update({
-            company:  user.company,
-            role:  user.role,
-            phone:  user.phone,
-            country:  user.country,
-            city:  user.city,
-            state:  user.state,
-            zip:  user.zip,
-            address: user.address,
-            email: user.email,
-            name: user.name
+            address: payload.address,
+            business_id: payload.business_id,
+            city: payload.city,
+            country: payload.country,
+            description: payload.description,
+            industry: payload.industry,
+            logo: payload.logo,
+            members: payload.members,
+            name: payload.name,
+            state: payload.state,
+            zip: payload.zip,
         }).then(()=>{
             dispatch({ 'type': 'COMPANY_SAVE' })
-        });
-    }
-}
-*/
-
-export function fetchCompany(companyID) {
-    return function(dispatch) {
-        dispatch({ 'type': 'COMPANY_FETCH_START'})
-        var companyRef = Firebase.firestore().collection("company").doc(companyID);
-        companyRef.get().then((doc) => {
-            if (doc.exists) {
-                dispatch({ 'type': 'COMPANY_FETCHED', 'payload': {...doc.data()}})
-            } else {
-                dispatch({ 'type': 'COMPANY_FETCHED_EMPTY'})
-            }
-        }).catch((error) => {
-            dispatch({ 'type': 'COMPANY_FETCH_FAILED', 'payload': error})
         });
     }
 }
