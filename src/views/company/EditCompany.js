@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import React from 'react'
 import Firebase from 'firebase/app'
 import 'firebase/storage'
 import FileUploader from "react-firebase-file-uploader"
@@ -18,6 +18,129 @@ import CloseIcon from '@material-ui/icons/Close';
 
 import Image from 'material-ui-image';
 
+import {saveCompany} from '../../redux/actions/companyActions'
+
+const EditCompany = (props) => {
+    var {user, company, uploadingLogo, uploadingLogoStatus, emailToInviteToCompany, dispatch} = props
+    return (
+        <Grid container spacing={3} style={{maxWidth: 800, paddingBottom: 100, marginLeft: 'auto', marginRight: 'auto'}}>
+            <Grid item xs={12}>
+                <h2>Edit company</h2> 
+            </Grid>
+            <Grid item sm={6}>
+                <Grid container spacing={3}>
+                    <Grid item xs={12}>
+                        <TextField label="Company name" fullWidth value={company.name} onChange={(e)=>dispatch({type: 'COMPANY_CHANGE', payload: {name: e.target.value}})}/>
+                    </Grid>
+                    <Grid item xs={12}>
+                        <TextField label="Business ID" fullWidth value={company.business_id} onChange={(e)=>dispatch({type: 'COMPANY_CHANGE', payload: {business_id: e.target.value}})}/>
+                    </Grid>
+                    <Grid item xs={12}>
+                        <TextField label="Industry" fullWidth value={company.industry} onChange={(e)=>dispatch({type: 'COMPANY_CHANGE', payload: {industry: e.target.value}})} />
+                    </Grid>
+                </Grid>
+
+            </Grid>
+            <Grid item sm={6}>
+                <center>
+                    <Image
+                        src={company.logo ? company.logo :  "https://via.placeholder.com/640x360?text=Upload+your+logo"}
+                        aspectRatio={(16/9)}
+                    />
+                </center>
+                <Button variant="contained" component="label" fullWidth>
+                    Upload a logo
+                    <FileUploader
+                        hidden
+                        accept="image/*"
+                        name="logo"
+                        randomizeFilename
+                        storageRef={Firebase.storage().ref("logos")}
+                        onProgress={(progress)=>{
+                            dispatch({ 'type': 'COMPANY_UPLOADING_LOGO_STATUS', 'payload': progress })
+                        }}
+                        onUploadStart={() => {
+                            dispatch({ 'type': 'COMPANY_UPLOADING_LOGO_START' })
+                        }}
+                        onUploadSuccess={(filename)=>{
+                            Firebase.storage().ref("logos").child(filename).getDownloadURL().then((url) => {
+                                dispatch({ 'type': 'COMPANY_UPLOADING_LOGO_DONE', 'payload': {
+                                    logo: url
+                                }})
+                            });
+                        }}/>
+                </Button>
+                { uploadingLogo ? <center><br/><CircularProgress /><br/><LinearProgress variant="determinate" value={uploadingLogoStatus} /></center> : null }
+            </Grid>
+            <Grid item xs={12}>
+                <TextField label="Description" fullWidth multiline rows={4} value={company.description} onChange={(e)=>dispatch({type: 'COMPANY_CHANGE', payload: {description: e.target.value}})} />
+            </Grid>
+            <Grid item sm={6}>
+                <TextField label="Billing address" fullWidth value={company.address} onChange={(e)=>dispatch({type: 'COMPANY_CHANGE', payload: {address: e.target.value}})} />
+            </Grid>
+            <Grid item sm={6}>
+                <TextField label="City" fullWidth value={company.city} onChange={(e)=>dispatch({type: 'COMPANY_CHANGE', payload: {city: e.target.value}})} />
+            </Grid>
+            <Grid item sm={6}>
+                <TextField label="State" fullWidth value={company.state} onChange={(e)=>dispatch({type: 'COMPANY_CHANGE', payload: {state: e.target.value}})} />
+            </Grid>
+            <Grid item sm={6}>
+                <TextField label="Postal code" fullWidth value={company.zip} onChange={(e)=>dispatch({type: 'COMPANY_CHANGE', payload: {zip: e.target.value}})} />
+            </Grid>
+            <Grid item sm={6}>
+                <TextField label="Country" fullWidth value={company.country} onChange={(e)=>dispatch({type: 'COMPANY_CHANGE', payload: {country: e.target.value}})} />
+            </Grid>
+            <Grid item xs={12}>
+                <Button variant="contained" color="primary" onClick={()=>dispatch(saveCompany(user, company))}>Update</Button>
+            </Grid>
+            <Grid item xs={12}>
+                <hr/>
+            </Grid>
+            {user.role === "admin" ? ( 
+                <Grid container spacing={3}>
+                    <Grid item xs={12}>
+                        <h2>Invite member to company</h2>
+                    </Grid>
+                    <Grid item xs={12}>
+                        <TextField label="Email to invite (user must be registered)" fullWidth value={emailToInviteToCompany} onChange={(e)=>{
+                            dispatch({ 'type': 'COMPANY_CHANGE_EMAIL_TO_INVITE', 'payload': e.target.value})
+                        }} />
+                    </Grid>
+                    <Grid item xs={12}>
+                        <Button variant="contained" color="primary">Invite</Button>
+                    </Grid>
+                    <Grid item xs={12}>
+                        <h2>Members</h2>
+                        <List>
+                            {company.members.map((value, index) => {
+                                if (value !== user.email) return <ListItem key={`item-${index}`}>
+                                            <ListItemText
+                                                primary={value}
+                                            />
+                                            <ListItemSecondaryAction>
+                                                <IconButton edge="end" aria-label="delete">
+                                                    <CloseIcon />
+                                                </IconButton>
+                                            </ListItemSecondaryAction>
+                                        </ListItem>
+                            })}
+                        </List>
+                    </Grid>
+                </Grid>
+            ) : (
+                <Grid container spacing={3}>
+                    <Grid item xs={12}>
+                        <Button variant="contained" color="secondary">Leave this company</Button>
+                    </Grid>
+                </Grid>
+            )}
+        </Grid>
+    )
+}
+
+export default EditCompany
+
+/*
 const updateCompany = (companyId, company) => {
     var companyRef = Firebase.firestore().collection("company").doc(companyId);
     companyRef.update({
@@ -294,3 +417,4 @@ const EditCompany = (props) => {
 }
 
 export default EditCompany
+*/
