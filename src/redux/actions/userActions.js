@@ -1,6 +1,8 @@
 import Firebase from 'firebase/app'
 import ReactGA from 'react-ga'
 
+import { fetchCompany } from './companyActions'
+
 export function changeUser(change) {
     console.log("change", change)
     return { 'type': 'USER_CHANGE', 'payload': change }
@@ -36,6 +38,21 @@ export function fetchUser() {
                 userRef.get().then((doc) => {
                     if (doc.exists) {
                         dispatch({ 'type': 'USER_FETCHED', 'payload': {...auth, ...doc.data()}})
+                        const companyID = doc.data().company;
+                        if (companyID !== "") {
+                            var companyRef = Firebase.firestore().collection("company").doc(companyID)
+                            companyRef.get().then((doc) => {
+                                if (doc.exists) {
+                                    dispatch({ 'type': 'COMPANY_FETCHED', 'payload': {...doc.data()}})
+                                } else {
+                                    dispatch({ 'type': 'COMPANY_FETCHED_EMPTY'})
+                                }
+                            }).catch((error) => {
+                                dispatch({ 'type': 'COMPANY_FETCH_FAILED', 'payload': error})
+                            });
+                        } else {
+                            dispatch({ 'type': 'COMPANY_FETCHED_EMPTY'})
+                        }
                     } else {
                         const userDataDB = {
                             company: "",
@@ -53,21 +70,25 @@ export function fetchUser() {
                         }
                         userRef.set(userDataDB)
                         .then(() => {
-                            console.log("Document successfully written!");
                             dispatch({ 'type': 'USER_FETCHED', 'payload': {...auth, ...userDataDB}})
+                            dispatch({ 'type': 'COMPANY_FETCHED_EMPTY'})
                         })
                         .catch((error) => {
                             dispatch({ 'type': 'USER_FETCH_FAILED', 'payload': error})
+                            dispatch({ 'type': 'COMPANY_FETCH_FAILED', 'payload': error})
                         });
                     }
                 }).catch((error) => {
                     dispatch({ 'type': 'USER_FETCH_FAILED', 'payload': error})
+                    dispatch({ 'type': 'COMPANY_FETCH_FAILED', 'payload': error})
                 });
             } else {
                 dispatch({ 'type': 'USER_FETCHED_EMPTY'})
+                dispatch({ 'type': 'COMPANY_FETCHED_EMPTY'})
             }
         }, (error)=>{
             dispatch({ 'type': 'USER_FETCH_FAILED', 'payload': error})
+            dispatch({ 'type': 'COMPANY_FETCH_FAILED', 'payload': error})
         })
     }
 }

@@ -7,6 +7,21 @@ import Grid from '@material-ui/core/Grid'
 import AddCompany from './AddCompany'
 import EditCompany from './EditCompany'
 
+import { connect } from 'react-redux'
+
+const MyCompany = () => {
+    return <h1>Hello</h1>
+}
+
+export default connect((state) => {
+  return {
+    user: state.user.user,
+    company: state.company.company,
+  }
+})(MyCompany)
+
+/*
+
 const MyCompany = () => {
     const [authData, setAuthData] = useState({});
     const [userData, setUserData] = useState({});
@@ -70,3 +85,5 @@ const MyCompany = () => {
 }
 
 export default MyCompany
+
+*/

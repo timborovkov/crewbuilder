@@ -14,7 +14,7 @@ const Profile = (props) => {
             <img src={user.photoURL} alt={user.displayName} width="200" height="200" />
             <p><strong>{user.displayName}</strong></p>
             <p>{user.email}</p>
-            <Button variant="contained" color="primary" onClick={() => dispatch(logoutUser()) }>log out</Button>
+            <Button variant="contained" color="primary" onClick={() => dispatch(logoutUser()) }>Log out</Button>
             </Grid>
             <Grid item md={8}>
                 <Grid container spacing={3}>
