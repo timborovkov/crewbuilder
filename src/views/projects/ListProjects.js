@@ -16,7 +16,7 @@ import KeyboardArrowRightIcon from '@material-ui/icons/KeyboardArrowRight'
 import { Link, withRouter } from 'react-router-dom'
 
 const ListProjects = (props) => {
-    var { projects, dispatch } = props
+    var { projects } = props
     return (
         <Grid container spacing={3} style={{maxWidth: 800, paddingBottom: 100, marginLeft: 'auto', marginRight: 'auto'}}>
             <Grid item xs={7}>

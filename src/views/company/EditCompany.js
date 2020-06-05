@@ -61,6 +61,7 @@ const EditCompany = (props) => {
                                         </ListItemSecondaryAction>
                                     </ListItem>
                                 )
+                                return "";
                             })}
                         </List>
                     </Grid>

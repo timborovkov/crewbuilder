@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import React from 'react'
 
 import Grid from '@material-ui/core/Grid'
 import Button from '@material-ui/core/Button'
@@ -19,8 +19,6 @@ import ArrowBack from '@material-ui/icons/ArrowBack'
 import { connect } from 'react-redux'
 import { Link, withRouter } from 'react-router-dom'
 import {createProject} from '../../redux/actions/projectActions'
-
-var moment = require('moment');
 
 const CreateProject = (props) => {
     var {user, new_project, skills, loadingUser, loadingCompany, hasCompany, dispatch} = props

@@ -3,14 +3,14 @@ import ListProjects from './ListProjects'
 import { connect } from 'react-redux'
 
 const Projects = (props) => {
-    var {projects, projectError, loadingProjects, loadingUser, loadingCompany, hasCompany, dispatch} = props
+    var {projects, projectError, loadingProjects, loadingUser, loadingCompany, hasCompany} = props
 
     if (loadingProjects || loadingUser || loadingCompany) {
         return <h1>Loading...</h1>
     } else {
         if (hasCompany) {
             if (!projectError) {
-                return <ListProjects projects={projects} dispatch={dispatch} />
+                return <ListProjects projects={projects} />
             } else {
                 return <h1>Error</h1>
             }
