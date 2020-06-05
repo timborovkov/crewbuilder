@@ -1,6 +1,6 @@
 const initial = {
     company: {},
-    loadingCompany: false,
+    loadingCompany: true,
     userHasCompany: false,
     error: null,
     uploadingLogo: false,

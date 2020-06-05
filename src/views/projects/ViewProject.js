@@ -15,7 +15,6 @@ import TeamView from './project/Team'
 import TasksView from './project/Tasks'
 
 import { connect } from 'react-redux'
-
 import { Link, withRouter } from 'react-router-dom'
 
 const ViewProject = (props) => {
@@ -26,7 +25,7 @@ const ViewProject = (props) => {
     const [tabValue, setTabValue] = useState(0);
     const handleTabChange = (event, newValue) => {
         setTabValue(newValue);
-    };
+    }
 
     if (loadingUser || loadingCompany || loadingProjects) {
         return <h1>Loading...</h1>
@@ -77,11 +76,12 @@ const ViewProject = (props) => {
 export default withRouter(connect((state) => {
     return {
       projects: state.project.projects,
-      project: state.project.project,
       projectError: state.project.error,
-      loadingProjects: state.project.loading,
-      loadingUser: state.user.loadingUser,
-      loadingCompany: state.user.loadingCompany,
+
       hasCompany: state.company.userHasCompany,
+
+      loadingProjects: state.project.loadingProjects,
+      loadingUser: state.user.loadingUser,
+      loadingCompany: state.company.loadingCompany,
     }
 })(ViewProject))

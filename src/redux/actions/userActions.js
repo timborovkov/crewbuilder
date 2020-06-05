@@ -29,9 +29,18 @@ export function saveUser(user) {
 }
 
 // TODO: as this one is mostly used like initial load functions, it should named appropriately and moved to a seperate file
-// Loads in addition to user data also company data and projects
+// Loads in addition to user data also company data, skills and projects
 export function fetchUser() {
     return function(dispatch) {
+        // Fetch available skills
+        Firebase.firestore().collection("skills").get().then((querySnapshot) => {
+            var skillsFound = {}
+            querySnapshot.forEach(function(doc) {
+                skillsFound[doc.id] = doc.data()
+            });
+            dispatch({ 'type': 'SKILLS_SET', 'payload': skillsFound})
+        });
+        // Fetch user data
         dispatch({ 'type': 'USER_FETCH_START'})
         Firebase.auth().onAuthStateChanged((auth)=>{
             if (auth) {
@@ -41,19 +50,21 @@ export function fetchUser() {
                         dispatch({ 'type': 'USER_FETCHED', 'payload': {...auth, ...doc.data()}})
                         const companyID = doc.data().company;
                         if (companyID !== "") {
+                            // Fetch company data
                             var companyRef = Firebase.firestore().collection("company").doc(companyID)
                             companyRef.get().then((doc) => {
                                 if (doc.exists) {
                                     dispatch({ 'type': 'COMPANY_FETCHED', 'payload': {...doc.data()}})
+                                    // Fetch projects
                                     dispatch({type: 'PROJECTS_FETCH_START'})
                                     Firebase.firestore().collection("company").doc(companyID).collection("projects").get().then((querySnapshot) => {
                                         var projectsFound = {}
                                         querySnapshot.forEach(function(doc) {
                                             projectsFound[doc.id] = doc.data()
                                         });
-                                        dispatch({type: 'PROJECTS_FETCHED', payload: projectsFound})
+                                        dispatch({type: 'PROJECTS_FETCHED', 'payload': projectsFound})
                                     }).catch((error)=>{
-                                        dispatch({type: 'PROJECTS_FETCH_ERROR', error: error})
+                                        console.error(error)
                                     })
                                 } else {
                                     dispatch({ 'type': 'COMPANY_FETCHED_EMPTY'})
