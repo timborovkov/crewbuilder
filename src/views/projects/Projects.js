@@ -3,7 +3,7 @@ import ListProjects from './ListProjects'
 import { connect } from 'react-redux'
 
 const Projects = (props) => {
-    var {projects, project, projectError, loadingProjects, loadingUser, loadingCompany, hasCompany, dispatch} = props
+    var {projects, projectError, loadingProjects, loadingUser, loadingCompany, hasCompany, dispatch} = props
 
     if (loadingProjects || loadingUser || loadingCompany) {
         return <h1>Loading...</h1>
@@ -23,7 +23,6 @@ const Projects = (props) => {
 export default connect((state) => {
   return {
     projects: state.project.projects,
-    project: state.project.project,
     projectError: state.project.error,
     loadingProjects: state.project.loading,
     loadingUser: state.user.loadingUser,

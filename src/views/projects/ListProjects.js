@@ -1,5 +1,4 @@
-import React, { useState, useEffect } from 'react'
-import Firebase from 'firebase/app'
+import React from 'react'
 
 import Grid from '@material-ui/core/Grid'
 import ListItemIcon from '@material-ui/core/ListItemIcon'
@@ -13,6 +12,8 @@ import Fab from '@material-ui/core/Fab'
 import AddIcon from '@material-ui/icons/Add'
 import FolderIcon from '@material-ui/icons/Folder'
 import KeyboardArrowRightIcon from '@material-ui/icons/KeyboardArrowRight'
+
+import { Link, withRouter } from 'react-router-dom'
 
 const ListProjects = (props) => {
     var { projects, dispatch } = props
@@ -38,7 +39,7 @@ const ListProjects = (props) => {
                                     primary={projects[key].name}
                                 />
                                 <ListItemSecondaryAction>
-                                    <IconButton edge="end" aria-label="view" href={"/projects/"+key}>
+                                    <IconButton edge="end" aria-label="view" to={`/projects/${key}`} component={Link}>
                                         <KeyboardArrowRightIcon />
                                     </IconButton>
                                 </ListItemSecondaryAction>
@@ -51,7 +52,7 @@ const ListProjects = (props) => {
     )
 }
 
-export default ListProjects;
+export default withRouter(ListProjects)
 
 /*
 const ListProjects = (props) => {
