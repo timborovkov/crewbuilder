@@ -1,18 +1,15 @@
 import Firebase from 'firebase/app'
 
-/*
-export function fetchProjects(companyId) {
+export function createProject(project, user) {
     return function(dispatch) {
-        dispatch({type: 'PROJECTS_FETCH_START'})
-        Firebase.firestore().collection("company").doc(companyId).collection("projects").get().then((querySnapshot) => {
-            var projectsFound = {}
-            querySnapshot.forEach(function(doc) {
-                projectsFound[doc.id] = doc.data()
-            });
-            dispatch({type: 'PROJECTS_FETCHED', payload: projectsFound})
-        }).catch((error)=>{
-            dispatch({type: 'PROJECTS_FETCH_ERROR', error: error})
+        Firebase.firestore().collection('company').doc(user.company).collection('projects').add(project).then( (doc) => {
+            dispatch({type: 'PROJECTS_ADD', payload: {
+                key: doc.id,
+                project: project
+            }});
+            alert("New project added")
+        }).catch( error => {
+            alert(`Whoops, couldn't create the project: ${error.message}`)
         })
     }
 }
-*/

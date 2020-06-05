@@ -23,7 +23,7 @@ const ListProjects = (props) => {
                 <h1>Project list</h1>
             </Grid>
             <Grid item xs={5}>
-                <Fab color="primary" aria-label="add" style={{float:'right', marginTop:10}} href="/projects/new">
+                <Fab color="primary" aria-label="add" style={{float:'right', marginTop:10}} to='/projects/new' component={Link}>
                     <AddIcon />
                 </Fab>
             </Grid>
@@ -53,57 +53,3 @@ const ListProjects = (props) => {
 }
 
 export default withRouter(ListProjects)
-
-/*
-const ListProjects = (props) => {
-    const companyId = props.companyId
-    const [projects, setProjects] = useState({})
-
-    // Similar to componentDidMount and componentDidUpdate:
-    useEffect(() => {
-        var companyRef = Firebase.firestore().collection("company").doc(companyId).collection("projects")
-        companyRef.get().then((querySnapshot) => {
-            var projectsFound = {}
-            querySnapshot.forEach(function(doc) {
-                projectsFound[doc.id] = doc.data()
-            });
-            setProjects(projectsFound)
-        });
-    }, []); // Empty array to make it run only 1 time
-
-    return (
-    <Grid container spacing={3} style={{maxWidth: 800, paddingBottom: 100, marginLeft: 'auto', marginRight: 'auto'}}>
-        <Grid item xs={8}>
-            <h1>Project list</h1>
-        </Grid>
-        <Grid item xs={4}>
-            <Fab color="primary" aria-label="add" style={{float:'right', marginTop:10}} href="/projects/new">
-                <AddIcon />
-            </Fab>
-        </Grid>
-        <Grid item xs={12}>
-            <List>
-                {
-                    Object.keys(projects).map(key => 
-                        <ListItem key={key}>
-                            <ListItemIcon>
-                                <FolderIcon />
-                            </ListItemIcon>
-                            <ListItemText
-                                primary={projects[key].name}
-                            />
-                            <ListItemSecondaryAction>
-                                <IconButton edge="end" aria-label="view"  href={"/projects/"+key}>
-                                    <KeyboardArrowRightIcon />
-                                </IconButton>
-                            </ListItemSecondaryAction>
-                        </ListItem>
-                    )
-                }
-            </List>
-        </Grid>
-    </Grid>
-    )
-}
-export default ListProjects;
-*/

@@ -2,7 +2,7 @@
 const initial = {
     user: {},
     userSignedIn: false,
-    loadingUser: false,
+    loadingUser: true,
     saved: true,
     error: null
 }
