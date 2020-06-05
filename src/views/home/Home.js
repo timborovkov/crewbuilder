@@ -22,7 +22,9 @@ const Home = (props) => {
   if (!signedIn) {
     return <Grid container spacing={3} style={{maxWidth: 800, paddingBottom: 100, marginLeft: 'auto', marginRight: 'auto'}}>
       <Grid item xs={12}>
-        <h2>Log in or create new account</h2>
+        <h1>Welcome to Crewbuilder</h1>
+        <hr/>
+        <h2>Log in or create a new business account</h2>
         <Button onClick={()=>dispatch(loginUser())} variant="contained" color="primary">Log in with Google</Button>
       </Grid>
     </Grid>
