@@ -13,14 +13,15 @@ import Tab from '@material-ui/core/Tab'
 import OverviewView from './project/Overview'
 import TeamView from './project/Team'
 import TasksView from './project/Tasks'
+import ReportsView from './project/Reports'
 
 import { connect } from 'react-redux'
 import { Link, withRouter } from 'react-router-dom'
 
 const ViewProject = (props) => {
-    const { match: { params } } = props;
-    const projectId = params.projectId;
-    const {projects, loadingProjects, loadingUser, loadingCompany, hasCompany, dispatch} = props
+    const { match: { params } } = props
+    const projectId = params.projectId
+    const {projects, skills, loadingProjects, loadingUser, loadingCompany, hasCompany, dispatch} = props
 
     const [tabValue, setTabValue] = useState(0);
     const handleTabChange = (event, newValue) => {
@@ -51,18 +52,22 @@ const ViewProject = (props) => {
                             <Tab label="Overview" id="overview" aria-controls="overview" />
                             <Tab label="Team" id="team" aria-controls="team" />
                             <Tab label="Tasks" id="tasks" aria-controls="tasks" />
+                            <Tab label="Reports" id="reports" aria-controls="reports" />
                         </Tabs>
                     </AppBar>
                 </Grid>
                 
                 <Grid item xs={12} hidden={tabValue !== 0}>
-                    <OverviewView project={project} dispatch={dispatch} />
+                    <OverviewView project={project} skills={skills} dispatch={dispatch} />
                 </Grid>
                 <Grid item xs={12} hidden={tabValue !== 1}>
-                    <TeamView project={project} dispatch={dispatch} />
+                    <TeamView project={project} skills={skills} dispatch={dispatch} />
                 </Grid>
                 <Grid item xs={12} hidden={tabValue !== 2}>
-                    <TasksView project={project} dispatch={dispatch} />
+                    <TasksView project={project} skills={skills} dispatch={dispatch} />
+                </Grid>
+                <Grid item xs={12} hidden={tabValue !== 3}>
+                    <ReportsView project={project} skills={skills} dispatch={dispatch} />
                 </Grid>
             </Grid>
             </div>
@@ -77,6 +82,8 @@ export default withRouter(connect((state) => {
     return {
       projects: state.project.projects,
       projectError: state.project.error,
+
+      skills: state.project.skills,
 
       hasCompany: state.company.userHasCompany,
 

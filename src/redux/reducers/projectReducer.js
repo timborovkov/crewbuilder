@@ -10,7 +10,6 @@ const initial = {
         end_date: new Date(),
         skills_required: [],
         applicants_assigned: [],
-
     },
     skills: {},
     loadingProjects: true,
