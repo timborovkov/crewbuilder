@@ -2,12 +2,18 @@ import React from 'react'
 import { Switch, Route } from 'react-router-dom'
 
 import Home from './home/Home'
+
 import MyCompany from './company/MyCompany'
+
 import Projects from './projects/Projects'
 import ViewProject from './projects/ViewProject'
 import CreateProject from './projects/CreateProject'
+
 import Account from './account/Account'
+
 import OpenPositions from './openpositions/OpenPositions'
+import CreateOpenPositions from './openpositions/CreateOpenPositions'
+import ViewOpenPositions from './openpositions/ViewOpenPositions'
 
 import ComingSoon from './comingsoon/ComingSoon'
 import Error from './misc/Error'
@@ -16,11 +22,17 @@ const Routes = () => (
   <Switch>
 
     <Route exact path="/" component={Home} />
+
     <Route exact path="/projects" component={Projects} />
     <Route exact path="/projects/new" component={CreateProject} />
     <Route exact path="/projects/:projectId"component={ViewProject} />
+
     <Route exact path="/mycompany" component={MyCompany} />
+
     <Route exact path="/openpositions"component={OpenPositions} />
+    <Route exact path="/openpositions/new" component={CreateOpenPositions} />
+    <Route exact path="/openpositions/:positionId"component={ViewOpenPositions} />
+
     <Route exact path="/applicants" component={ComingSoon} />
     <Route exact path="/landingpages" component={ComingSoon} />
     <Route exact path="/promote" component={ComingSoon} />

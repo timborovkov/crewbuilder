@@ -5,14 +5,15 @@ const initial = {
         description: "",
         requirements: "",
         location: "", // eg. Helsinki
-        type: "", // Full-time, part-time, freelance, project
-        hours_per_month: 0,
+        type: "full-time", // Full-time, part-time, freelance, project
         required_experience: 0,
         skills_required: [],
         hero_banner: "",
         release_date: new Date()
     },
     loadingOpenPositions: true,
+    uploadingHeroBanner: false,
+    uploadingHeroBannerStatus: 0
 }
 
 function removeFromArray(arr) {
@@ -40,7 +41,7 @@ export default (state=initial, action) => {
             return {...state, positions: new_position}
         }
         case "NEW_OPENPOSTION_CHANGE": {
-            return {...state, new_project: {...state.new_position, ...action.payload}}
+            return {...state, new_position: {...state.new_position, ...action.payload}}
         }
         case "NEW_OPENPOSTION_CHANGE_SKILLS": {
             var new_skills = [...state.new_position.skills_required]
@@ -49,7 +50,16 @@ export default (state=initial, action) => {
             } else {
                 removeFromArray(new_skills, action.payload.key)
             }
-            return {...state, new_project: {...state.new_project, skills_required: new_skills}}
+            return {...state, new_position: {...state.new_position, skills_required: new_skills}}
+        }
+        case "POSITION_UPLOADING_HERO_STATUS": {
+            return {...state, uploadingHeroBanner: true}
+        }
+        case "POSITION_UPLOADING_HERO_START": {
+            return {...state, uploadingHeroBannerStatus: action.payload}
+        }
+        case "POSITION_UPLOADING_HERO_DONE": {
+            return {...state, uploadingHeroBannerStatus: 0, uploadingHeroBanner: false, new_position: {...state.new_position, hero_banner: action.payload}}
         }
         default: {
             return state

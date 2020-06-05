@@ -8,12 +8,12 @@ import ListItemText from '@material-ui/core/ListItemText'
 import ListItem from '@material-ui/core/ListItem'
 import List from '@material-ui/core/List'
 import Checkbox from '@material-ui/core/Checkbox'
+import InputLabel from '@material-ui/core/InputLabel'
+import IconButton from '@material-ui/core/IconButton'
+import ArrowBack from '@material-ui/icons/ArrowBack'
 
 import MomentUtils from '@date-io/moment'
 import { MuiPickersUtilsProvider, KeyboardDatePicker } from '@material-ui/pickers'
-
-import IconButton from '@material-ui/core/IconButton'
-import ArrowBack from '@material-ui/icons/ArrowBack'
 
 import { connect } from 'react-redux'
 import { Link, withRouter } from 'react-router-dom'
@@ -69,7 +69,7 @@ const CreateProject = (props) => {
                     />
                 </Grid>
                 <Grid item xs={12} style={{paddingTop:20}}>
-                    <h3>Skills required</h3>
+                    <InputLabel>Skills required</InputLabel>
                     <List style={{maxHeight: '300px', overflow: 'auto'}}>
                     {
                         Object.keys(skills).map(key => 
