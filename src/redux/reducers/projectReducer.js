@@ -1,6 +1,5 @@
 const initial = {
     projects: {},
-    project: {},
     loadingProjects: false,
     error: null
 }

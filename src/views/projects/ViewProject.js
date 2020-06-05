@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState } from 'react'
 import Firebase from 'firebase/app'
 
 import Grid from '@material-ui/core/Grid'
@@ -15,45 +15,30 @@ import OverviewView from './project/Overview'
 import TeamView from './project/Team'
 import TasksView from './project/Tasks'
 
+import { connect } from 'react-redux'
+
+import { Link, withRouter } from 'react-router-dom'
+
 const ViewProject = (props) => {
     const { match: { params } } = props;
     const projectId = params.projectId;
-
-    const [project, setProject] = useState({})
-    const [user, setUser] = useState({})
-    const [auth, setAuth] = useState({})
+    const {projects, loadingProjects, loadingUser, loadingCompany, hasCompany, dispatch} = props
 
     const [tabValue, setTabValue] = useState(0);
     const handleTabChange = (event, newValue) => {
         setTabValue(newValue);
     };
 
-    // Similar to componentDidMount and componentDidUpdate:
-    useEffect(() => {
-        // Get auth 
-        Firebase.auth().onAuthStateChanged((theAuth)=> {
-            setAuth(theAuth)
-            // Get the company ID
-            var userRef = Firebase.firestore().collection("users").doc(theAuth.uid)
-            userRef.get().then((doc) => {
-                setUser(doc.data())
-                // Get the project data
-                var projectRef = Firebase.firestore().collection("company").doc(doc.data().company).collection("projects").doc(projectId)
-                projectRef.get().then((doc) => {
-                    setProject(doc.data())
-                })
-            })
-        }, (error) => {
-            console.error(error)
-        })
-    }, []); // Empty array to make it run only 1 time
-
-    if (project.name !== undefined) {
-        return(
+    if (loadingUser || loadingCompany || loadingProjects) {
+        return <h1>Loading...</h1>
+    } else {
+        if (hasCompany) {
+            var project = projects[projectId];
+            return (
             <div>
             <Grid container>
                 <Grid item xs={12}>
-                    <IconButton aria-label="back" href="/projects">
+                    <IconButton aria-label="back" to="/projects" component={Link}>
                         <ArrowBack fontSize="large" />
                     </IconButton>
                 </Grid>
@@ -73,25 +58,31 @@ const ViewProject = (props) => {
                 </Grid>
                 
                 <Grid item xs={12} hidden={tabValue !== 0}>
-                    <OverviewView project={project} />
+                    <OverviewView project={project} dispatch={dispatch} />
                 </Grid>
                 <Grid item xs={12} hidden={tabValue !== 1}>
-                    <TeamView project={project} />
+                    <TeamView project={project} dispatch={dispatch} />
                 </Grid>
                 <Grid item xs={12} hidden={tabValue !== 2}>
-                    <TasksView project={project} />
+                    <TasksView project={project} dispatch={dispatch} />
                 </Grid>
             </Grid>
-            </div>)
-    } else {
-        return (
-            <Grid container spacing={3} style={{maxWidth: 800, paddingBottom: 100, marginLeft: 'auto', marginRight: 'auto'}}>
-                <Grid item xs={12}>
-                    <h1>Loading...</h1>
-                </Grid>
-            </Grid>
-        )
+            </div>
+            )
+        } else {
+            return <h1>User has no company assigned to it</h1>
+        }
     }
 }
 
-export default ViewProject
+export default withRouter(connect((state) => {
+    return {
+      projects: state.project.projects,
+      project: state.project.project,
+      projectError: state.project.error,
+      loadingProjects: state.project.loading,
+      loadingUser: state.user.loadingUser,
+      loadingCompany: state.user.loadingCompany,
+      hasCompany: state.company.userHasCompany,
+    }
+})(ViewProject))

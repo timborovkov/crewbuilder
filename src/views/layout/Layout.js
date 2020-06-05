@@ -3,9 +3,6 @@ import React from 'react'
 import {
   HomeLink,
 } from '../../styles/links'
-import {
-  Footer,
-} from '../../styles/layout'
 import Button from '@material-ui/core/Button';
 
 import PropTypes from 'prop-types';
