@@ -1,5 +1,4 @@
 import React, { useState } from 'react'
-import Firebase from 'firebase/app'
 
 import Grid from '@material-ui/core/Grid'
 import Button from '@material-ui/core/Button'
