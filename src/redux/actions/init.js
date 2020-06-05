@@ -1,0 +1,108 @@
+import Firebase from 'firebase/app'
+
+const fetchSkills = (dispatch) => {
+    // Fetch available skills
+    Firebase.firestore().collection("skills").get().then((querySnapshot) => {
+        var skillsFound = {}
+        querySnapshot.forEach(function(doc) {
+            skillsFound[doc.id] = doc.data()
+        });
+        dispatch({ 'type': 'SKILLS_SET', 'payload': skillsFound})
+    });
+}
+
+const fetchUser = (dispatch, callback) => {
+    // Fetch user data
+    dispatch({ 'type': 'USER_FETCH_START'})
+    Firebase.auth().onAuthStateChanged((auth)=>{
+        if (auth) {
+            var userRef = Firebase.firestore().collection("users").doc(auth.uid);
+            userRef.get().then((doc) => {
+                if (doc.exists) {
+                    const payload = {...auth, ...doc.data()}
+                    dispatch({ 'type': 'USER_FETCHED', 'payload': payload})
+                    callback(payload)
+                } else {
+                    const userDataDB = {
+                        company: "",
+                        role: "",
+                        phone: "",
+                        country: "",
+                        city: "",
+                        state: "",
+                        zip: "",
+                        address: "",
+                        email: auth.email,
+                        name: auth.displayName,
+                        photoURL: auth.photoURL,
+                        displayName: auth.displayName
+                    }
+                    userRef.set(userDataDB)
+                    .then(() => {
+                        dispatch({ 'type': 'USER_FETCHED', 'payload': {...auth, ...userDataDB}})
+                        dispatch({ 'type': 'COMPANY_FETCHED_EMPTY'})
+                    })
+                    .catch((error) => {
+                        dispatch({ 'type': 'USER_FETCH_FAILED', 'payload': error})
+                    });
+                }
+            }).catch((error) => {
+                dispatch({ 'type': 'USER_FETCH_FAILED', 'payload': error})
+            });
+        } else {
+            dispatch({ 'type': 'USER_FETCHED_EMPTY'})
+        }
+    }, (error)=>{
+        dispatch({ 'type': 'USER_FETCH_FAILED', 'payload': error})
+    })
+}
+
+const fetchCompany = (dispatch, user, callback) => {
+    const companyID = user.company;
+    if (companyID !== "") {
+        // Fetch company data
+        var companyRef = Firebase.firestore().collection("company").doc(companyID)
+        companyRef.get().then((doc) => {
+            if (doc.exists) {
+                const payload = {...doc.data()}
+                dispatch({ 'type': 'COMPANY_FETCHED', 'payload': payload})
+                callback(payload)
+            } else {
+                dispatch({ 'type': 'COMPANY_FETCHED_EMPTY'})
+            }
+        }).catch((error) => {
+            dispatch({ 'type': 'COMPANY_FETCH_FAILED', 'payload': error})
+        });
+    } else {
+        dispatch({ 'type': 'COMPANY_FETCHED_EMPTY'})
+    }
+}
+
+const fetchProjects = (dispatch, user, callback) => {
+    // Fetch projects
+    dispatch({type: 'PROJECTS_FETCH_START'})
+    Firebase.firestore().collection("company").doc(user.company).collection("projects").get().then((querySnapshot) => {
+        var projectsFound = {}
+        querySnapshot.forEach(function(doc) {
+            projectsFound[doc.id] = doc.data()
+        });
+        dispatch({type: 'PROJECTS_FETCHED', 'payload': projectsFound})
+        callback(projectsFound)
+    }).catch((error)=>{
+        console.error(error)
+    })
+}
+
+// Loads user data, company data, skills and projects
+export function initSession() {
+    return function(dispatch) {
+        fetchSkills(dispatch)
+        fetchUser(dispatch, (user)=>{
+            fetchCompany(dispatch, user, (company)=>{
+                fetchProjects(dispatch, user, (projects) => {
+                    console.log("All done")
+                })
+            })
+        })
+    }
+}

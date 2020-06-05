@@ -3,7 +3,6 @@ import React from 'react'
 import Grid from '@material-ui/core/Grid'
 import Button from '@material-ui/core/Button'
 import TextField from '@material-ui/core/TextField'
-
 import ListItemIcon from '@material-ui/core/ListItemIcon'
 import ListItemText from '@material-ui/core/ListItemText'
 import ListItem from '@material-ui/core/ListItem'
@@ -28,7 +27,7 @@ const CreateProject = (props) => {
     } else {
         if (hasCompany) {
         return (
-            <div>
+            <MuiPickersUtilsProvider utils={MomentUtils}>
             <Grid container>
                 <Grid item xs={12}>
                     <IconButton aria-label="back" to="/projects" component={Link}>
@@ -37,7 +36,6 @@ const CreateProject = (props) => {
                 </Grid>
             </Grid>
             <Grid container spacing={3} style={{maxWidth: 800, paddingBottom: 100, marginLeft: 'auto', marginRight: 'auto'}}>
-            <MuiPickersUtilsProvider utils={MomentUtils}>
                 <Grid item xs={12} style={{paddingTop:20}}>
                     <h1>Create project</h1>
                 </Grid>
@@ -72,10 +70,10 @@ const CreateProject = (props) => {
                 </Grid>
                 <Grid item xs={12} style={{paddingTop:20}}>
                     <h3>Skills required</h3>
-                    <List>
+                    <List style={{maxHeight: '300px', overflow: 'auto'}}>
                     {
                         Object.keys(skills).map(key => 
-                            <ListItem key={key}>
+                            <ListItem key={key} style={{paddingTop: 5, paddingBottom: 5}}>
                                 <ListItemIcon>
                                     <Checkbox
                                         edge="start"
@@ -98,9 +96,8 @@ const CreateProject = (props) => {
                 <Grid item xs={12}>
                     <Button variant="contained" color="primary" onClick={()=>dispatch(createProject(new_project, user))}>Create</Button>
                 </Grid>
-            </MuiPickersUtilsProvider> 
             </Grid>
-            </div>
+            </MuiPickersUtilsProvider>
         )
         } else {
             return <h1>You need to create or join company before creating projects</h1>

@@ -1,5 +1,5 @@
-import { fetchUser } from './actions/userActions'
+import { initSession } from './actions/init'
 
 export default (store) => {
-    store.dispatch(fetchUser())
+    store.dispatch(initSession())
 }
