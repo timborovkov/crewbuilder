@@ -1,5 +1,4 @@
 import React from 'react'
-import Firebase from 'firebase/app'
 
 import Table from '@material-ui/core/Table'
 import TableBody from '@material-ui/core/TableBody'
@@ -13,9 +12,13 @@ import moment from 'moment'
 const Overview = (props) => {
 
     const project = props.project
+    const skills = props.skills
 
-    const printSkills = () => {
-        
+    var skills_required = [];
+    for (const key in project.skills_required) {
+        if (project.skills_required.hasOwnProperty(key)) {
+            skills_required.push(<li key={key}>{skills[project.skills_required[key]].title}</li>)
+        }
     }
 
     return (<div>
@@ -51,7 +54,11 @@ const Overview = (props) => {
                 <TableCell component="th" scope="row">
                     <b>Required skills</b>
                 </TableCell>
-                <TableCell align="right">{printSkills()}</TableCell>
+                <TableCell align="right">
+                    <ul style={{listStyle: 'none'}}>
+                        {skills_required}
+                    </ul>
+                </TableCell>
             </TableRow>
         </TableBody>
       </Table>
