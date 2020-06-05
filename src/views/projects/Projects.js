@@ -24,7 +24,7 @@ export default connect((state) => {
   return {
     projects: state.project.projects,
     projectError: state.project.error,
-    loadingProjects: state.project.loading,
+    loadingProjects: state.project.loadingProjects,
     loadingUser: state.user.loadingUser,
     loadingCompany: state.user.loadingCompany,
     hasCompany: state.company.userHasCompany,
