@@ -1,8 +1,6 @@
 import Firebase from 'firebase/app'
 import ReactGA from 'react-ga'
 
-import { fetchCompany } from './companyActions'
-
 export function changeUser(change) {
     console.log("change", change)
     return { 'type': 'USER_CHANGE', 'payload': change }

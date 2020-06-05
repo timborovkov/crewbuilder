@@ -16,15 +16,15 @@ const initial = {
     error: null
 }
 
-Array.prototype.remove =  function() {
+function removeFromArray(arr) {
     var what, a = arguments, L = a.length, ax;
-    while (L && this.length) {
+    while (L > 1 && arr.length) {
         what = a[--L];
-        while ((ax = this.indexOf(what)) !== -1) {
-            this.splice(ax, 1);
+        while ((ax= arr.indexOf(what)) !== -1) {
+            arr.splice(ax, 1);
         }
     }
-    return this;
+    return arr;
 }
 
 export default (state=initial, action) => {
@@ -48,7 +48,7 @@ export default (state=initial, action) => {
             if (action.payload.checked) {
                 new_skills.push(action.payload.key)
             } else {
-                new_skills.remove(action.payload.key)
+                removeFromArray(new_skills, action.payload.key)
             }
             return {...state, new_project: {...state.new_project, skills_required: new_skills}}
         }
