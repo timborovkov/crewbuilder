@@ -11,6 +11,8 @@ import Tab from '@material-ui/core/Tab'
 import { connect } from 'react-redux'
 import { Link, withRouter } from 'react-router-dom'
 
+import Overview from './position/Overview'
+
 const ViewOpenPositions = (props) => {
     const { match: { params } } = props
     const positionId = params.positionId
@@ -48,7 +50,7 @@ const ViewOpenPositions = (props) => {
                 </Grid>
                 
                 <Grid item xs={12} hidden={tabValue !== 0}>
-                    <h1>Overview</h1>
+                    <Overview position={position} skills={skills} />
                 </Grid>
                 <Grid item xs={12} hidden={tabValue !== 1}>
                     <h1>Applicants</h1>
