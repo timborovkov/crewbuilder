@@ -38,7 +38,7 @@ const Overview = (props) => {
                     <b>Position hero image</b>
                 </TableCell>
                 <TableCell align="right">
-                    <img height="100" width="auto" src={position.hero_banner} />
+                    <img height="100" width="auto" src={position.hero_banner} alt="Position hero banner" />
                 </TableCell>
             </TableRow>
             <TableRow>

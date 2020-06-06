@@ -7,16 +7,14 @@ import ArrowBack from '@material-ui/icons/ArrowBack'
 import AppBar from '@material-ui/core/AppBar'
 import Tabs from '@material-ui/core/Tabs'
 import Tab from '@material-ui/core/Tab'
-
 import { connect } from 'react-redux'
 import { Link, withRouter } from 'react-router-dom'
-
 import Overview from './position/Overview'
 
 const ViewOpenPositions = (props) => {
     const { match: { params } } = props
     const positionId = params.positionId
-    const {positions, skills, loadingOpenPositions, loadingUser, loadingCompany, hasCompany, dispatch} = props
+    const {positions, skills, loadingOpenPositions, loadingUser, loadingCompany, hasCompany} = props
 
     const [tabValue, setTabValue] = useState(0);
     const handleTabChange = (event, newValue) => {
@@ -38,8 +36,13 @@ const ViewOpenPositions = (props) => {
                 </Grid>
             </Grid>
             <Grid container spacing={3} style={{maxWidth: 800, paddingBottom: 100, marginLeft: 'auto', marginRight: 'auto'}}>
-                <Grid item xs={12}>
+                <Grid item xs={6}>
                     <Button variant="contained">Edit</Button>
+                </Grid>
+                <Grid item xs={6}>
+                    <Button variant="contained" style={{float:'right'}}>Preview</Button>
+                </Grid>
+                <Grid item xs={12}>
                     <h1>{position.title}</h1>
                     <AppBar position="static">
                         <Tabs value={tabValue} onChange={handleTabChange} aria-label="open position tabs">
