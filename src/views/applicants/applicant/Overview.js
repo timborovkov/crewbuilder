@@ -1,0 +1,128 @@
+import React from 'react'
+
+import Table from '@material-ui/core/Table'
+import TableBody from '@material-ui/core/TableBody'
+import TableCell from '@material-ui/core/TableCell'
+import TableContainer from '@material-ui/core/TableContainer'
+import TableRow from '@material-ui/core/TableRow'
+import Paper from '@material-ui/core/Paper'
+import Button from '@material-ui/core/Button'
+import moment from 'moment'
+
+import { Link, withRouter } from 'react-router-dom'
+
+const Overview = (props) => {
+
+    const positions = props.positions
+    const skills = props.skills
+    const applicant = props.applicant
+
+    var applicant_skills = [];
+    for (let i = 0; i < applicant.skills.length; i++) {
+        applicant_skills.push(<li key={i}>{skills[applicant.skills[i]].title}</li>)
+    }
+
+    const date_created = moment(new Date(applicant.date_created.seconds*1000)).format("DD.MM.YYYY HH.mm");
+
+    return (<div>
+
+    <TableContainer component={Paper}>
+        <Table aria-label="simple table">
+            <TableBody>
+                <TableRow>
+                    <TableCell component="th" scope="row">
+                        <b>Application created</b>
+                    </TableCell>
+                    <TableCell align="right">{date_created}</TableCell>
+                </TableRow>
+                <TableRow>
+                    <TableCell component="th" scope="row">
+                        <b>Name</b>
+                    </TableCell>
+                    <TableCell align="right">{applicant.name}</TableCell>
+                </TableRow>
+                <TableRow>
+                    <TableCell component="th" scope="row">
+                        <b>CV</b>
+                    </TableCell>
+                    <TableCell align="right"><Button variant="contained" href={applicant.cv_url} target="_blank">View</Button></TableCell>
+                </TableRow>
+                <TableRow>
+                    <TableCell component="th" scope="row">
+                        <b>Email</b>
+                    </TableCell>
+                    <TableCell align="right">{applicant.email}</TableCell>
+                </TableRow>
+                <TableRow>
+                    <TableCell component="th" scope="row">
+                        <b>Phone</b>
+                    </TableCell>
+                    <TableCell align="right">{applicant.phone}</TableCell>
+                </TableRow>
+                <TableRow>
+                    <TableCell component="th" scope="row">
+                        <b>Location</b>
+                    </TableCell>
+                    <TableCell align="right">{applicant.location}</TableCell>
+                </TableRow>
+                <TableRow>
+                    <TableCell component="th" scope="row"><b>Applied to</b></TableCell>
+                    <TableCell align="right"><Link style={{color:'#000'}} to={"/openpositions/"+applicant.position_applied_to}>{positions[applicant.position_applied_to].title}</Link></TableCell>
+                </TableRow>
+                <TableRow>
+                    <TableCell component="th" scope="row">
+                        <b>Skills</b>
+                    </TableCell>
+                    <TableCell align="right">
+                        <ul style={{listStyle: 'none'}}>
+                            {applicant_skills}
+                        </ul>
+                    </TableCell>
+                </TableRow>
+                <TableRow>
+                    <TableCell component="th" scope="row">
+                        <b>Experience</b>
+                    </TableCell>
+                    <TableCell align="right">{applicant.experience_in_years} years</TableCell>
+                </TableRow>
+                <TableRow>
+                    <TableCell component="th" scope="row">
+                        <b>Availability</b>
+                    </TableCell>
+                    <TableCell align="right">{applicant.available_hours_per_month} hours/month</TableCell>
+                </TableRow>
+                <TableRow>
+                    <TableCell component="th" scope="row">
+                        <b>Stage</b>
+                    </TableCell>
+                    <TableCell align="right">{applicant.stage}</TableCell>
+                </TableRow>
+                <TableRow>
+                    <TableCell component="th" scope="row">
+                        <b>Hourly rate</b>
+                    </TableCell>
+                    <TableCell align="right">{applicant.hourly_billing} € / hour VAT 0%</TableCell>
+                </TableRow>
+                <TableRow>
+                    <TableCell component="th" scope="row">
+                        <b>Expected salary</b>
+                    </TableCell>
+                    <TableCell align="right">{applicant.expected_salary} € </TableCell>
+                </TableRow>
+                <TableRow>
+                    <TableCell component="th" scope="row">
+                        <b>About</b>
+                    </TableCell>
+                    <TableCell>
+                        {applicant.about_me}
+                    </TableCell>
+                </TableRow>
+            </TableBody>
+        </Table>
+    </TableContainer>
+
+    </div>)
+
+}
+
+export default withRouter(Overview)

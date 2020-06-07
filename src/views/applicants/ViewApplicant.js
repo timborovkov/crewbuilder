@@ -1,0 +1,102 @@
+import React, { useState } from 'react'
+
+import Grid from '@material-ui/core/Grid'
+import Button from '@material-ui/core/Button'
+import IconButton from '@material-ui/core/IconButton'
+import AppBar from '@material-ui/core/AppBar'
+import Tabs from '@material-ui/core/Tabs'
+import Tab from '@material-ui/core/Tab'
+import Fab from '@material-ui/core/Fab'
+import AddIcon from '@material-ui/icons/Add'
+import ArrowBack from '@material-ui/icons/ArrowBack'
+import LinkedIn from '@material-ui/icons/LinkedIn'
+import Web from '@material-ui/icons/Web'
+import { connect } from 'react-redux'
+import { Link, withRouter } from 'react-router-dom'
+
+import Overview from './applicant/Overview'
+
+const ViewApplicant = (props) => {
+    const { match: { params } } = props
+    const applicantId = params.applicantId
+    const {positions, skills, applicants, loadingApplicants, loadingOpenPositions, loadingUser, loadingCompany, hasCompany, dispatch} = props
+
+    const [tabValue, setTabValue] = useState(0)
+    const handleTabChange = (event, newValue) => {
+        setTabValue(newValue);
+    }
+
+    if (loadingUser || loadingCompany || loadingOpenPositions || loadingApplicants) {
+        return <h1>Loading...</h1>
+    } else {
+        if (hasCompany) {
+            var applicant = applicants[applicantId];
+            return (
+            <div>
+            <Grid container>
+                <Grid item xs={12}>
+                    <IconButton aria-label="back" to="/applicants" component={Link}>
+                        <ArrowBack fontSize="large" />
+                    </IconButton>
+                </Grid>
+            </Grid>
+            <Grid container spacing={3} style={{maxWidth: 800, paddingBottom: 100, marginLeft: 'auto', marginRight: 'auto'}}>
+                <Grid item xs={12}>
+                    <h1>{applicant.name}</h1>
+                    { applicant.linkedin !== '' && <a href={applicant.linkedin} style={{color:'black'}}><LinkedIn/></a> }
+                    { applicant.website !== '' && <a href={applicant.website} style={{color:'black'}}><Web/></a> }
+                </Grid>
+                <Grid item xs={12}>
+                    <Button variant="contained">Edit</Button>
+                    <Button variant="contained" style={{marginLeft: 10}}>Generate branded CV</Button>
+                    <Button variant="contained" style={{marginLeft: 10}}>Start video call</Button>
+                </Grid>
+                <Grid item xs={12}>
+                    <AppBar position="static">
+                        <Tabs value={tabValue} onChange={handleTabChange} aria-label="applicant tabs">
+                            <Tab label="Overview" id="overview" aria-controls="overview" />
+                            <Tab label="Chat" id="chat" aria-controls="chat" />
+                            <Tab label="Reviewes and notes" id="reviewes_notes" aria-controls="reviewes_notes" />
+                            <Tab label="Contracts" id="contracts" aria-controls="contracts" />
+                        </Tabs>
+                    </AppBar>
+                </Grid>
+                <Grid item xs={12} hidden={tabValue !== 0}>
+                    <Overview positions={positions} skills={skills} applicant={applicant} />
+                </Grid>
+                <Grid item xs={12} hidden={tabValue !== 1}>
+                    <h1>Chat</h1>
+                </Grid>
+                <Grid item xs={12} hidden={tabValue !== 2}>
+                    <h1>Reviews and notes</h1>
+                </Grid>
+                <Grid item xs={12} hidden={tabValue !== 3}>
+                    <h1>Contracts</h1>
+                    <ul>
+                        <li>NDA</li>
+                        <li>Työsopimus</li>
+                        <li>Puitesopimus</li>
+                        <li>Toimeeksiantosopimus</li>
+                    </ul>
+                </Grid>
+            </Grid>
+            </div>
+            )
+        } else {
+            return <h1>User has no company assigned to it</h1>
+        }
+    }
+}
+
+export default withRouter(connect((state) => {
+    return {
+        positions: state.openpositions.positions,
+        skills: state.project.skills,
+        applicants: state.applicants.applicants,
+        loadingApplicants: state.applicants.loadingApplicants,
+        loadingOpenPositions: state.openpositions.loadingOpenPositions,
+        loadingUser: state.user.loadingUser,
+        loadingCompany: state.company.loadingCompany,
+        hasCompany: state.company.userHasCompany,
+    }
+})(ViewApplicant))
