@@ -41,11 +41,9 @@ export function saveCompany(user, payload) {
 export function createCompany (user, company) {
     return function(dispatch) {
         company['members'] = [user.email]
-        Firebase.firestore().collection('company').add(company)
-        .then( (e) => {
+        Firebase.firestore().collection('company').add(company).then( (e) => {
             const companyId = e.id
-            var userRef = Firebase.firestore().collection("users").doc(user.uid);
-            userRef.update({
+            Firebase.firestore().collection("users").doc(user.uid).update({
                 company: companyId,
                 role: "admin"
             })

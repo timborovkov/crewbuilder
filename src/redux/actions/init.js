@@ -108,17 +108,36 @@ const fetchOpenPositions = (dispatch, user, callback) => {
     })
 }
 
-// Loads user data, company data, skills and projects
+const fetchAppicants = (dispatch, user, callback) => {
+    // Fetch applicants
+    dispatch({type: 'APPLICANTS_FETCH_START'})
+    Firebase.firestore().collection("applicants").where("company", "==", user.company).get().then((querySnapshot) => {
+        var applicantsFound = {}
+        querySnapshot.forEach(function(doc) {
+            applicantsFound[doc.id] = doc.data()
+        })
+        dispatch({type: 'APPLICANTS_FETCHED', 'payload': applicantsFound})
+        callback(applicantsFound)
+    }).catch((error)=>{
+        console.error(error)
+    })
+}
+
 export function initSession() {
     return function(dispatch) {
         fetchSkills(dispatch)
         fetchUser(dispatch, (user)=>{
+            console.log("User loaded")
             fetchCompany(dispatch, user, (company)=>{
+                console.log("Company loaded")
                 fetchProjects(dispatch, user, (projects) => {
-                    console.log("All done")
+                    console.log("Projects loaded")
                 })
                 fetchOpenPositions(dispatch, user, (openpositions) => {
                     console.log("Open positions loaded")
+                })
+                fetchAppicants(dispatch, user, (applicants) => {
+                    console.log("Applicants loaded")
                 })
             })
         })
