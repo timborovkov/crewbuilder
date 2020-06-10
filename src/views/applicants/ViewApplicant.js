@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 
 import Grid from '@material-ui/core/Grid'
 import Button from '@material-ui/core/Button'
@@ -6,8 +6,6 @@ import IconButton from '@material-ui/core/IconButton'
 import AppBar from '@material-ui/core/AppBar'
 import Tabs from '@material-ui/core/Tabs'
 import Tab from '@material-ui/core/Tab'
-import Fab from '@material-ui/core/Fab'
-import AddIcon from '@material-ui/icons/Add'
 import ArrowBack from '@material-ui/icons/ArrowBack'
 import LinkedIn from '@material-ui/icons/LinkedIn'
 import Web from '@material-ui/icons/Web'
@@ -15,16 +13,23 @@ import { connect } from 'react-redux'
 import { Link, withRouter } from 'react-router-dom'
 
 import Overview from './applicant/Overview'
+import ReviewsAndNotes from './applicant/ReviewsAndNotes'
+
+import {fetchApplicantReviews} from '../../redux/actions/applicantsActions'
 
 const ViewApplicant = (props) => {
     const { match: { params } } = props
     const applicantId = params.applicantId
-    const {positions, skills, applicants, loadingApplicants, loadingOpenPositions, loadingUser, loadingCompany, hasCompany, dispatch} = props
+    const {user, positions, skills, applicants, reviews, new_review, loadingApplicants, loadingOpenPositions, loadingUser, loadingCompany, hasCompany, dispatch} = props
 
     const [tabValue, setTabValue] = useState(0)
     const handleTabChange = (event, newValue) => {
         setTabValue(newValue);
     }
+
+    useEffect(() => {
+        dispatch(fetchApplicantReviews(params.applicantId))
+    }, [params.applicantId, dispatch])
 
     if (loadingUser || loadingCompany || loadingOpenPositions || loadingApplicants) {
         return <h1>Loading...</h1>
@@ -50,12 +55,12 @@ const ViewApplicant = (props) => {
                     <Button variant="contained">Edit</Button>
                     <Button variant="contained" style={{marginLeft: 10}}>Generate branded CV</Button>
                     <Button variant="contained" style={{marginLeft: 10}}>Start video call</Button>
+                    <Button variant="contained" style={{marginLeft: 10}}>Chat</Button>
                 </Grid>
                 <Grid item xs={12}>
                     <AppBar position="static">
                         <Tabs value={tabValue} onChange={handleTabChange} aria-label="applicant tabs">
                             <Tab label="Overview" id="overview" aria-controls="overview" />
-                            <Tab label="Chat" id="chat" aria-controls="chat" />
                             <Tab label="Reviewes and notes" id="reviewes_notes" aria-controls="reviewes_notes" />
                             <Tab label="Contracts" id="contracts" aria-controls="contracts" />
                         </Tabs>
@@ -65,12 +70,9 @@ const ViewApplicant = (props) => {
                     <Overview positions={positions} skills={skills} applicant={applicant} />
                 </Grid>
                 <Grid item xs={12} hidden={tabValue !== 1}>
-                    <h1>Chat</h1>
+                    <ReviewsAndNotes applicantId={applicantId} reviews={reviews} new_review={new_review} user={user} dispatch={dispatch} />
                 </Grid>
                 <Grid item xs={12} hidden={tabValue !== 2}>
-                    <h1>Reviews and notes</h1>
-                </Grid>
-                <Grid item xs={12} hidden={tabValue !== 3}>
                     <h1>Contracts</h1>
                     <ul>
                         <li>NDA</li>
@@ -90,9 +92,12 @@ const ViewApplicant = (props) => {
 
 export default withRouter(connect((state) => {
     return {
+        user: state.user.user,
         positions: state.openpositions.positions,
         skills: state.project.skills,
         applicants: state.applicants.applicants,
+        reviews: state.applicants.reviews,
+        new_review: state.applicants.new_review,
         loadingApplicants: state.applicants.loadingApplicants,
         loadingOpenPositions: state.openpositions.loadingOpenPositions,
         loadingUser: state.user.loadingUser,

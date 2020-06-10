@@ -37,6 +37,7 @@ const Routes = () => (
     <Route exact path="/openpositions/:positionId"component={ViewOpenPositions} />
 
     <Route exact path="/applicants" component={Applicants} />
+    <Route exact path="/applicants/new" component={ComingSoon} />
     <Route exact path="/applicants/:applicantId"component={ViewApplicant} />
 
     <Route exact path="/landingpages" component={ComingSoon} />

@@ -113,7 +113,7 @@ const fetchAppicants = (dispatch, user, callback) => {
     dispatch({type: 'APPLICANTS_FETCH_START'})
     Firebase.firestore().collection("applicants").where("company", "==", user.company).get().then((querySnapshot) => {
         var applicantsFound = {}
-        querySnapshot.forEach(function(doc) {
+        querySnapshot.forEach((doc)=>{
             applicantsFound[doc.id] = doc.data()
         })
         dispatch({type: 'APPLICANTS_FETCHED', 'payload': applicantsFound})

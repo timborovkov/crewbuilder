@@ -1,5 +1,12 @@
 const initial = {
     applicants: {},
+    reviews: {},
+    new_review: {
+        creator: '',
+        note: '',
+        rating: 0,
+        timestamp: new Date()
+    },
     new_applicant: {
         name: '',
         website: '',
@@ -32,6 +39,20 @@ export default (state=initial, action) => {
         }
         case "APPLICANTS_FETCHED": {
             return {...state, applicants: action.payload, loadingApplicants: false}
+        }
+        case "APPLICANTREVIEWES_FETCHED": {
+            return {...state, reviews: action.payload}
+        }
+        case "NEW_APPLICANT_REVIEW_CHANGE": {
+            return {...state, new_review: {...state.new_review, ...action.payload}}
+        }
+        case "ADD_APPLICANT_REVIEW": {
+            return {...state, reviews: {...state.reviews, ...action.payload}}
+        }
+        case "REMOVE_APPLICANT_REVIEW": {
+            var newReviews = {...state.reviews}
+            delete newReviews[action.payload]
+            return {...state, reviews: newReviews}
         }
         default: {
             return state
