@@ -18,6 +18,9 @@ service cloud.firestore {
     match /applicants/{applicantId} {
       allow read, write, update: if get(/databases/$(database)/documents/users/$(request.auth.uid)).data.company == resource.data.company
     }
+    match /applicants/{applicantId}/reviews/{reviewId} {
+      allow read, write, update: if get(/databases/$(database)/documents/users/$(request.auth.uid)).data.company == get(/databases/$(database)/documents/applicants/$(applicantId)).data.company
+    }
     
     match /company/{companyid} {
       allow create: if get(/databases/$(database)/documents/users/$(request.auth.uid)).data.company == ""

@@ -24,6 +24,7 @@ const ListApplicants = (props) => {
                 <TableRow>
                     <TableCell>Name</TableCell>
                     <TableCell>Applied to</TableCell>
+                    <TableCell>Stage</TableCell>
                     <TableCell>Date created</TableCell>
                     <TableCell>Actions</TableCell>
                 </TableRow>
@@ -33,6 +34,7 @@ const ListApplicants = (props) => {
                 <TableRow hover key={key}>
                     <TableCell>{applicants[key].name}</TableCell>
                     <TableCell>{positions[applicants[key].position_applied_to].title}</TableCell>
+                    <TableCell>{applicants[key].stage}</TableCell>
                     <TableCell>{moment(new Date(applicants[key].date_created.seconds*1000)).format("DD.MM.YYYY HH.mm")}</TableCell>
                     <TableCell><Button component={Link} to={'/applicants/'+key} style={{textDecoration: 'none'}}>View</Button></TableCell>
                 </TableRow>
