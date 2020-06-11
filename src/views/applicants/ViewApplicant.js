@@ -8,6 +8,7 @@ import Tabs from '@material-ui/core/Tabs'
 import Tab from '@material-ui/core/Tab'
 import ArrowBack from '@material-ui/icons/ArrowBack'
 import LinkedIn from '@material-ui/icons/LinkedIn'
+import GitHub from '@material-ui/icons/GitHub'
 import Web from '@material-ui/icons/Web'
 import { connect } from 'react-redux'
 import { Link, withRouter } from 'react-router-dom'
@@ -51,8 +52,9 @@ const ViewApplicant = (props) => {
             <Grid container spacing={3} style={{maxWidth: 800, paddingBottom: 100, marginLeft: 'auto', marginRight: 'auto'}}>
                 <Grid item xs={12}>
                     <h1>{applicant.name}</h1>
-                    { applicant.linkedin !== '' && <a href={applicant.linkedin} style={{color:'black'}}><LinkedIn/></a> }
-                    { applicant.website !== '' && <a href={applicant.website} style={{color:'black'}}><Web/></a> }
+                    { applicant.linkedin !== '' && <a href={applicant.linkedin} rel="noopener noreferrer" style={{color:'black'}} target="_blank"><LinkedIn style={{marginRight: 10}}/></a> }
+                    { applicant.github !== '' && <a href={applicant.github} rel="noopener noreferrer" style={{color:'black'}} target="_blank"><GitHub style={{marginRight: 10}}/></a> }
+                    { applicant.website !== '' && <a href={applicant.website} rel="noopener noreferrer" style={{color:'black'}} target="_blank"><Web style={{marginRight: 10}}/></a> }
                 </Grid>
                 <Grid item xs={12}>
                     <Button variant="contained">Edit</Button>
