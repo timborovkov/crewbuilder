@@ -1,6 +1,8 @@
 const initial = {
     applicants: {},
     reviews: {},
+    portfolio: {},
+    experience: {},
     new_review: {
         creator: '',
         note: '',
@@ -53,6 +55,12 @@ export default (state=initial, action) => {
             var newReviews = {...state.reviews}
             delete newReviews[action.payload]
             return {...state, reviews: newReviews}
+        }
+        case "APPLICANT_PORTFOLIO_FETCHED": {
+            return {...state, portfolio: action.payload}
+        }
+        case "APPLICANT_EXPERIENCE_FETCHED": {
+            return {...state, experience: action.payload}
         }
         default: {
             return state
