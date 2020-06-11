@@ -12,6 +12,7 @@
     "material-ui-image": "^3.2.3",
     "moment": "^2.25.3",
     "react": "^16.13.1",
+    "react-beautiful-dnd": "^13.0.0",
     "react-dom": "^16.13.1",
     "react-firebase-file-uploader": "^2.4.3",
     "react-firestore": "^0.8.1",
