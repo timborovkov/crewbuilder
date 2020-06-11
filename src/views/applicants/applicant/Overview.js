@@ -39,12 +39,6 @@ const Overview = (props) => {
                 </TableRow>
                 <TableRow>
                     <TableCell component="th" scope="row">
-                        <b>Name</b>
-                    </TableCell>
-                    <TableCell align="right">{applicant.name}</TableCell>
-                </TableRow>
-                <TableRow>
-                    <TableCell component="th" scope="row">
                         <b>CV</b>
                     </TableCell>
                     <TableCell align="right"><Button variant="contained" href={applicant.cv_url} target="_blank">View</Button></TableCell>
@@ -113,14 +107,6 @@ const Overview = (props) => {
                 </TableRow>
                 <TableRow>
                     <TableCell component="th" scope="row">
-                        <b>About</b>
-                    </TableCell>
-                    <TableCell>
-                        {applicant.about_me}
-                    </TableCell>
-                </TableRow>
-                <TableRow>
-                    <TableCell component="th" scope="row">
                         <b>Experience</b>
                     </TableCell>
                     <TableCell align="right">
@@ -137,6 +123,14 @@ const Overview = (props) => {
                             </Grid>
                         ))}
                         </Grid>
+                    </TableCell>
+                </TableRow>
+                <TableRow>
+                    <TableCell component="th" scope="row">
+                        <b>About</b>
+                    </TableCell>
+                    <TableCell>
+                        {applicant.about_me}
                     </TableCell>
                 </TableRow>
             </TableBody>
