@@ -7,6 +7,8 @@ import Grid from '@material-ui/core/Grid'
 import { Link, withRouter } from 'react-router-dom'
 import ListApplicants from './ListApplicants'
 
+import ApplicantBoard from './Board'
+
 const Applicants = (props) => {
     var {applicants, positions, hasCompany, loadingApplicants, loadingCompany, loadingOpenPositions, loadingUser} = props
     
@@ -15,6 +17,7 @@ const Applicants = (props) => {
     } else {
         if (hasCompany) {
             return (
+            <div>
             <Grid container spacing={3} style={{maxWidth: 800, paddingBottom: 100, marginLeft: 'auto', marginRight: 'auto'}}>
                 <Grid item xs={7}>
                     <h1>Applicants</h1>
@@ -28,6 +31,8 @@ const Applicants = (props) => {
                     <ListApplicants applicants={applicants} positions={positions} />
                 </Grid>
             </Grid>
+            <ApplicantBoard />
+            </div>
             )
         } else {
             return <h1>You need to create or join company before viewing applicants</h1>
