@@ -14,13 +14,14 @@ import { Link, withRouter } from 'react-router-dom'
 
 import Overview from './applicant/Overview'
 import ReviewsAndNotes from './applicant/ReviewsAndNotes'
+import Portfolio from './applicant/Portfolio'
 
-import {fetchApplicantReviews} from '../../redux/actions/applicantsActions'
+import {fetchApplicantReviews, fetchApplicantPortfolio, fetchApplicantExperience} from '../../redux/actions/applicantsActions'
 
 const ViewApplicant = (props) => {
     const { match: { params } } = props
     const applicantId = params.applicantId
-    const {user, positions, skills, applicants, reviews, new_review, loadingApplicants, loadingOpenPositions, loadingUser, loadingCompany, hasCompany, dispatch} = props
+    const {user, positions, skills, applicants, experience, portfolio, reviews, new_review, loadingApplicants, loadingOpenPositions, loadingUser, loadingCompany, hasCompany, dispatch} = props
 
     const [tabValue, setTabValue] = useState(0)
     const handleTabChange = (event, newValue) => {
@@ -29,6 +30,8 @@ const ViewApplicant = (props) => {
 
     useEffect(() => {
         dispatch(fetchApplicantReviews(params.applicantId))
+        dispatch(fetchApplicantPortfolio(params.applicantId))
+        dispatch(fetchApplicantExperience(params.applicantId))
     }, [params.applicantId, dispatch])
 
     if (loadingUser || loadingCompany || loadingOpenPositions || loadingApplicants) {
@@ -61,18 +64,22 @@ const ViewApplicant = (props) => {
                     <AppBar position="static">
                         <Tabs value={tabValue} onChange={handleTabChange} aria-label="applicant tabs">
                             <Tab label="Overview" id="overview" aria-controls="overview" />
-                            <Tab label="Reviewes and notes" id="reviewes_notes" aria-controls="reviewes_notes" />
+                            <Tab label="Reviewes" id="reviewes_notes" aria-controls="reviewes_notes" />
+                            <Tab label="Portfolio" id="portfolio" aria-controls="portfolio" />
                             <Tab label="Contracts" id="contracts" aria-controls="contracts" />
                         </Tabs>
                     </AppBar>
                 </Grid>
                 <Grid item xs={12} hidden={tabValue !== 0}>
-                    <Overview positions={positions} skills={skills} applicant={applicant} />
+                    <Overview positions={positions} experience={experience} skills={skills} applicant={applicant} />
                 </Grid>
                 <Grid item xs={12} hidden={tabValue !== 1}>
                     <ReviewsAndNotes applicantId={applicantId} reviews={reviews} new_review={new_review} user={user} dispatch={dispatch} />
                 </Grid>
                 <Grid item xs={12} hidden={tabValue !== 2}>
+                    <Portfolio portfolio={portfolio} />
+                </Grid>
+                <Grid item xs={12} hidden={tabValue !== 3}>
                     <h1>Contracts</h1>
                     <ul>
                         <li>NDA</li>
@@ -96,6 +103,8 @@ export default withRouter(connect((state) => {
         positions: state.openpositions.positions,
         skills: state.project.skills,
         applicants: state.applicants.applicants,
+        portfolio: state.applicants.portfolio,
+        experience: state.applicants.experience,
         reviews: state.applicants.reviews,
         new_review: state.applicants.new_review,
         loadingApplicants: state.applicants.loadingApplicants,

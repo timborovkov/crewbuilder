@@ -7,6 +7,7 @@ import TableContainer from '@material-ui/core/TableContainer'
 import TableRow from '@material-ui/core/TableRow'
 import Paper from '@material-ui/core/Paper'
 import Button from '@material-ui/core/Button'
+import Grid from '@material-ui/core/Grid'
 import moment from 'moment'
 
 import { Link, withRouter } from 'react-router-dom'
@@ -16,6 +17,7 @@ const Overview = (props) => {
     const positions = props.positions
     const skills = props.skills
     const applicant = props.applicant
+    const experience = props.experience
 
     var applicant_skills = [];
     for (let i = 0; i < applicant.skills.length; i++) {
@@ -117,10 +119,29 @@ const Overview = (props) => {
                         {applicant.about_me}
                     </TableCell>
                 </TableRow>
+                <TableRow>
+                    <TableCell component="th" scope="row">
+                        <b>Experience</b>
+                    </TableCell>
+                    <TableCell align="right">
+                        <Grid container>
+                        {Object.keys(experience).map((key)=>(
+                            <Grid item xs={12} style={{paddingTop:10, paddingBottom:10}} key={key}>
+                                <p><strong>{experience[key].position} @ {experience[key].company} in {experience[key].location}</strong></p>
+                                <p>{experience[key].description}</p>
+                                {experience[key].current
+                                ? <p>{moment(new Date(experience[key].date_start.seconds*1000)).format("DD.MM.YYYY")} - {"Current"}</p>
+                                : <p>{moment(new Date(experience[key].date_start.seconds*1000)).format("DD.MM.YYYY")} - {moment(new Date(experience[key].date_end.seconds*1000)).format("DD.MM.YYYY")}</p>
+                                }
+                                <hr/>
+                            </Grid>
+                        ))}
+                        </Grid>
+                    </TableCell>
+                </TableRow>
             </TableBody>
         </Table>
     </TableContainer>
-
     </div>)
 
 }

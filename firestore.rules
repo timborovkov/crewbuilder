@@ -21,7 +21,13 @@ service cloud.firestore {
     match /applicants/{applicantId}/reviews/{reviewId} {
       allow read, write, update: if get(/databases/$(database)/documents/users/$(request.auth.uid)).data.company == get(/databases/$(database)/documents/applicants/$(applicantId)).data.company
     }
-    
+    match /applicants/{applicantId}/portfolio/{portfolioId} {
+      allow read, write, update: if get(/databases/$(database)/documents/users/$(request.auth.uid)).data.company == get(/databases/$(database)/documents/applicants/$(applicantId)).data.company
+    }
+    match /applicants/{applicantId}/experience/{experienceId} {
+      allow read, write, update: if get(/databases/$(database)/documents/users/$(request.auth.uid)).data.company == get(/databases/$(database)/documents/applicants/$(applicantId)).data.company
+    }
+
     match /company/{companyid} {
       allow create: if get(/databases/$(database)/documents/users/$(request.auth.uid)).data.company == ""
       allow read, write, update: if get(/databases/$(database)/documents/users/$(request.auth.uid)).data.company == companyid

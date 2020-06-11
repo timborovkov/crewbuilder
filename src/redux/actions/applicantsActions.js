@@ -38,3 +38,27 @@ export function removeReview(applicant, key) {
         });
     }
 }
+
+export function fetchApplicantPortfolio(applicant) {
+    return function(dispatch) {
+        Firebase.firestore().collection("applicants").doc(applicant).collection('portfolio').get().then((querySnapshot) => {
+            var portfolioFound = {}
+            querySnapshot.forEach((portfoliodoc)=>{
+                portfolioFound[portfoliodoc.id] = portfoliodoc.data()
+            })
+            dispatch({type: 'APPLICANT_PORTFOLIO_FETCHED', 'payload': portfolioFound})
+        })
+    }
+}
+
+export function fetchApplicantExperience(applicant) {
+    return function(dispatch) {
+        Firebase.firestore().collection("applicants").doc(applicant).collection('experience').orderBy("date_start", "desc").get().then((querySnapshot) => {
+            var experienceFound = {}
+            querySnapshot.forEach((experiencedoc)=>{
+                experienceFound[experiencedoc.id] = experiencedoc.data()
+            })
+            dispatch({type: 'APPLICANT_EXPERIENCE_FETCHED', 'payload': experienceFound})
+        })
+    }
+}
