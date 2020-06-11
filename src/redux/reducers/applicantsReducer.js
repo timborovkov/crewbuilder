@@ -13,6 +13,7 @@ const initial = {
         name: '',
         website: '',
         linkedin: '',
+        github: '',
         email: '',
         phone: '',
         skills: [], // Skill IDs
