@@ -18,7 +18,7 @@ const Applicants = (props) => {
         if (hasCompany) {
             return (
             <div>
-            <Grid container spacing={3} style={{maxWidth: 800, paddingBottom: 100, marginLeft: 'auto', marginRight: 'auto'}}>
+            <Grid container spacing={3} style={{paddingBottom: 100}}>
                 <Grid item xs={7}>
                     <h1>Applicants</h1>
                 </Grid>
@@ -28,10 +28,9 @@ const Applicants = (props) => {
                     </Fab>
                 </Grid>
                 <Grid item xs={12}>
-                    <ListApplicants applicants={applicants} positions={positions} />
+                    <ApplicantBoard applicants={applicants} />
                 </Grid>
             </Grid>
-            <ApplicantBoard />
             </div>
             )
         } else {
