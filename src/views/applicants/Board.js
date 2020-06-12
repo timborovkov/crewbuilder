@@ -6,6 +6,8 @@ import Button from '@material-ui/core/Button'
 import { Link, withRouter } from 'react-router-dom'
 import { DragDropContext, Droppable, Draggable } from 'react-beautiful-dnd';
 
+import {changeApplicantStage} from '../../redux/actions/applicantsActions'
+
 // a little function to help us with reordering the result
 const reorder = (arr, old_index, new_index) => {
     if (new_index >= arr.length) {
@@ -21,7 +23,7 @@ const reorder = (arr, old_index, new_index) => {
 /**
  * Moves an item from one list to another list.
  */
-const move = (source, destination, droppableSource, droppableDestination) => {
+const move = (source, destination, droppableSource, droppableDestination, dispatch) => {
     const sourceClone = Array.from(source)
     const destClone = Array.from(destination)
     const [removed] = sourceClone.splice(droppableSource.index, 1)
@@ -32,12 +34,16 @@ const move = (source, destination, droppableSource, droppableDestination) => {
     result[droppableSource.droppableId] = sourceClone
     result[droppableDestination.droppableId] = destClone
 
+    dispatch(changeApplicantStage(removed.key, droppableDestination.droppableId))
+
     return result
 }
 
 const ApplicantBoard = (props) => {
 
     const applicants = props.applicants
+    const dispatch = props.dispatch
+
     const [inbox, setInbox] = useState([]);
     const [reviewing, setReviewing] = useState([]);
     const [interview, setInterview] = useState([]);
@@ -191,7 +197,8 @@ const ApplicantBoard = (props) => {
                 moveFrom,
                 moveTo,
                 source,
-                destination
+                destination,
+                dispatch
             )
             
             if (source.droppableId === 'inbox' || destination.droppableId === 'inbox') {

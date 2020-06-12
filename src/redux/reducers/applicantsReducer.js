@@ -63,6 +63,11 @@ export default (state=initial, action) => {
         case "APPLICANT_EXPERIENCE_FETCHED": {
             return {...state, experience: action.payload}
         }
+        case "APPLICANT_STAGE_CHANGE": {
+            var newApplicants = {...state.applicants}
+            newApplicants[action.payload.applicant]['stage'] = action.payload.stage
+            return {...state, applicants: newApplicants}
+        }
         default: {
             return state
         }
