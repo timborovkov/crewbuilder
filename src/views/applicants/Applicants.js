@@ -5,7 +5,6 @@ import Fab from '@material-ui/core/Fab'
 import AddIcon from '@material-ui/icons/Add'
 import Grid from '@material-ui/core/Grid'
 import { Link, withRouter } from 'react-router-dom'
-import ListApplicants from './ListApplicants'
 
 import ApplicantBoard from './Board'
 
