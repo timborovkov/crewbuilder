@@ -1,7 +1,9 @@
 import React, {useState, useEffect} from 'react'
 import Grid from '@material-ui/core/Grid'
 import Paper from '@material-ui/core/Paper'
+import Button from '@material-ui/core/Button'
 
+import { Link, withRouter } from 'react-router-dom'
 import { DragDropContext, Droppable, Draggable } from 'react-beautiful-dnd';
 
 // a little function to help us with reordering the result
@@ -34,44 +36,8 @@ const move = (source, destination, droppableSource, droppableDestination) => {
 }
 
 const ApplicantBoard = (props) => {
-    const [applicants, setApplicants] = useState({
-        "a": {
-            name: "A",
-            status: 'inbox'
-        },
-        "b": {
-            name: "B",
-            status: 'inbox'
-        },
-        "c": {
-            name: "C",
-            status: 'inbox'
-        },
-        "d": {
-            name: "D",
-            status: 'inbox'
-        },
-        "e": {
-            name: "E",
-            status: 'inbox'
-        },
-        "f": {
-            name: "F",
-            status: 'inbox'
-        },
-        "g": {
-            name: "G",
-            status: 'reviewing'
-        },
-        "h": {
-            name: "H",
-            status: 'reviewing'
-        },
-        "i": {
-            name: "I",
-            status: 'reviewing'
-        },
-    });
+
+    const applicants = props.applicants
     const [inbox, setInbox] = useState([]);
     const [reviewing, setReviewing] = useState([]);
     const [interview, setInterview] = useState([]);
@@ -87,24 +53,24 @@ const ApplicantBoard = (props) => {
         var newApproved = []
         var newRejected = []
         Object.keys(applicants).map((key) => {
-            switch(applicants[key].status) {
+            switch(applicants[key].stage) {
                 case "inbox":
-                    newInbox.push(applicants[key])
+                    newInbox.push({...applicants[key], key: key})
                     break;
                 case "reviewing":
-                    newReviewing.push(applicants[key])
+                    newReviewing.push({...applicants[key], key: key})
                     break;
                 case "interview":
-                    newInterview.push(applicants[key])
+                    newInterview.push({...applicants[key], key: key})
                     break;
                 case "offered":
-                    newOffered.push(applicants[key])
+                    newOffered.push({...applicants[key], key: key})
                     break;
                 case "approved":
-                    newApproved.push(applicants[key])
+                    newApproved.push({...applicants[key], key: key})
                     break;
                 case "rejected":
-                    newRejected.push(applicants[key])
+                    newRejected.push({...applicants[key], key: key})
                     break;
                 default:
                     // Skip
@@ -251,17 +217,24 @@ const ApplicantBoard = (props) => {
     return (
     <Grid container spacing={3}>
     <DragDropContext onDragEnd={onDragEnd}>
-        <Grid item xs={2}>
+        <Grid item xs={12} lg={2}>
             <h2>Inbox</h2>
             <Droppable droppableId="inbox">
             {(provided, snapshot) => (
-                <div ref={provided.innerRef}>
+                <div ref={provided.innerRef} style={{paddingBottom:100}}>
                     {inbox.map((item, index) => (
                         <Draggable key={item.name} draggableId={item.name} index={index}>
                             {(provided, snapshot) => (
                                 <div ref={provided.innerRef} {...provided.draggableProps} {...provided.dragHandleProps}>
                                     <Paper style={{padding: 20, marginTop: 10}}>
-                                        <p style={{margin:0}}><strong>{item.name}</strong></p>
+                                        <Grid container>
+                                        <Grid item xs={8}>
+                                            <p style={{margin:0}}><strong>{item.name}</strong></p>
+                                        </Grid>
+                                        <Grid item xs={4}>
+                                            <Button component={Link} to={'/applicants/'+item.key} variant="contained" color="primary" style={{float: 'right'}}>View</Button>
+                                        </Grid>
+                                        </Grid>
                                     </Paper>
                                 </div>
                             )}
@@ -272,17 +245,24 @@ const ApplicantBoard = (props) => {
             )}
             </Droppable>
         </Grid>
-        <Grid item xs={2}>
+        <Grid item xs={12} lg={2}>
             <h2>Reviewing</h2>
             <Droppable droppableId="reviewing">
             {(provided, snapshot) => (
-                <div ref={provided.innerRef}>
+                <div ref={provided.innerRef} style={{paddingBottom:100}}>
                     {reviewing.map((item, index) => (
                         <Draggable key={item.name} draggableId={item.name} index={index}>
                             {(provided, snapshot) => (
                                 <div ref={provided.innerRef} {...provided.draggableProps} {...provided.dragHandleProps}>
                                     <Paper style={{padding: 20, marginTop: 10}}>
-                                        <p style={{margin:0}}><strong>{item.name}</strong></p>
+                                        <Grid container>
+                                        <Grid item xs={8}>
+                                            <p style={{margin:0}}><strong>{item.name}</strong></p>
+                                        </Grid>
+                                        <Grid item xs={4}>
+                                            <Button component={Link} to={'/applicants/'+item.key} variant="contained" color="primary" style={{float: 'right'}}>View</Button>
+                                        </Grid>
+                                        </Grid>
                                     </Paper>
                                 </div>
                             )}
@@ -293,17 +273,24 @@ const ApplicantBoard = (props) => {
             )}
             </Droppable>
         </Grid>
-        <Grid item xs={2}>
+        <Grid item xs={12} lg={2}>
             <h2>Interview</h2>
             <Droppable droppableId="interview">
             {(provided, snapshot) => (
-                <div ref={provided.innerRef}>
+                <div ref={provided.innerRef} style={{paddingBottom:100}}>
                     {interview.map((item, index) => (
                         <Draggable key={item.name} draggableId={item.name} index={index}>
                             {(provided, snapshot) => (
                                 <div ref={provided.innerRef} {...provided.draggableProps} {...provided.dragHandleProps}>
                                     <Paper style={{padding: 20, marginTop: 10}}>
-                                        <p style={{margin:0}}><strong>{item.name}</strong></p>
+                                        <Grid container>
+                                        <Grid item xs={8}>
+                                            <p style={{margin:0}}><strong>{item.name}</strong></p>
+                                        </Grid>
+                                        <Grid item xs={4}>
+                                            <Button component={Link} to={'/applicants/'+item.key} variant="contained" color="primary" style={{float: 'right'}}>View</Button>
+                                        </Grid>
+                                        </Grid>
                                     </Paper>
                                 </div>
                             )}
@@ -314,17 +301,24 @@ const ApplicantBoard = (props) => {
             )}
             </Droppable>
         </Grid>
-        <Grid item xs={2}>
+        <Grid item xs={12} lg={2}>
             <h2>Offered</h2>
             <Droppable droppableId="offered">
             {(provided, snapshot) => (
-                <div ref={provided.innerRef}>
+                <div ref={provided.innerRef} style={{paddingBottom:100}}>
                     {offered.map((item, index) => (
                         <Draggable key={item.name} draggableId={item.name} index={index}>
                             {(provided, snapshot) => (
                                 <div ref={provided.innerRef} {...provided.draggableProps} {...provided.dragHandleProps}>
                                     <Paper style={{padding: 20, marginTop: 10}}>
-                                        <p style={{margin:0}}><strong>{item.name}</strong></p>
+                                        <Grid container>
+                                        <Grid item xs={8}>
+                                            <p style={{margin:0}}><strong>{item.name}</strong></p>
+                                        </Grid>
+                                        <Grid item xs={4}>
+                                            <Button component={Link} to={'/applicants/'+item.key} variant="contained" color="primary" style={{float: 'right'}}>View</Button>
+                                        </Grid>
+                                        </Grid>
                                     </Paper>
                                 </div>
                             )}
@@ -335,17 +329,24 @@ const ApplicantBoard = (props) => {
             )}
             </Droppable>
         </Grid>
-        <Grid item xs={2}>
+        <Grid item xs={12} lg={2}>
             <h2>Approved</h2>
             <Droppable droppableId="approved">
             {(provided, snapshot) => (
-                <div ref={provided.innerRef}>
+                <div ref={provided.innerRef} style={{paddingBottom:100}}>
                     {approved.map((item, index) => (
                         <Draggable key={item.name} draggableId={item.name} index={index}>
                             {(provided, snapshot) => (
                                 <div ref={provided.innerRef} {...provided.draggableProps} {...provided.dragHandleProps}>
                                     <Paper style={{padding: 20, marginTop: 10}}>
-                                        <p style={{margin:0}}><strong>{item.name}</strong></p>
+                                        <Grid container>
+                                        <Grid item xs={8}>
+                                            <p style={{margin:0}}><strong>{item.name}</strong></p>
+                                        </Grid>
+                                        <Grid item xs={4}>
+                                            <Button component={Link} to={'/applicants/'+item.key} variant="contained" color="primary" style={{float: 'right'}}>View</Button>
+                                        </Grid>
+                                        </Grid>
                                     </Paper>
                                 </div>
                             )}
@@ -356,17 +357,24 @@ const ApplicantBoard = (props) => {
             )}
             </Droppable>
         </Grid>
-        <Grid item xs={2}>
+        <Grid item xs={12} lg={2}>
             <h2>Rejected</h2>
             <Droppable droppableId="rejected">
             {(provided, snapshot) => (
-                <div ref={provided.innerRef}>
+                <div ref={provided.innerRef} style={{paddingBottom:100}}>
                     {rejected.map((item, index) => (
                         <Draggable key={item.name} draggableId={item.name} index={index}>
                             {(provided, snapshot) => (
                                 <div ref={provided.innerRef} {...provided.draggableProps} {...provided.dragHandleProps}>
                                     <Paper style={{padding: 20, marginTop: 10}}>
-                                        <p style={{margin:0}}><strong>{item.name}</strong></p>
+                                        <Grid container>
+                                        <Grid item xs={8}>
+                                            <p style={{margin:0}}><strong>{item.name}</strong></p>
+                                        </Grid>
+                                        <Grid item xs={4}>
+                                            <Button component={Link} to={'/applicants/'+item.key} variant="contained" color="primary" style={{float: 'right'}}>View</Button>
+                                        </Grid>
+                                        </Grid>
                                     </Paper>
                                 </div>
                             )}
@@ -382,4 +390,4 @@ const ApplicantBoard = (props) => {
     )
 }
 
-export default ApplicantBoard
+export default withRouter(ApplicantBoard)
