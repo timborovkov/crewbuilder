@@ -9,7 +9,7 @@ import { Link, withRouter } from 'react-router-dom'
 import ApplicantBoard from './Board'
 
 const Applicants = (props) => {
-    var {applicants, positions, hasCompany, loadingApplicants, loadingCompany, loadingOpenPositions, loadingUser} = props
+    var {applicants, positions, hasCompany, loadingApplicants, loadingCompany, loadingOpenPositions, loadingUser, dispatch} = props
     
     if (loadingApplicants || loadingUser || loadingCompany || loadingOpenPositions) {
         return <h1>Loading...</h1>
@@ -27,7 +27,7 @@ const Applicants = (props) => {
                     </Fab>
                 </Grid>
                 <Grid item xs={12}>
-                    <ApplicantBoard applicants={applicants} />
+                    <ApplicantBoard applicants={applicants} dispatch={dispatch} />
                 </Grid>
             </Grid>
             </div>

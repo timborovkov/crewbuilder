@@ -46,7 +46,7 @@ export function fetchApplicantPortfolio(applicant) {
             querySnapshot.forEach((portfoliodoc)=>{
                 portfolioFound[portfoliodoc.id] = portfoliodoc.data()
             })
-            dispatch({type: 'APPLICANT_PORTFOLIO_FETCHED', 'payload': portfolioFound})
+            dispatch({type: 'APPLICANT_PORTFOLIO_FETCHED', payload: portfolioFound})
         })
     }
 }
@@ -58,7 +58,20 @@ export function fetchApplicantExperience(applicant) {
             querySnapshot.forEach((experiencedoc)=>{
                 experienceFound[experiencedoc.id] = experiencedoc.data()
             })
-            dispatch({type: 'APPLICANT_EXPERIENCE_FETCHED', 'payload': experienceFound})
+            dispatch({type: 'APPLICANT_EXPERIENCE_FETCHED', payload: experienceFound})
+        })
+    }
+}
+
+export function changeApplicantStage(applicant, stage) {
+    return function(dispatch) {
+        Firebase.firestore().collection("applicants").doc(applicant).update({
+            stage: stage
+        }).then(()=>{
+           dispatch({type: 'APPLICANT_STAGE_CHANGE', payload: {
+            applicant: applicant,
+            stage: stage
+           }}) 
         })
     }
 }
