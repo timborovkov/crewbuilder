@@ -1,12 +1,10 @@
 import React, {useState, useEffect} from 'react'
+
 import Grid from '@material-ui/core/Grid'
-import Paper from '@material-ui/core/Paper'
-import Button from '@material-ui/core/Button'
-
-import { Link, withRouter } from 'react-router-dom'
-import { DragDropContext, Droppable, Draggable } from 'react-beautiful-dnd';
-
+import { DragDropContext } from 'react-beautiful-dnd';
 import {changeApplicantStage} from '../../redux/actions/applicantsActions'
+
+import DroppableColumns from './DroppableColumns'
 
 // a little function to help us with reordering the result
 const reorder = (arr, old_index, new_index) => {
@@ -224,177 +222,15 @@ const ApplicantBoard = (props) => {
     return (
     <Grid container spacing={3}>
     <DragDropContext onDragEnd={onDragEnd}>
-        <Grid item xs={12} lg={2}>
-            <h2>Inbox</h2>
-            <Droppable droppableId="inbox">
-            {(provided, snapshot) => (
-                <div ref={provided.innerRef} style={{paddingBottom:100}}>
-                    {inbox.map((item, index) => (
-                        <Draggable key={item.name} draggableId={item.name} index={index}>
-                            {(provided, snapshot) => (
-                                <div ref={provided.innerRef} {...provided.draggableProps} {...provided.dragHandleProps}>
-                                    <Paper style={{padding: 20, marginTop: 10}}>
-                                        <Grid container>
-                                        <Grid item xs={8}>
-                                            <p style={{margin:0}}><strong>{item.name}</strong></p>
-                                        </Grid>
-                                        <Grid item xs={4}>
-                                            <Button component={Link} to={'/applicants/'+item.key} variant="contained" color="primary" style={{float: 'right'}}>View</Button>
-                                        </Grid>
-                                        </Grid>
-                                    </Paper>
-                                </div>
-                            )}
-                        </Draggable>
-                    ))}
-                    {provided.placeholder}
-                </div>
-            )}
-            </Droppable>
-        </Grid>
-        <Grid item xs={12} lg={2}>
-            <h2>Reviewing</h2>
-            <Droppable droppableId="reviewing">
-            {(provided, snapshot) => (
-                <div ref={provided.innerRef} style={{paddingBottom:100}}>
-                    {reviewing.map((item, index) => (
-                        <Draggable key={item.name} draggableId={item.name} index={index}>
-                            {(provided, snapshot) => (
-                                <div ref={provided.innerRef} {...provided.draggableProps} {...provided.dragHandleProps}>
-                                    <Paper style={{padding: 20, marginTop: 10}}>
-                                        <Grid container>
-                                        <Grid item xs={8}>
-                                            <p style={{margin:0}}><strong>{item.name}</strong></p>
-                                        </Grid>
-                                        <Grid item xs={4}>
-                                            <Button component={Link} to={'/applicants/'+item.key} variant="contained" color="primary" style={{float: 'right'}}>View</Button>
-                                        </Grid>
-                                        </Grid>
-                                    </Paper>
-                                </div>
-                            )}
-                        </Draggable>
-                    ))}
-                    {provided.placeholder}
-                </div>
-            )}
-            </Droppable>
-        </Grid>
-        <Grid item xs={12} lg={2}>
-            <h2>Interview</h2>
-            <Droppable droppableId="interview">
-            {(provided, snapshot) => (
-                <div ref={provided.innerRef} style={{paddingBottom:100}}>
-                    {interview.map((item, index) => (
-                        <Draggable key={item.name} draggableId={item.name} index={index}>
-                            {(provided, snapshot) => (
-                                <div ref={provided.innerRef} {...provided.draggableProps} {...provided.dragHandleProps}>
-                                    <Paper style={{padding: 20, marginTop: 10}}>
-                                        <Grid container>
-                                        <Grid item xs={8}>
-                                            <p style={{margin:0}}><strong>{item.name}</strong></p>
-                                        </Grid>
-                                        <Grid item xs={4}>
-                                            <Button component={Link} to={'/applicants/'+item.key} variant="contained" color="primary" style={{float: 'right'}}>View</Button>
-                                        </Grid>
-                                        </Grid>
-                                    </Paper>
-                                </div>
-                            )}
-                        </Draggable>
-                    ))}
-                    {provided.placeholder}
-                </div>
-            )}
-            </Droppable>
-        </Grid>
-        <Grid item xs={12} lg={2}>
-            <h2>Offered</h2>
-            <Droppable droppableId="offered">
-            {(provided, snapshot) => (
-                <div ref={provided.innerRef} style={{paddingBottom:100}}>
-                    {offered.map((item, index) => (
-                        <Draggable key={item.name} draggableId={item.name} index={index}>
-                            {(provided, snapshot) => (
-                                <div ref={provided.innerRef} {...provided.draggableProps} {...provided.dragHandleProps}>
-                                    <Paper style={{padding: 20, marginTop: 10}}>
-                                        <Grid container>
-                                        <Grid item xs={8}>
-                                            <p style={{margin:0}}><strong>{item.name}</strong></p>
-                                        </Grid>
-                                        <Grid item xs={4}>
-                                            <Button component={Link} to={'/applicants/'+item.key} variant="contained" color="primary" style={{float: 'right'}}>View</Button>
-                                        </Grid>
-                                        </Grid>
-                                    </Paper>
-                                </div>
-                            )}
-                        </Draggable>
-                    ))}
-                    {provided.placeholder}
-                </div>
-            )}
-            </Droppable>
-        </Grid>
-        <Grid item xs={12} lg={2}>
-            <h2>Approved</h2>
-            <Droppable droppableId="approved">
-            {(provided, snapshot) => (
-                <div ref={provided.innerRef} style={{paddingBottom:100}}>
-                    {approved.map((item, index) => (
-                        <Draggable key={item.name} draggableId={item.name} index={index}>
-                            {(provided, snapshot) => (
-                                <div ref={provided.innerRef} {...provided.draggableProps} {...provided.dragHandleProps}>
-                                    <Paper style={{padding: 20, marginTop: 10}}>
-                                        <Grid container>
-                                        <Grid item xs={8}>
-                                            <p style={{margin:0}}><strong>{item.name}</strong></p>
-                                        </Grid>
-                                        <Grid item xs={4}>
-                                            <Button component={Link} to={'/applicants/'+item.key} variant="contained" color="primary" style={{float: 'right'}}>View</Button>
-                                        </Grid>
-                                        </Grid>
-                                    </Paper>
-                                </div>
-                            )}
-                        </Draggable>
-                    ))}
-                    {provided.placeholder}
-                </div>
-            )}
-            </Droppable>
-        </Grid>
-        <Grid item xs={12} lg={2}>
-            <h2>Rejected</h2>
-            <Droppable droppableId="rejected">
-            {(provided, snapshot) => (
-                <div ref={provided.innerRef} style={{paddingBottom:100}}>
-                    {rejected.map((item, index) => (
-                        <Draggable key={item.name} draggableId={item.name} index={index}>
-                            {(provided, snapshot) => (
-                                <div ref={provided.innerRef} {...provided.draggableProps} {...provided.dragHandleProps}>
-                                    <Paper style={{padding: 20, marginTop: 10}}>
-                                        <Grid container>
-                                        <Grid item xs={8}>
-                                            <p style={{margin:0}}><strong>{item.name}</strong></p>
-                                        </Grid>
-                                        <Grid item xs={4}>
-                                            <Button component={Link} to={'/applicants/'+item.key} variant="contained" color="primary" style={{float: 'right'}}>View</Button>
-                                        </Grid>
-                                        </Grid>
-                                    </Paper>
-                                </div>
-                            )}
-                        </Draggable>
-                    ))}
-                    {provided.placeholder}
-                </div>
-            )}
-            </Droppable>
-        </Grid>
+        <DroppableColumns title={"Inbox"} items={inbox} droppableId={"inbox"} />
+        <DroppableColumns title={"Reviewing"} items={reviewing} droppableId={"reviewing"} />
+        <DroppableColumns title={"Interview"} items={interview} droppableId={"interview"} />
+        <DroppableColumns title={"Offered"} items={offered} droppableId={"offered"} />
+        <DroppableColumns title={"Approved"} items={approved} droppableId={"approved"} />
+        <DroppableColumns title={"Rejected"} items={rejected} droppableId={"rejected"} />
     </DragDropContext>
     </Grid>
     )
 }
 
-export default withRouter(ApplicantBoard)
+export default ApplicantBoard
