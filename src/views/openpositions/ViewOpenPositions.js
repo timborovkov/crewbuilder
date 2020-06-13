@@ -10,11 +10,12 @@ import Tab from '@material-ui/core/Tab'
 import { connect } from 'react-redux'
 import { Link, withRouter } from 'react-router-dom'
 import Overview from './position/Overview'
+import Applicants from './position/Applicants'
 
 const ViewOpenPositions = (props) => {
     const { match: { params } } = props
     const positionId = params.positionId
-    const {positions, skills, loadingOpenPositions, loadingUser, loadingCompany, hasCompany} = props
+    const {positions, applicants, skills, loadingOpenPositions, loadingUser, loadingCompany, hasCompany} = props
 
     const [tabValue, setTabValue] = useState(0);
     const handleTabChange = (event, newValue) => {
@@ -56,7 +57,7 @@ const ViewOpenPositions = (props) => {
                     <Overview position={position} skills={skills} />
                 </Grid>
                 <Grid item xs={12} hidden={tabValue !== 1}>
-                    <h1>Applicants</h1>
+                    <Applicants applicants={applicants} positionId={positionId} />
                 </Grid>
             </Grid>
             </div>
@@ -70,6 +71,7 @@ const ViewOpenPositions = (props) => {
 export default withRouter(connect((state) => {
     return {
         positions: state.openpositions.positions,
+        applicants: state.applicants.applicants,
         skills: state.project.skills,
         loadingOpenPositions: state.openpositions.loadingOpenPositions,
         loadingUser: state.user.loadingUser,
