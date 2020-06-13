@@ -1,10 +1,5 @@
 import React from 'react'
-
-import Paper from '@material-ui/core/Paper'
-import Button from '@material-ui/core/Button'
-import Grid from '@material-ui/core/Grid'
-import TextField from '@material-ui/core/TextField';
-
+import { Paper, Button, Grid, TextField } from '@material-ui/core'
 import moment from 'moment'
 
 import {createNewReview, removeReview} from '../../../redux/actions/applicantsActions'

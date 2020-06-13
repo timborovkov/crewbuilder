@@ -1,8 +1,6 @@
 import React from 'react'
 
-import Grid from '@material-ui/core/Grid'
-import Paper from '@material-ui/core/Paper'
-import Button from '@material-ui/core/Button'
+import { Button, Paper, Grid } from '@material-ui/core'
 
 import { Link, withRouter } from 'react-router-dom'
 import { Droppable, Draggable } from 'react-beautiful-dnd';

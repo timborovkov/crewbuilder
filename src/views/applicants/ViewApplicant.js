@@ -1,15 +1,7 @@
 import React, { useEffect, useState } from 'react'
+import { Button, Grid, IconButton, AppBar, Tabs, Tab } from '@material-ui/core'
+import { ArrowBack, LinkedIn, GitHub, Web } from '@material-ui/icons'
 
-import Grid from '@material-ui/core/Grid'
-import Button from '@material-ui/core/Button'
-import IconButton from '@material-ui/core/IconButton'
-import AppBar from '@material-ui/core/AppBar'
-import Tabs from '@material-ui/core/Tabs'
-import Tab from '@material-ui/core/Tab'
-import ArrowBack from '@material-ui/icons/ArrowBack'
-import LinkedIn from '@material-ui/icons/LinkedIn'
-import GitHub from '@material-ui/icons/GitHub'
-import Web from '@material-ui/icons/Web'
 import { connect } from 'react-redux'
 import { Link, withRouter } from 'react-router-dom'
 
