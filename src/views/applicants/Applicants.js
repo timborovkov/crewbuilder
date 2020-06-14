@@ -7,7 +7,7 @@ import ApplicantBoard from './Board'
 import ApplicantFilters from './ApplicantFilters'
 
 const Applicants = (props) => {
-    var {applicants, positions, hasCompany, loadingApplicants, loadingCompany, loadingOpenPositions, loadingUser, dispatch} = props
+    var {applicants, skills, hasCompany, loadingApplicants, loadingCompany, loadingUser, dispatch} = props
     
     const [filteredApplicants, setFilteredApplicants] = useState({})
 
@@ -15,7 +15,7 @@ const Applicants = (props) => {
         setFilteredApplicants(applicants)
     }, [applicants])
 
-    if (loadingApplicants || loadingUser || loadingCompany || loadingOpenPositions) {
+    if (loadingApplicants || loadingUser || loadingCompany) {
         return <h1>Loading...</h1>
     } else {
         if (hasCompany) {
@@ -31,7 +31,7 @@ const Applicants = (props) => {
                     </Fab>
                 </Grid>
                 <Grid item xs={12}>
-                    <ApplicantFilters applicants={applicants} setFilteredApplicants={setFilteredApplicants} />
+                    <ApplicantFilters applicants={applicants} setFilteredApplicants={setFilteredApplicants} skills={skills} />
                 </Grid>
                 <Grid item xs={12}>
                     <ApplicantBoard applicants={filteredApplicants} dispatch={dispatch} />
@@ -48,11 +48,10 @@ const Applicants = (props) => {
 export default withRouter(connect((state) => {
     return {
         applicants: state.applicants.applicants,
+        skills: state.project.skills,
         loadingApplicants: state.applicants.loadingApplicants,
         loadingUser: state.user.loadingUser,
         loadingCompany: state.company.loadingCompany,
-        loadingOpenPositions: state.openpositions.loadingOpenPositions,
-        positions: state.openpositions.positions,
         hasCompany: state.company.userHasCompany,
     }
 })(Applicants))

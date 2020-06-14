@@ -39,6 +39,8 @@ const Applicants = (props) => {
                             <TableCell><Button component={Link} to={'/applicants/'+key} style={{textDecoration: 'none'}}>View</Button></TableCell>
                         </TableRow>
                     )
+                } else {
+                    return ""
                 }
             })}
             </TableBody>
