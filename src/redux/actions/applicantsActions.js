@@ -75,3 +75,46 @@ export function changeApplicantStage(applicant, stage) {
         })
     }
 }
+
+export function createNewApplicant(new_applicant, user) {
+    return function(dispatch) {
+        var applicantData = {
+            name: new_applicant.name,
+            website: new_applicant.website,
+            linkedin: new_applicant.linkedin,
+            github: new_applicant.github,
+            email: new_applicant.email,
+            phone: new_applicant.phone,
+            skills: new_applicant.skills,
+            experience_in_years: new_applicant.experience_in_years,
+            available_hours_per_month: new_applicant.available_hours_per_month,
+            about_me: new_applicant.about_me,
+            cv_url: new_applicant.cv_url,
+            location: new_applicant.location,
+            stage: 'inbox',
+            position_applied_to: new_applicant.position_applied_to,
+            hourly_billing: new_applicant.hourly_billing,
+            expected_salary: new_applicant.expected_salary,
+            company: user.company,
+            date_created: new Date(),
+        }
+        Firebase.firestore().collection('applicants').add(applicantData).then( (doc) => {
+            Object.keys(new_applicant.experience).map((key) => {
+                Firebase.firestore().collection('applicants').doc(doc.id).collection('experience').add(new_applicant.experience[key])
+            })
+            Object.keys(new_applicant.portfolio).map((key) => {
+                Firebase.firestore().collection('applicants').doc(doc.id).collection('portfolio').add(new_applicant.portfolio[key])
+            })
+            var applicantToAdd = {}
+            applicantToAdd[doc.id] = applicantData
+            dispatch({type: 'ADD_NEW_APPLICANT', payload: applicantToAdd})
+            alert("New applicant added")
+        }).catch( error => {
+            alert(`Whoops, couldn't create the project: ${error.message}`)
+        })
+        /*
+            collection('experience')
+            collection('portfolio')
+        */
+    }
+}
