@@ -1,12 +1,7 @@
 import React, { useState } from 'react'
 
-import Grid from '@material-ui/core/Grid'
-import Button from '@material-ui/core/Button'
-import IconButton from '@material-ui/core/IconButton'
+import { Grid, Button, IconButton, AppBar, Tabs, Tab } from '@material-ui/core'
 import ArrowBack from '@material-ui/icons/ArrowBack'
-import AppBar from '@material-ui/core/AppBar'
-import Tabs from '@material-ui/core/Tabs'
-import Tab from '@material-ui/core/Tab'
 import { connect } from 'react-redux'
 import { Link, withRouter } from 'react-router-dom'
 import Overview from './position/Overview'

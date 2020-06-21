@@ -1,13 +1,6 @@
 import React from 'react'
 
-import Grid from '@material-ui/core/Grid'
-import ListItemIcon from '@material-ui/core/ListItemIcon'
-import ListItemText from '@material-ui/core/ListItemText'
-import ListItem from '@material-ui/core/ListItem'
-import List from '@material-ui/core/List'
-import ListItemSecondaryAction from '@material-ui/core/ListItemSecondaryAction'
-import IconButton from '@material-ui/core/IconButton'
-import Fab from '@material-ui/core/Fab'
+import { Grid, ListItemIcon, ListItemText, ListItem, List, ListItemSecondaryAction, IconButton, Fab } from '@material-ui/core'
 
 import AddIcon from '@material-ui/icons/Add'
 import FolderIcon from '@material-ui/icons/Folder'

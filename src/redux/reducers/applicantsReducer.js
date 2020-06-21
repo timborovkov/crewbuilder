@@ -22,16 +22,33 @@ const initial = {
         about_me: '',
         cv_url: '',
         location: '',
-        stage: 'inbox', //inbox / reviewing / send test / interview / offered / approved
+        stage: 'inbox', // inbox / reviewing / interview / offered / approved
         position_applied_to: '',
-        reviews: [],
-        notes: [],
-        activity: [],
         hourly_billing: 0,
         expected_salary: 0,
         company: '',
-        date_created: new Date()
+        date_created: new Date(),
+        experience: [],
+        portfolio: []
     },
+    new_portfolio: {
+        title: "",
+        url: "",
+        description: "",
+        thumbnail: false,
+        date: new Date()
+    },
+    new_experience: {
+        company: "",
+        current: false,
+        date_end: new Date(),
+        date_start: new Date(),
+        description: "",
+        location: "",
+        position: ""        
+    },
+    uploadingCV: false,
+    uploadingCVStatus: 0,
     loadingApplicants: true,
 }
 
@@ -45,6 +62,43 @@ export default (state=initial, action) => {
         }
         case "APPLICANTREVIEWES_FETCHED": {
             return {...state, reviews: action.payload}
+        }
+        case "ADD_NEW_APPLICANT": {
+            return {...state, applicants: {...state.applicants, ...action.payload}}
+        }
+        case "NEW_APPLICANT_CHANGE": {
+            return {...state, new_applicant: {...state.new_applicant, ...action.payload}}
+        }
+        case "ADD_EXPERIENCE_TO_NEW_APPLICANT": {
+            return {...state, new_applicant: {...state.new_applicant, experience: [...state.new_applicant.experience, state.new_experience] }}
+        }
+        case "REMOVE_EXPERIENCE_FROM_NEW_APPLICANT": {
+            var newExperience = [...state.new_applicant.experience]
+            newExperience.splice(action.dispatch, 1)
+            return {...state, new_applicant: {...state.new_applicant, experience: newExperience}}
+        }
+        case "ADD_PORTFOLIO_TO_NEW_APPLICANT": {
+            return {...state, new_applicant: {...state.new_applicant, portfolio: [...state.new_applicant.portfolio, state.new_portfolio] }}
+        }
+        case "REMOVE_PORTFOLIO_FROM_NEW_APPLICANT": {
+            var newPortfolio = [...state.new_applicant.portfolio]
+            newPortfolio.splice(action.dispatch, 1)
+            return {...state, new_applicant: {...state.new_applicant, portfolio: newPortfolio}}
+        }
+        case "NEW_EXPERIENCE_CHANGE": {
+            return {...state, new_experience: {...state.new_experience, ...action.payload}}
+        }
+        case "NEW_PORTFOLIO_CHANGE": {
+            return {...state, new_portfolio: {...state.new_portfolio, ...action.payload}}
+        }
+        case "APPLICANT_CV_UPLOADING_START": {
+            return {...state, uploadingCV: true}
+        }
+        case "APPLICANT_CV_UPLOADING_DONE": {
+            return {...state, uploadingCV: false, new_applicant: {...state.new_applicant, cv_url: action.payload}}
+        }
+        case "APPLICANT_CV_UPLOADING": {
+            return {...state, uploadingCV: true, uploadingCVStatus: action.payload}
         }
         case "NEW_APPLICANT_REVIEW_CHANGE": {
             return {...state, new_review: {...state.new_review, ...action.payload}}

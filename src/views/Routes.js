@@ -17,6 +17,7 @@ import ViewOpenPositions from './openpositions/ViewOpenPositions'
 
 import Applicants from './applicants/Applicants'
 import ViewApplicant from './applicants/ViewApplicant'
+import AddApplicant from './applicants/AddApplicant'
 
 import ComingSoon from './comingsoon/ComingSoon'
 import Error from './misc/Error'
@@ -37,7 +38,7 @@ const Routes = () => (
     <Route exact path="/openpositions/:positionId"component={ViewOpenPositions} />
 
     <Route exact path="/applicants" component={Applicants} />
-    <Route exact path="/applicants/new" component={ComingSoon} />
+    <Route exact path="/applicants/new" component={AddApplicant} />
     <Route exact path="/applicants/:applicantId"component={ViewApplicant} />
 
     <Route exact path="/landingpages" component={ComingSoon} />
