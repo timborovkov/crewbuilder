@@ -1,6 +1,5 @@
 import React, {useState, useEffect} from 'react'
 
-import Grid from '@material-ui/core/Grid'
 import { DragDropContext } from 'react-beautiful-dnd';
 import {changeApplicantStage} from '../../redux/actions/applicantsActions'
 
@@ -220,16 +219,16 @@ const ApplicantBoard = (props) => {
         }
     }
     return (
-    <Grid container spacing={3}>
     <DragDropContext onDragEnd={onDragEnd}>
+    <div  style={{overflowX:'scroll', width:'100%', height: 600, whiteSpace: 'nowrap', maxWidth: 1100}}>
         <DroppableColumns title={"Inbox"} items={inbox} droppableId={"inbox"} />
         <DroppableColumns title={"Reviewing"} items={reviewing} droppableId={"reviewing"} />
         <DroppableColumns title={"Interview"} items={interview} droppableId={"interview"} />
         <DroppableColumns title={"Offered"} items={offered} droppableId={"offered"} />
         <DroppableColumns title={"Approved"} items={approved} droppableId={"approved"} />
         <DroppableColumns title={"Rejected"} items={rejected} droppableId={"rejected"} />
+    </div>
     </DragDropContext>
-    </Grid>
     )
 }
 
