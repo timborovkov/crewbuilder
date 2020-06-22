@@ -12,7 +12,7 @@ const DroppableColumns = (props) => {
     const items = props.items
 
     return (
-        <Grid item md={2} style={{background: '#efefef',border: '1px solid #fff'}}>
+        <div style={{background: '#efefef',border: '1px solid #fff', width: 300, display:'inline-block', height: 500, overflowY:'scroll', padding: 10}}>
             <h2>{title}</h2>
             <Droppable droppableId={droppableId}>
             {(provided, snapshot) => (
@@ -39,7 +39,7 @@ const DroppableColumns = (props) => {
                 </div>
             )}
             </Droppable>
-        </Grid>
+        </div>
     )
 
 }

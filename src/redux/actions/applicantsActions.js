@@ -101,9 +101,11 @@ export function createNewApplicant(new_applicant, user) {
         Firebase.firestore().collection('applicants').add(applicantData).then( (doc) => {
             Object.keys(new_applicant.experience).map((key) => {
                 Firebase.firestore().collection('applicants').doc(doc.id).collection('experience').add(new_applicant.experience[key])
+                return true
             })
             Object.keys(new_applicant.portfolio).map((key) => {
                 Firebase.firestore().collection('applicants').doc(doc.id).collection('portfolio').add(new_applicant.portfolio[key])
+                return true
             })
             var applicantToAdd = {}
             applicantToAdd[doc.id] = applicantData
@@ -112,9 +114,5 @@ export function createNewApplicant(new_applicant, user) {
         }).catch( error => {
             alert(`Whoops, couldn't create the project: ${error.message}`)
         })
-        /*
-            collection('experience')
-            collection('portfolio')
-        */
     }
 }
