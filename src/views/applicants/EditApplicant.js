@@ -5,7 +5,7 @@ import ArrowBack from '@material-ui/icons/ArrowBack'
 
 import { connect } from 'react-redux'
 import { Link, withRouter } from 'react-router-dom'
-import { fetchApplicantToEdit, createNewApplicant } from '../../redux/actions/applicantsActions'
+import { fetchApplicantToEdit, editApplicant } from '../../redux/actions/applicantsActions'
 
 import BasicInfo from './applicant_form/BasicInfo'
 import PositionAppliedTo from './applicant_form/PositionAppliedTo'
@@ -17,7 +17,7 @@ import Portfolio from './applicant_form/Portfolio'
 const EditApplicant = (props) => {
     const { match: { params } } = props
     const applicantId = params.applicantId
-    const { user, new_applicant, new_experience, new_portfolio, positions, loadingApplicants, applicants, loadingOpenPositions, loadingUser, loadingCompany, hasCompany, uploadingCV, uploadingCVStatus, skills, dispatch} = props
+    const { new_applicant, new_experience, new_portfolio, positions, loadingApplicants, applicants, loadingOpenPositions, loadingUser, loadingCompany, hasCompany, uploadingCV, uploadingCVStatus, skills, dispatch} = props
 
     useEffect(() => {
         if (!loadingUser || !loadingCompany || !loadingOpenPositions || !loadingApplicants) {
@@ -63,8 +63,8 @@ const EditApplicant = (props) => {
                 </Grid>
                 <Grid item xs={12} style={{paddingTop:20, paddingBottom: 20}}>
                     <Button variant="contained" color="primary" onClick={()=>{
-                        dispatch(createNewApplicant(new_applicant, user))
-                    }}>Create applicant</Button>
+                        dispatch(editApplicant(new_applicant, applicantId))
+                    }}>Save applicant</Button>
                 </Grid>
             </Grid>
             </div>
@@ -77,7 +77,6 @@ const EditApplicant = (props) => {
 
 export default withRouter(connect((state) => {
     return {
-        user: state.user.user,
         new_applicant: state.applicants.new_applicant,
         new_experience: state.applicants.new_experience,
         new_portfolio: state.applicants.new_portfolio,

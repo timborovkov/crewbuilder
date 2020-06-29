@@ -5,7 +5,7 @@ import Autocomplete from '@material-ui/lab/Autocomplete'
 const PickSkills = (props) => {
     const {new_applicant, skills, dispatch} = props
 
-    const [skillOptions, setSkillOptions] = useState([''])
+    const [skillOptions, setSkillOptions] = useState([])
     const [skillToAdd, setSkillToAdd] = useState('')
 
     useEffect(() => {
@@ -26,8 +26,9 @@ const PickSkills = (props) => {
                 options={skillOptions}
                 value={skillToAdd}
                 onChange={(event, newValue) => {
-                    setSkillToAdd(newValue);
+                    setSkillToAdd(newValue)
                 }}
+                getOptionSelected={(option, value) => true}
                 getOptionLabel={(option) => {
                     if (option.title === undefined) { return ''; } else { return option.title; }
                 }}
