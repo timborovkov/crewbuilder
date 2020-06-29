@@ -79,7 +79,7 @@ export default (state=initial, action) => {
         }
         case "REMOVE_EXPERIENCE_FROM_NEW_APPLICANT": {
             var newExperience = [...state.new_applicant.experience]
-            newExperience.splice(action.dispatch, 1)
+            newExperience.splice(action.payload, 1)
             return {...state, new_applicant: {...state.new_applicant, experience: newExperience}}
         }
         case "ADD_PORTFOLIO_TO_NEW_APPLICANT": {
@@ -87,7 +87,7 @@ export default (state=initial, action) => {
         }
         case "REMOVE_PORTFOLIO_FROM_NEW_APPLICANT": {
             var newPortfolio = [...state.new_applicant.portfolio]
-            newPortfolio.splice(action.dispatch, 1)
+            newPortfolio.splice(action.payload, 1)
             return {...state, new_applicant: {...state.new_applicant, portfolio: newPortfolio}}
         }
         case "NEW_EXPERIENCE_CHANGE": {
