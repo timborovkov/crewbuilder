@@ -123,6 +123,21 @@ const fetchAppicants = (dispatch, user, callback) => {
     })
 }
 
+const fetchLandingpages = (dispatch, user, callback) => {
+    // Fetch landingpage data
+    dispatch({type: 'LANDINGPAGE_FETCH_START'})
+    Firebase.firestore().collection("landingpages").where("company", "==", user.company).get().then((querySnapshot) => {
+        var landingpagesFound = {}
+        querySnapshot.forEach((doc)=>{
+            landingpagesFound[doc.id] = doc.data()
+        })
+        dispatch({type: 'LANDINGPAGE_FETCHED', 'payload': landingpagesFound})
+        callback(landingpagesFound)
+    }).catch((error)=>{
+        console.error(error)
+    })
+}
+
 export function initSession() {
     return function(dispatch) {
         fetchSkills(dispatch)
@@ -138,6 +153,9 @@ export function initSession() {
                 })
                 fetchAppicants(dispatch, user, (applicants) => {
                     console.log("Applicants loaded")
+                })
+                fetchLandingpages(dispatch, user, (landingpages) => {
+                    console.log("Landing pages loaded")
                 })
             })
         })
