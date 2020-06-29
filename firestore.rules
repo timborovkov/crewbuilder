@@ -40,6 +40,10 @@ service cloud.firestore {
   	match /company/{companyid}/openpositions/{openpositionId} {
       allow create, read, write, update: if get(/databases/$(database)/documents/users/$(request.auth.uid)).data.company == companyid
     }
+
+    match /landingpages/{landingpageId} {
+      allow read, write, update: if get(/databases/$(database)/documents/users/$(request.auth.uid)).data.company == resource.data.company
+    }
     
   }
 }

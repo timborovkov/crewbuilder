@@ -5,11 +5,13 @@ import company from './companyReducer'
 import project from './projectReducer'
 import openpositions from './openpositionsReducer'
 import applicants from './applicantsReducer'
+import landingpage from './landingpageReducer'
 
 export default combineReducers({
     user,
     company,
     project,
     openpositions,
-    applicants
+    applicants,
+    landingpage
 })

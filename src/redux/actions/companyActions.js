@@ -47,6 +47,9 @@ export function createCompany (user, company) {
                 company: companyId,
                 role: "admin"
             })
+            Firebase.firestore().collection('landingpages').add({
+                company: companyId
+            })
             dispatch({
                 type: 'COMPANY_CREATE',
                 payload: {

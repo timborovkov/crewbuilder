@@ -163,6 +163,7 @@ const ApplicantFilters = (props) => {
                         onChange={(event, newValue) => {
                             setNewSkillFilterAdd(newValue);
                         }}
+                        getOptionSelected={(option, value) => true}
                         options={skillOptions}
                         getOptionLabel={(option) => {
                             if (option.title === undefined) {
