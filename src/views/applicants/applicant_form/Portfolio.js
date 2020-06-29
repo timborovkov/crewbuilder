@@ -11,12 +11,24 @@ import moment from 'moment'
 
 const Portfolio = (props) => {
     const {new_applicant, new_portfolio, dispatch} = props
+
+    const PortfolioTimeWidget = (props) => {
+        const {portfolio} = props
+        var time = ""
+        if (portfolio.date.seconds) {
+            time = moment(portfolio.date.seconds * 1000).format("DD.MM.YYYY")
+        } else {
+            time = moment(portfolio.date).format("DD.MM.YYYY")
+        }
+        return <Typography variant="body2" color="textSecondary" component="p"><b>{time}</b></Typography>
+    }
+
     return (<Grid container>
         <MuiPickersUtilsProvider utils={MomentUtils}>
-        <Grid item xs={12} style={{paddingBottom: 10}}>
+        <Grid item xs={12} style={{paddingTop: 20}}>
             <InputLabel>Portfolio</InputLabel>
         </Grid>
-        <Grid item xs={12} style={{paddingTop:20}}>
+        <Grid item xs={12} style={{paddingTop:10}}>
             <Grid container>
                 {new_applicant.portfolio.map((i, key)=>(
                     <Grid item xs={6} key={key}>
@@ -25,7 +37,8 @@ const Portfolio = (props) => {
                                 <CardMedia component="img" alt={new_applicant.portfolio[key].title} height="280" image={new_applicant.portfolio[key].thumbnail} title={new_applicant.portfolio[key].title} />
                                 <CardContent>
                                     <Typography gutterBottom variant="h5" component="h2">{new_applicant.portfolio[key].title}</Typography>
-                                    <Typography variant="body2" color="textSecondary" component="p">{moment(new_applicant.portfolio[key].date).format("DD.MM.YYYY")} <br/> {new_applicant.portfolio[key].description}</Typography>
+                                    <PortfolioTimeWidget portfolio={new_applicant.portfolio[key]} />
+                                    <Typography variant="body2" color="textSecondary" component="p">{new_applicant.portfolio[key].description}</Typography>
                                 </CardContent>
                             </CardActionArea>
                             <CardActions>
@@ -42,7 +55,7 @@ const Portfolio = (props) => {
             </Grid>
         </Grid>
         <Grid item xs={12}>
-            <Grid container spacing={3} style={{paddingTop:0, paddingBottom: 20}} component={Paper}>
+            <Grid container spacing={3} style={{marginTop:20, paddingBottom: 20}} component={Paper}>
                 <Grid item md={6}>
                     <Grid container>
                         <Grid item xs={12}>
