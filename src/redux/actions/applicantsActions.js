@@ -140,3 +140,32 @@ export function createNewApplicant(new_applicant, user) {
         })
     }
 }
+
+export function editApplicant(new_applicant, applicantId) {
+    return function(dispatch) {
+        var applicantData = {
+            name: new_applicant.name,
+            website: new_applicant.website,
+            linkedin: new_applicant.linkedin,
+            github: new_applicant.github,
+            email: new_applicant.email,
+            phone: new_applicant.phone,
+            skills: new_applicant.skills,
+            experience_in_years: new_applicant.experience_in_years,
+            available_hours_per_month: new_applicant.available_hours_per_month,
+            about_me: new_applicant.about_me,
+            cv_url: new_applicant.cv_url,
+            location: new_applicant.location,
+            position_applied_to: new_applicant.position_applied_to,
+            hourly_billing: new_applicant.hourly_billing,
+            expected_salary: new_applicant.expected_salary,
+        }
+        Firebase.firestore().collection("applicants").doc(applicantId).update(applicantData).then(()=>{
+            dispatch({type: 'APPLICANT_SAVE', payload: {
+                new_applicant: new_applicant,
+                applicantId: applicantId
+            }})
+            alert("Saved")
+        })
+    }
+}

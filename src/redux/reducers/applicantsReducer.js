@@ -53,6 +53,7 @@ const initial = {
 }
 
 export default (state=initial, action) => {
+    var newApplicants = {...state.applicants}
     switch (action.type) {
         case "APPLICANTS_FETCH_START": {
             return {...state, loadingApplicants: true}
@@ -123,8 +124,13 @@ export default (state=initial, action) => {
             return {...state, experience: action.payload}
         }
         case "APPLICANT_STAGE_CHANGE": {
-            var newApplicants = {...state.applicants}
             newApplicants[action.payload.applicant]['stage'] = action.payload.stage
+            return {...state, applicants: newApplicants}
+        }
+        case "APPLICANT_SAVE": {
+            var applicantId = action.payload.applicantId
+            var new_applicant = action.payload.new_applicant
+            newApplicants[applicantId] = new_applicant
             return {...state, applicants: newApplicants}
         }
         default: {
