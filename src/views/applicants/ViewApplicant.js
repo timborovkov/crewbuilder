@@ -49,7 +49,7 @@ const ViewApplicant = (props) => {
                     { applicant.website !== '' && <a href={applicant.website} rel="noopener noreferrer" style={{color:'black'}} target="_blank"><Web style={{marginRight: 10}}/></a> }
                 </Grid>
                 <Grid item xs={12}>
-                    <Button variant="contained">Edit</Button>
+                    <Button variant="contained" component={Link} to={'/applicants/'+applicantId+'/edit'}>Edit</Button>
                     <Button variant="contained" style={{marginLeft: 10}}>Generate branded CV</Button>
                     <Button variant="contained" style={{marginLeft: 10}}>Start video call</Button>
                     <Button variant="contained" style={{marginLeft: 10}}>Chat</Button>

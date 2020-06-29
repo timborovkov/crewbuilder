@@ -76,6 +76,30 @@ export function changeApplicantStage(applicant, stage) {
     }
 }
 
+export function fetchApplicantToEdit(applicant) {
+    return function(dispatch) {
+        Firebase.firestore().collection("applicants").doc(applicant).collection('portfolio').get().then((querySnapshot) => {
+            var portfolioFound = {}
+            var portfolioArray = []
+            querySnapshot.forEach((portfoliodoc)=>{
+                portfolioFound[portfoliodoc.id] = portfoliodoc.data()
+                portfolioArray.push(portfoliodoc.data())
+            })
+            dispatch({type: 'APPLICANT_PORTFOLIO_FETCHED', payload: portfolioFound})
+            Firebase.firestore().collection("applicants").doc(applicant).collection('experience').orderBy("date_start", "desc").get().then((querySnapshot) => {
+                var experienceFound = {}
+                var experienceArray = []
+                querySnapshot.forEach((experiencedoc)=>{
+                    experienceFound[experiencedoc.id] = experiencedoc.data()
+                    experienceArray.push(experiencedoc.data())
+                })
+                dispatch({type: 'APPLICANT_EXPERIENCE_FETCHED', payload: experienceFound})
+                dispatch({type: 'SET_EDIT_APPLICANT', payload: applicant})
+            })
+        })
+    }
+}
+
 export function createNewApplicant(new_applicant, user) {
     return function(dispatch) {
         var applicantData = {
