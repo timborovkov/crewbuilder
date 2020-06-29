@@ -63,6 +63,11 @@ export default (state=initial, action) => {
         case "APPLICANTREVIEWES_FETCHED": {
             return {...state, reviews: action.payload}
         }
+        case "SET_EDIT_APPLICANT": {
+            var SET_EDIT_APPLICANTnewPortfolio = Object.values(state.portfolio)
+            var SET_EDIT_APPLICANTnewExperience = Object.values(state.experience)
+            return {...state, new_applicant: {...state.applicants[action.payload], portfolio: SET_EDIT_APPLICANTnewPortfolio, experience: SET_EDIT_APPLICANTnewExperience}}
+        }
         case "ADD_NEW_APPLICANT": {
             return {...state, applicants: {...state.applicants, ...action.payload}}
         }

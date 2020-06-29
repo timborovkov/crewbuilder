@@ -7,6 +7,29 @@ import moment from 'moment'
 
 const Experience = (props) => {
     const {new_applicant, new_experience, dispatch} = props
+
+    const ExperienceTimeIntervalWidget = (props) => {
+        const {experience} = props
+        var timeStart = ""
+        var timeEnd = ""
+        if (experience.date_start.seconds) {
+            timeStart = moment(experience.date_start.seconds * 1000).format("DD.MM.YYYY")
+            if (experience.current) {
+                timeEnd = "Current"
+            } else {
+                timeEnd = moment(experience.date_end.seconds * 1000).format("DD.MM.YYYY")
+            }
+        } else {
+            timeStart = moment(experience.date_start).format("DD.MM.YYYY")
+            if (experience.current) {
+                timeEnd = "Current"
+            } else {
+                timeEnd = moment(experience.date_end).format("DD.MM.YYYY")
+            }
+        }
+        return <p>{timeStart} - {timeEnd}</p>
+    }
+
     return (<Grid container>
         <MuiPickersUtilsProvider utils={MomentUtils}>
         <Grid item xs={12} style={{paddingBottom: 10}}>
@@ -19,10 +42,7 @@ const Experience = (props) => {
                         <Grid item xs={10}>
                             <p><strong>{new_applicant.experience[key].position} @ {new_applicant.experience[key].company} in {new_applicant.experience[key].location}</strong></p>
                             <p>{new_applicant.experience[key].description}</p>
-                            {new_applicant.experience[key].current
-                            ? <p>{moment(new_applicant.experience[key].date_start).format("DD.MM.YYYY")} - {"Current"}</p>
-                            : <p>{moment(new_applicant.experience[key].date_start).format("DD.MM.YYYY")} - {moment(new_applicant.experience[key].date_end).format("DD.MM.YYYY")}</p>
-                            }
+                            <ExperienceTimeIntervalWidget experience={new_applicant.experience[key]} />
                         </Grid>
                         <Grid item xs={2}>
                             <IconButton aria-label="delete" style={{float:'right'}} onClick={()=>{
