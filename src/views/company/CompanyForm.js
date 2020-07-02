@@ -5,12 +5,7 @@ import FileUploader from 'react-firebase-file-uploader'
 
 import { connect } from 'react-redux'
 
-import Grid from '@material-ui/core/Grid'
-import Button from '@material-ui/core/Button'
-import TextField from '@material-ui/core/TextField'
-import LinearProgress from '@material-ui/core/LinearProgress'
-import CircularProgress from '@material-ui/core/CircularProgress'
-import Image from 'material-ui-image'
+import {Grid, Button, TextField, LinearProgress, CircularProgress} from '@material-ui/core'
 
 const CompanyForm = (props) => {
     var {company, uploadingLogo, uploadingLogoStatus, dispatch} = props
@@ -31,10 +26,7 @@ const CompanyForm = (props) => {
             </Grid>
             <Grid item sm={6}>
                 <center>
-                    <Image
-                        src={company.logo ? company.logo :  "https://via.placeholder.com/640x360?text=Upload+your+logo"}
-                        aspectRatio={(16/9)}
-                    />
+                    <img src={company.logo ? company.logo :  "https://via.placeholder.com/640x360?text=Upload+your+logo"} alt="Company logo" style={{width:'100%',height:'auto'}} />
                 </center>
                 <Button variant="contained" component="label" fullWidth>
                     Upload a logo

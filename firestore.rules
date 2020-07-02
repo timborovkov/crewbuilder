@@ -29,8 +29,9 @@ service cloud.firestore {
     }
 
     match /company/{companyid} {
+      allow read: if true;
       allow create: if get(/databases/$(database)/documents/users/$(request.auth.uid)).data.company == ""
-      allow read, write, update: if get(/databases/$(database)/documents/users/$(request.auth.uid)).data.company == companyid
+      allow write, update: if get(/databases/$(database)/documents/users/$(request.auth.uid)).data.company == companyid
     }
     
   	match /company/{companyid}/projects/{projectid} {
@@ -38,11 +39,13 @@ service cloud.firestore {
     }
     
   	match /company/{companyid}/openpositions/{openpositionId} {
-      allow create, read, write, update: if get(/databases/$(database)/documents/users/$(request.auth.uid)).data.company == companyid
+      allow read: if true;
+      allow create, write, update: if get(/databases/$(database)/documents/users/$(request.auth.uid)).data.company == companyid
     }
 
     match /landingpages/{landingpageId} {
-      allow read, write, update: if get(/databases/$(database)/documents/users/$(request.auth.uid)).data.company == resource.data.company
+    	allow read: if true
+      allow write, update: if get(/databases/$(database)/documents/users/$(request.auth.uid)).data.company == resource.data.company
     }
     
   }

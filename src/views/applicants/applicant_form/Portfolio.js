@@ -6,7 +6,6 @@ import { MuiPickersUtilsProvider, KeyboardDatePicker } from '@material-ui/picker
 import Firebase from 'firebase/app'
 import 'firebase/storage'
 import FileUploader from 'react-firebase-file-uploader'
-import Image from 'material-ui-image'
 import moment from 'moment'
 
 const Portfolio = (props) => {
@@ -78,10 +77,7 @@ const Portfolio = (props) => {
                 </Grid>
                 <Grid item md={6}>
                     <center>
-                        <Image
-                            src={new_portfolio.thumbnail ? new_portfolio.thumbnail :  "https://via.placeholder.com/640x360?text=Upload+your+thumbnail"}
-                            aspectRatio={(16/9)}
-                        />
+                        <img src={new_portfolio.thumbnail ? new_portfolio.thumbnail :  "https://via.placeholder.com/640x360?text=Upload+your+thumbnail"} alt="Thumbnail" style={{width:'100%',height:'auto'}} />
                     </center>
                     <Button variant="contained" component="label" fullWidth>
                         Upload a thumbnail
