@@ -10,7 +10,7 @@ import Wysiwyg from './editor/Wysiwyg'
 import ColorPicker from 'material-ui-color-picker'
 
 const LandingPage = (props) => {
-    var {user, company, landingpage, landingpageId, hasCompany, loadingUser, loadingCompany, loadingLandingpage, dispatch} = props
+    var {user, landingpage, landingpageId, hasCompany, loadingUser, loadingCompany, loadingLandingpage, dispatch} = props
 
     if (loadingUser || loadingCompany || loadingLandingpage) {
         return <h1>Loading...</h1>
@@ -70,7 +70,6 @@ const LandingPage = (props) => {
 export default withRouter(connect((state) => {
     return {
       user: state.user.user,
-      company: state.company.company,
       landingpages: state.landingpage.landingpages,
       landingpage: state.landingpage.landingpage,
       landingpageId: state.landingpage.landingpageId,
