@@ -6,7 +6,6 @@ import ArrowBack from '@material-ui/icons/ArrowBack'
 import Firebase from 'firebase/app'
 import 'firebase/storage'
 import FileUploader from 'react-firebase-file-uploader'
-import Image from 'material-ui-image'
 
 import { connect } from 'react-redux'
 import { Link, withRouter } from 'react-router-dom'
@@ -86,10 +85,7 @@ const CreateOpenPositions = (props) => {
                 </Grid>
                 <Grid item md={6}>
                     <center>
-                        <Image
-                            src={new_position.hero_banner !== "" ? new_position.hero_banner :  "https://via.placeholder.com/1920x1080?text=Upload+your+banner"}
-                            aspectRatio={(16/9)}
-                        />
+                        <img src={new_position.hero_banner ? new_position.hero_banner :  "https://via.placeholder.com/640x360?text=Upload+your+banner"} alt="Open position banner" style={{width:'100%',height:'auto'}} />
                     </center>
                     <Button variant="contained" component="label" fullWidth>
                         Upload a hero banner for this position

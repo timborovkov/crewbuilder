@@ -23,6 +23,7 @@ import AddApplicant from './applicants/AddApplicant'
 import LandingPage from './landingpage/LandingPage'
 
 import ComingSoon from './comingsoon/ComingSoon'
+
 import Error from './misc/Error'
 
 const Routes = () => (

@@ -1,20 +1,11 @@
 import React from 'react'
 
-import Grid from '@material-ui/core/Grid'
-import Button from '@material-ui/core/Button'
-import TextField from '@material-ui/core/TextField'
-import ListItemIcon from '@material-ui/core/ListItemIcon'
-import ListItemText from '@material-ui/core/ListItemText'
-import ListItem from '@material-ui/core/ListItem'
-import List from '@material-ui/core/List'
-import Checkbox from '@material-ui/core/Checkbox'
-import InputLabel from '@material-ui/core/InputLabel'
-import IconButton from '@material-ui/core/IconButton'
+import {Grid, Button, TextField, ListItemIcon, ListItem, ListItemText, List, Checkbox, InputLabel, IconButton} from '@material-ui/core'
+
 import ArrowBack from '@material-ui/icons/ArrowBack'
 
 import MomentUtils from '@date-io/moment'
 import { MuiPickersUtilsProvider, KeyboardDatePicker } from '@material-ui/pickers'
-
 import { connect } from 'react-redux'
 import { Link, withRouter } from 'react-router-dom'
 import {createProject} from '../../redux/actions/projectActions'

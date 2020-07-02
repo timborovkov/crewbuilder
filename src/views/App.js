@@ -2,7 +2,9 @@ import Firebase from 'firebase/app'
 import { FirestoreProvider } from 'react-firestore'
 import React from 'react'
 import ReactGA from 'react-ga'
-import { BrowserRouter as Router, Route } from 'react-router-dom'
+import { BrowserRouter as Router, Route, Switch } from 'react-router-dom'
+
+import ViewLandingPage from './landingpage/view/ViewLandingPage'
 
 import ErrorBoundary from './misc/ErrorBoundary'
 import Routes from './Routes'
@@ -12,13 +14,16 @@ import '../styles/global'
 const App = () => (
   <FirestoreProvider firebase={Firebase}>
     <Router>
-      <ErrorBoundary>
-        <Layout>
-          <Route path="/" component={ScrollToTop}/>
-          <Route path="/" component={Analytics}/>
-          <Routes />
-        </Layout>
-      </ErrorBoundary>
+      <Switch>
+        <Route exact path="/landingpage/view/:companyId" component={ViewLandingPage} />
+        <ErrorBoundary>
+          <Layout>
+            <Route path="/" component={ScrollToTop}/>
+            <Route path="/" component={Analytics}/>
+            <Routes />
+          </Layout>
+        </ErrorBoundary>
+      </Switch>
     </Router>
   </FirestoreProvider>
 )

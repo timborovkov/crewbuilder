@@ -128,10 +128,16 @@ const fetchLandingpages = (dispatch, user, callback) => {
     dispatch({type: 'LANDINGPAGE_FETCH_START'})
     Firebase.firestore().collection("landingpages").where("company", "==", user.company).get().then((querySnapshot) => {
         var landingpagesFound = {}
+        var theLandingpage = {}
+        var theLandingpageId = ''
         querySnapshot.forEach((doc)=>{
             landingpagesFound[doc.id] = doc.data()
+            theLandingpage = doc.data()
+            theLandingpageId = doc.id
         })
         dispatch({type: 'LANDINGPAGE_FETCHED', 'payload': landingpagesFound})
+        dispatch({type: 'CHANGE_LANDINGPAGE', payload: {...theLandingpage}})
+        dispatch({type: 'CHANGE_LANDINGPAGE_ID', payload: theLandingpageId})
         callback(landingpagesFound)
     }).catch((error)=>{
         console.error(error)
