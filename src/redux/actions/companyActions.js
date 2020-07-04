@@ -19,8 +19,7 @@ export function changeCompany(change) {
 
 export function saveCompany(user, payload) {
     return function(dispatch) {
-        const userRef = Firebase.firestore().collection("company").doc(user.company);
-        userRef.update({
+        Firebase.firestore().collection("company").doc(user.company).update({
             address: payload.address,
             business_id: payload.business_id,
             city: payload.city,
@@ -32,6 +31,7 @@ export function saveCompany(user, payload) {
             name: payload.name,
             state: payload.state,
             zip: payload.zip,
+            website: payload.website
         }).then(()=>{
             dispatch({ 'type': 'COMPANY_SAVE' })
         });
