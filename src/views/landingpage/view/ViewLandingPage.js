@@ -1,11 +1,12 @@
 import React, {useState, useEffect} from 'react'
 import Firebase from 'firebase/app'
-import {Paper, Grid} from '@material-ui/core'
+import {Paper, Grid, CircularProgress} from '@material-ui/core'
 
 import Nav from './components/Nav'
 import Hero from './components/Hero'
 import Content from './components/Content'
 import OpenPositions from './components/OpenPositions'
+import ApplyButton from './components/ApplyButton'
 
 const ViewLandingPage = (props) => {
     const { match: { params } } = props
@@ -14,6 +15,7 @@ const ViewLandingPage = (props) => {
     const [landingpage, setLandingpage] = useState({})
     const [company, setCompany] = useState({})
     const [openpositions, setOpenpositions] = useState({})
+    const [loading, setLoading] = useState(true)
 
     useEffect(() => {
         // Fetch landing page
@@ -39,23 +41,32 @@ const ViewLandingPage = (props) => {
                 positionsFound[doc.id] = doc.data()
             })
             setOpenpositions(positionsFound)
+            setLoading(false)
         }).catch((e)=>console.error(e))
-    }, [companyId, setLandingpage, setCompany])
+    }, [companyId])
 
-    return <div>
-        <Nav company={company} />
-        <Hero landingpage={landingpage} />
-        <Grid container spacing={3} style={{maxWidth:1200, marginLeft: 'auto', marginRight: 'auto'}}>
-            <Grid item xs={12}>
-                <Paper style={{marginTop: '-400px', padding: '50px 20px', boxShadow: 'rgba(0, 0, 0, .4) 0px 0px 30px'}}>
-                    <Content landingpage={landingpage} />
-                </Paper>
+    if (loading) {
+        return <div style={{textAlign: 'center', padding: '100px 20px'}}>
+            <CircularProgress />
+        </div>
+    } else {
+        return <div>
+            <Nav company={company} />
+            <Hero landingpage={landingpage} />
+            <Grid container spacing={3} style={{maxWidth:1200, marginLeft: 'auto', marginRight: 'auto'}}>
+                <Grid item xs={12}>
+                    <Paper style={{marginTop: '-400px', padding: '20px 20px', boxShadow: 'rgba(0, 0, 0, .4) 0px 0px 30px'}}>
+                        <Content landingpage={landingpage} />
+                        <ApplyButton companyId={companyId} />
+                    </Paper>
+                </Grid>
+                <Grid item xs={12} style={{paddingTop:0,paddingBottom:100}}>
+                    <OpenPositions openpositions={openpositions} company={company} />
+                    <ApplyButton companyId={companyId} />
+                </Grid>
             </Grid>
-            <Grid item xs={12}>
-                <OpenPositions openpositions={openpositions} company={company} />
-            </Grid>
-        </Grid>
-    </div>
+        </div>
+    }
 }
 
 export default ViewLandingPage

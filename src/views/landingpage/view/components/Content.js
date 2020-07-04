@@ -6,7 +6,7 @@ const Content = (props) => {
 
     if (landingpage.content) {
         return (
-            <div>
+            <div style={{minHeight:550}}>
                 {Parser(landingpage.content)}
             </div>
         )

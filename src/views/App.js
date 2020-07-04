@@ -5,6 +5,7 @@ import ReactGA from 'react-ga'
 import { BrowserRouter as Router, Route, Switch } from 'react-router-dom'
 
 import ViewLandingPage from './landingpage/view/ViewLandingPage'
+import ViewLandingPageApply from './landingpage/view/ViewLandingPageApply'
 
 import ErrorBoundary from './misc/ErrorBoundary'
 import Routes from './Routes'
@@ -16,6 +17,7 @@ const App = () => (
     <Router>
       <Switch>
         <Route exact path="/landingpage/view/:companyId" component={ViewLandingPage} />
+        <Route exact path="/landingpage/view/:companyId/apply" component={ViewLandingPageApply} />
         <ErrorBoundary>
           <Layout>
             <Route path="/" component={ScrollToTop}/>
