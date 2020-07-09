@@ -23,10 +23,10 @@ const DroppableColumns = (props) => {
                                 <div ref={provided.innerRef} {...provided.draggableProps} {...provided.dragHandleProps}>
                                     <Paper style={{padding: 20, marginTop: 10}}>
                                         <Grid container>
-                                        <Grid item lg={8}>
+                                        <Grid item md={8}>
                                             <p style={{margin:0}}><strong>{item.name}</strong></p>
                                         </Grid>
-                                        <Grid item lg={4}>
+                                        <Grid item md={4}>
                                             <Button component={Link} to={'/applicants/'+item.key} variant="contained" color="primary" style={{float: 'right'}}>View</Button>
                                         </Grid>
                                         </Grid>

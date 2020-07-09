@@ -6,7 +6,7 @@ const Nav = (props) => {
     return (
     <AppBar color="default">
         <Toolbar style={{marginLeft:'auto',marginRight:'auto'}}>
-            <a href={company.website}>
+            <a href={company.website} style={{height: '70px'}}>
                 <img src={company.logo} height={70} alt={company.name + " logo"} />
             </a>
         </Toolbar>
