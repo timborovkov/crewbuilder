@@ -14,7 +14,7 @@ import {fetchApplicantReviews, fetchApplicantPortfolio, fetchApplicantExperience
 const ViewApplicant = (props) => {
     const { match: { params } } = props
     const applicantId = params.applicantId
-    const {user, positions, skills, applicants, company, experience, portfolio, reviews, new_review, loadingApplicants, loadingOpenPositions, loadingUser, loadingCompany, hasCompany, dispatch} = props
+    const {user, positions, skills, languages, applicants, experience, portfolio, reviews, new_review, loadingApplicants, loadingOpenPositions, loadingUser, loadingCompany, hasCompany, dispatch} = props
 
     const [tabValue, setTabValue] = useState(0)
     const handleTabChange = (event, newValue) => {
@@ -65,7 +65,7 @@ const ViewApplicant = (props) => {
                     </AppBar>
                 </Grid>
                 <Grid item xs={12} hidden={tabValue !== 0}>
-                    <Overview positions={positions} experience={experience} skills={skills} applicant={applicant} />
+                    <Overview positions={positions} experience={experience} skills={skills} languages={languages} applicant={applicant} />
                 </Grid>
                 <Grid item xs={12} hidden={tabValue !== 1}>
                     <ReviewsAndNotes applicantId={applicantId} reviews={reviews} new_review={new_review} user={user} dispatch={dispatch} />
@@ -96,8 +96,8 @@ export default withRouter(connect((state) => {
         user: state.user.user,
         positions: state.openpositions.positions,
         skills: state.project.skills,
+        languages: state.project.languages,
         applicants: state.applicants.applicants,
-        company: state.company.company,
         portfolio: state.applicants.portfolio,
         experience: state.applicants.experience,
         reviews: state.applicants.reviews,

@@ -13,11 +13,19 @@ const Overview = (props) => {
 
     const project = props.project
     const skills = props.skills
+    const languages = props.languages
 
     var skills_required = [];
     for (const key in project.skills_required) {
         if (project.skills_required.hasOwnProperty(key)) {
             skills_required.push(<li key={key}>{skills[project.skills_required[key]].title}</li>)
+        }
+    }
+
+    var languages_required = [];
+    for (const key in project.languages_required) {
+        if (project.languages_required.hasOwnProperty(key)) {
+            languages_required.push(<li key={key}>{languages[project.languages_required[key]].title}</li>)
         }
     }
 
@@ -57,6 +65,16 @@ const Overview = (props) => {
                 <TableCell align="right">
                     <ul style={{listStyle: 'none'}}>
                         {skills_required}
+                    </ul>
+                </TableCell>
+            </TableRow>
+            <TableRow>
+                <TableCell component="th" scope="row">
+                    <b>Required languages</b>
+                </TableCell>
+                <TableCell align="right">
+                    <ul style={{listStyle: 'none'}}>
+                        {languages_required}
                     </ul>
                 </TableCell>
             </TableRow>

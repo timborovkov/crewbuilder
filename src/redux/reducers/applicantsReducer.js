@@ -17,6 +17,7 @@ const initial = {
         email: '',
         phone: '',
         skills: [], // Skill IDs
+        languages: [], // Language IDs
         experience_in_years: 0,
         available_hours_per_month: 0,
         about_me: '',

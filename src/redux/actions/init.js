@@ -11,6 +11,17 @@ const fetchSkills = (dispatch) => {
     });
 }
 
+const fetchLanguages = (dispatch) => {
+    // Fetch available languages
+    Firebase.firestore().collection("languages").get().then((querySnapshot) => {
+        var languagesFound = {}
+        querySnapshot.forEach(function(doc) {
+            languagesFound[doc.id] = doc.data()
+        });
+        dispatch({ 'type': 'LANGUAGES_SET', 'payload': languagesFound})
+    });
+}
+
 const fetchUser = (dispatch, callback) => {
     // Fetch user data
     dispatch({ 'type': 'USER_FETCH_START'})
@@ -147,6 +158,7 @@ const fetchLandingpages = (dispatch, user, callback) => {
 export function initSession() {
     return function(dispatch) {
         fetchSkills(dispatch)
+        fetchLanguages(dispatch)
         fetchUser(dispatch, (user)=>{
             console.log("User loaded")
             fetchCompany(dispatch, user, (company)=>{
