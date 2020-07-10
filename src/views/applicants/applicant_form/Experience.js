@@ -35,7 +35,7 @@ const Experience = (props) => {
         <Grid item xs={12} style={{paddingTop: 20}}>
             <InputLabel>Experience</InputLabel>
         </Grid>
-        <Grid item xs={12} style={{paddingTop:10}}>
+        <Grid item xs={12} style={{marginTop:40}}>
             <Grid container>
                 {new_applicant.experience.map((i, key)=>(
                     <Grid container style={{paddingTop:10, paddingBottom:10}} key={key}>

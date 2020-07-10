@@ -9,12 +9,12 @@ import Overview from './applicant/Overview'
 import ReviewsAndNotes from './applicant/ReviewsAndNotes'
 import Portfolio from './applicant/Portfolio'
 
-import {fetchApplicantReviews, fetchApplicantPortfolio, fetchApplicantExperience} from '../../redux/actions/applicantsActions'
+import {fetchApplicantReviews, fetchApplicantPortfolio, fetchApplicantExperience, fetchApplicantEducation} from '../../redux/actions/applicantsActions'
 
 const ViewApplicant = (props) => {
     const { match: { params } } = props
     const applicantId = params.applicantId
-    const {user, positions, skills, languages, applicants, experience, portfolio, reviews, new_review, loadingApplicants, loadingOpenPositions, loadingUser, loadingCompany, hasCompany, dispatch} = props
+    const {user, positions, skills, languages, applicants, experience, education, portfolio, reviews, new_review, loadingApplicants, loadingOpenPositions, loadingUser, loadingCompany, hasCompany, dispatch} = props
 
     const [tabValue, setTabValue] = useState(0)
     const handleTabChange = (event, newValue) => {
@@ -25,6 +25,7 @@ const ViewApplicant = (props) => {
         dispatch(fetchApplicantReviews(params.applicantId))
         dispatch(fetchApplicantPortfolio(params.applicantId))
         dispatch(fetchApplicantExperience(params.applicantId))
+        dispatch(fetchApplicantEducation(params.applicantId))
     }, [params.applicantId, dispatch])
 
     if (loadingUser || loadingCompany || loadingOpenPositions || loadingApplicants) {
@@ -65,7 +66,7 @@ const ViewApplicant = (props) => {
                     </AppBar>
                 </Grid>
                 <Grid item xs={12} hidden={tabValue !== 0}>
-                    <Overview positions={positions} experience={experience} skills={skills} languages={languages} applicant={applicant} />
+                    <Overview positions={positions} experience={experience} education={education} skills={skills} languages={languages} applicant={applicant} />
                 </Grid>
                 <Grid item xs={12} hidden={tabValue !== 1}>
                     <ReviewsAndNotes applicantId={applicantId} reviews={reviews} new_review={new_review} user={user} dispatch={dispatch} />
@@ -100,6 +101,7 @@ export default withRouter(connect((state) => {
         applicants: state.applicants.applicants,
         portfolio: state.applicants.portfolio,
         experience: state.applicants.experience,
+        education: state.applicants.education,
         reviews: state.applicants.reviews,
         new_review: state.applicants.new_review,
         loadingApplicants: state.applicants.loadingApplicants,

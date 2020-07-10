@@ -13,10 +13,11 @@ import UploadCV from './applicant_form/UploadCV'
 import PickSkills from './applicant_form/PickSkills'
 import PickLanguages from './applicant_form/PickLanguages'
 import Experience from './applicant_form/Experience'
+import Education from './applicant_form/Education'
 import Portfolio from './applicant_form/Portfolio'
 
 const AddApplicant = (props) => {
-    var {user, new_applicant, new_portfolio, new_experience, positions, skills, languages, uploadingCV, uploadingCVStatus, loadingUser, loadingCompany, hasCompany, dispatch} = props
+    var {user, new_applicant, new_portfolio, new_experience, new_education, positions, skills, languages, uploadingCV, uploadingCVStatus, loadingUser, loadingCompany, hasCompany, dispatch} = props
 
     if (loadingUser || loadingCompany) {
         return <h1>Loading...</h1>
@@ -55,6 +56,9 @@ const AddApplicant = (props) => {
                     <Experience dispatch={dispatch} new_applicant={new_applicant} new_experience={new_experience} />
                 </Grid>
                 <Grid item xs={12}>
+                    <Education dispatch={dispatch} new_applicant={new_applicant} new_education={new_education} />
+                </Grid>
+                <Grid item xs={12}>
                     <Portfolio dispatch={dispatch} new_applicant={new_applicant} new_portfolio={new_portfolio} />
                 </Grid>
                 <Grid item xs={12} style={{paddingTop:20, paddingBottom: 20}}>
@@ -76,6 +80,7 @@ export default withRouter(connect((state) => {
         user: state.user.user,
         new_applicant: state.applicants.new_applicant,
         new_experience: state.applicants.new_experience,
+        new_education: state.applicants.new_education,
         new_portfolio: state.applicants.new_portfolio,
         positions: state.openpositions.positions,
         loadingUser: state.user.loadingUser,
