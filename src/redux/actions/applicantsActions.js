@@ -63,6 +63,18 @@ export function fetchApplicantExperience(applicant) {
     }
 }
 
+export function fetchApplicantEducation(applicant) {
+    return function(dispatch) {
+        Firebase.firestore().collection("applicants").doc(applicant).collection('education').get().then((querySnapshot) => {
+            var educationFound = {}
+            querySnapshot.forEach((educationdoc)=>{
+                educationFound[educationdoc.id] = educationdoc.data()
+            })
+            dispatch({type: 'APPLICANT_EDUCATION_FETCHED', payload: educationFound})
+        })
+    }
+}
+
 export function changeApplicantStage(applicant, stage) {
     return function(dispatch) {
         Firebase.firestore().collection("applicants").doc(applicant).update({
@@ -94,7 +106,16 @@ export function fetchApplicantToEdit(applicant) {
                     experienceArray.push(experiencedoc.data())
                 })
                 dispatch({type: 'APPLICANT_EXPERIENCE_FETCHED', payload: experienceFound})
-                dispatch({type: 'SET_EDIT_APPLICANT', payload: applicant})
+                Firebase.firestore().collection("applicants").doc(applicant).collection('education').get().then((querySnapshot) => {
+                    var educationFound = {}
+                    var educationArray = []
+                    querySnapshot.forEach((educationdoc)=>{
+                        educationFound[educationdoc.id] = educationdoc.data()
+                        educationArray.push(educationdoc.data())
+                    })
+                    dispatch({type: 'APPLICANT_EDUCATION_FETCHED', payload: educationFound})
+                    dispatch({type: 'SET_EDIT_APPLICANT', payload: applicant})
+                })
             })
         })
     }
@@ -126,6 +147,10 @@ export function createNewApplicant(new_applicant, user) {
         Firebase.firestore().collection('applicants').add(applicantData).then( (doc) => {
             Object.keys(new_applicant.experience).map((key) => {
                 Firebase.firestore().collection('applicants').doc(doc.id).collection('experience').add(new_applicant.experience[key])
+                return true
+            })
+            Object.keys(new_applicant.education).map((key) => {
+                Firebase.firestore().collection('applicants').doc(doc.id).collection('education').add(new_applicant.education[key])
                 return true
             })
             Object.keys(new_applicant.portfolio).map((key) => {
