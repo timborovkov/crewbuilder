@@ -10,6 +10,7 @@ const Overview = (props) => {
     const languages = props.languages
     const applicant = props.applicant
     const experience = props.experience
+    const education = props.education
 
     var applicant_skills = [];
     for (let i = 0; i < applicant.skills.length; i++) {
@@ -126,6 +127,23 @@ const Overview = (props) => {
                                 ? <p>{moment(new Date(experience[key].date_start.seconds*1000)).format("DD.MM.YYYY")} - {"Current"}</p>
                                 : <p>{moment(new Date(experience[key].date_start.seconds*1000)).format("DD.MM.YYYY")} - {moment(new Date(experience[key].date_end.seconds*1000)).format("DD.MM.YYYY")}</p>
                                 }
+                                <hr/>
+                            </Grid>
+                        ))}
+                        </Grid>
+                    </TableCell>
+                </TableRow>
+                <TableRow>
+                    <TableCell component="th" scope="row">
+                        <b>Education</b>
+                    </TableCell>
+                    <TableCell align="right">
+                        <Grid container>
+                        {Object.keys(education).map((key)=>(
+                            <Grid item xs={12} style={{paddingTop:10, paddingBottom:10}} key={key}>
+                                <p><strong>{education[key].degree_and_field_of_studies} @ {education[key].school}</strong></p>
+                                <p>{education[key].description}</p>
+                                <p>{education[key].year_start} - {education[key].year_end}</p>
                                 <hr/>
                             </Grid>
                         ))}

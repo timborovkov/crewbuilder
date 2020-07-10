@@ -12,6 +12,7 @@ import UploadCV from '../../applicants/applicant_form/UploadCV'
 import PickSkills from '../../applicants/applicant_form/PickSkills'
 import PickLanguages from '../../applicants/applicant_form/PickLanguages'
 import Experience from '../../applicants/applicant_form/Experience'
+import Education from '../../applicants/applicant_form/Education'
 import Portfolio from '../../applicants/applicant_form/Portfolio'
 
 import { createNewApplicant } from '../../../redux/actions/applicantsActions'
@@ -20,7 +21,7 @@ const ViewLandingPageApply = (props) => {
     const { match: { params } } = props
     const companyId = params.companyId
 
-    var {new_applicant, new_portfolio, new_experience, uploadingCV, uploadingCVStatus, skills, languages, dispatch} = props
+    var {new_applicant, new_portfolio, new_experience, new_education, uploadingCV, uploadingCVStatus, skills, languages, dispatch} = props
 
     const [company, setCompany] = useState({})
     const [openpositions, setOpenpositions] = useState({})
@@ -75,6 +76,9 @@ const ViewLandingPageApply = (props) => {
                         <Step key="Experience">
                             <StepLabel>Experience</StepLabel>
                         </Step>
+                        <Step key="Education">
+                            <StepLabel>Education</StepLabel>
+                        </Step>
                         <Step key="BasicInfo">
                             <StepLabel>Portfolio</StepLabel>
                         </Step>
@@ -93,31 +97,34 @@ const ViewLandingPageApply = (props) => {
                         <Experience dispatch={dispatch} new_applicant={new_applicant} new_experience={new_experience} />
                     </div>}
                     {activeStep === 3 && <div>
-                        <Portfolio dispatch={dispatch} new_applicant={new_applicant} new_portfolio={new_portfolio} />
+                        <Education dispatch={dispatch} new_applicant={new_applicant} new_education={new_education} />
                     </div>}
                     {activeStep === 4 && <div>
+                        <Portfolio dispatch={dispatch} new_applicant={new_applicant} new_portfolio={new_portfolio} />
+                    </div>}
+                    {activeStep === 5 && <div>
                         <h1>Thank you for your application!</h1>
                         <h2>We will be in touch sohrtly.</h2>
                         <p>If you have any questions, please contact us</p>
                     </div>}
 
                     <div style={{paddingTop: '50px', paddingBottom: '200px', float: 'right'}}>
-                        <Button disabled={activeStep === 0 || activeStep === 4} size="large" onClick={() => {
+                        <Button disabled={activeStep === 0 || activeStep === 5} size="large" onClick={() => {
                             setActiveStep(activeStep - 1)
                         }}>
                             Back
                         </Button>
                         <Button variant="contained" color="primary" size="large" onClick={() => {
-                            if (activeStep !== 3) {
+                            if (activeStep !== 4) {
                                 setActiveStep(activeStep + 1)
-                            } else if(activeStep === 3) {
+                            } else if(activeStep === 4) {
                                 dispatch(createNewApplicant(new_applicant, {
                                     company: companyId
                                 }))
                                 setActiveStep(activeStep + 1)
                             }
                         }}>
-                            {activeStep === 3 ? 'Send application' : 'Next'}
+                            {activeStep === 4 ? 'Send application' : 'Next'}
                         </Button>
                     </div>
                 </Grid>
@@ -130,6 +137,7 @@ export default connect((state) => {
     return {
         new_applicant: state.applicants.new_applicant,
         new_experience: state.applicants.new_experience,
+        new_education: state.applicants.new_education,
         new_portfolio: state.applicants.new_portfolio,
         uploadingCV: state.applicants.uploadingCV,
         uploadingCVStatus: state.applicants.uploadingCVStatus,

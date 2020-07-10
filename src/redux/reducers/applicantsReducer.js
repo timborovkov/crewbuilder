@@ -56,7 +56,6 @@ const initial = {
         description: "",
         year_start: 2010,
         year_end: 2013,
-        current: false,
     },
     uploadingCV: false,
     uploadingCVStatus: 0,
@@ -96,7 +95,7 @@ export default (state=initial, action) => {
             return {...state, new_applicant: {...state.new_applicant, experience: newExperience}}
         }
         case "ADD_EDUCATION_TO_NEW_APPLICANT": {
-            return {...state, new_applicant: {...state.new_applicant, education: [...state.new_applicant.education, state.education] }}
+            return {...state, new_applicant: {...state.new_applicant, education: [...state.new_applicant.education, state.new_education] }}
         }
         case "REMOVE_EDUCATION_FROM_NEW_APPLICANT": {
             var newEducation = [...state.new_applicant.education]
