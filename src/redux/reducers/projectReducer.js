@@ -9,9 +9,11 @@ const initial = {
         start_date: new Date(),
         end_date: new Date(),
         skills_required: [],
+        languages_required: [],
         applicants_assigned: [],
     },
     skills: {},
+    languages: {},
     loadingProjects: true,
     error: null
 }
@@ -52,8 +54,20 @@ export default (state=initial, action) => {
             }
             return {...state, new_project: {...state.new_project, skills_required: new_skills}}
         }
+        case "NEW_PROJECT_CHANGE_LANGUAGES": {
+            var new_languages = [...state.new_project.languages_required]
+            if (action.payload.checked) {
+                new_languages.push(action.payload.key)
+            } else {
+                removeFromArray(new_languages, action.payload.key)
+            }
+            return {...state, new_project: {...state.new_project, languages_required: new_languages}}
+        }
         case "SKILLS_SET": {
             return {...state, skills: action.payload}
+        }
+        case "LANGUAGES_SET": {
+            return {...state, languages: action.payload}
         }
         default: {
             return state

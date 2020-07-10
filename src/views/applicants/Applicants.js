@@ -7,7 +7,7 @@ import ApplicantBoard from './Board'
 import ApplicantFilters from './ApplicantFilters'
 
 const Applicants = (props) => {
-    var {applicants, skills, hasCompany, loadingApplicants, loadingCompany, loadingUser, dispatch} = props
+    var {applicants, skills, languages, hasCompany, loadingApplicants, loadingCompany, loadingUser, dispatch} = props
     
     const [filteredApplicants, setFilteredApplicants] = useState({})
 
@@ -31,7 +31,7 @@ const Applicants = (props) => {
                     </Fab>
                 </Grid>
                 <Grid item xs={12}>
-                    <ApplicantFilters applicants={applicants} setFilteredApplicants={setFilteredApplicants} skills={skills} />
+                    <ApplicantFilters applicants={applicants} setFilteredApplicants={setFilteredApplicants} skills={skills} languages={languages} />
                 </Grid>
                 <Grid item xs={12}>
                     <ApplicantBoard applicants={filteredApplicants} dispatch={dispatch} />
@@ -49,6 +49,7 @@ export default withRouter(connect((state) => {
     return {
         applicants: state.applicants.applicants,
         skills: state.project.skills,
+        languages: state.project.languages,
         loadingApplicants: state.applicants.loadingApplicants,
         loadingUser: state.user.loadingUser,
         loadingCompany: state.company.loadingCompany,

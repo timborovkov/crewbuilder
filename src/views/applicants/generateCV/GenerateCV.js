@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react'
-import { Grid, IconButton, Button } from '@material-ui/core'
+import React, { useEffect } from 'react'
+import { Grid, IconButton } from '@material-ui/core'
 import { ArrowBack } from '@material-ui/icons'
 
 import { connect } from 'react-redux'
@@ -42,7 +42,7 @@ const styles = StyleSheet.create({
 const GenerateCV = (props) => {
     const { match: { params } } = props
     const applicantId = params.applicantId
-    const {user, positions, skills, applicants, company, experience, loadingApplicants, loadingOpenPositions, loadingUser, loadingCompany, hasCompany, dispatch} = props
+    const {skills, applicants, company, experience, loadingApplicants, loadingOpenPositions, loadingUser, loadingCompany, dispatch} = props
 
     useEffect(() => {
         dispatch(fetchApplicantExperience(params.applicantId))
@@ -106,8 +106,6 @@ const GenerateCV = (props) => {
 
 export default withRouter(connect((state) => {
     return {
-        user: state.user.user,
-        positions: state.openpositions.positions,
         skills: state.project.skills,
         applicants: state.applicants.applicants,
         company: state.company.company,

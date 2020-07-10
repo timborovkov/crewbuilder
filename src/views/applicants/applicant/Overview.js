@@ -7,12 +7,18 @@ const Overview = (props) => {
 
     const positions = props.positions
     const skills = props.skills
+    const languages = props.languages
     const applicant = props.applicant
     const experience = props.experience
 
     var applicant_skills = [];
     for (let i = 0; i < applicant.skills.length; i++) {
         applicant_skills.push(<li key={i}>{skills[applicant.skills[i]].title}</li>)
+    }
+
+    var applicant_languages = [];
+    for (let i = 0; i < applicant.languages.length; i++) {
+        applicant_languages.push(<li key={i}>{languages[applicant.languages[i]].title}</li>)
     }
 
     const date_created = moment(new Date(applicant.date_created.seconds*1000)).format("DD.MM.YYYY HH.mm");
@@ -63,6 +69,16 @@ const Overview = (props) => {
                     <TableCell align="right">
                         <ul style={{listStyle: 'none'}}>
                             {applicant_skills}
+                        </ul>
+                    </TableCell>
+                </TableRow>
+                <TableRow>
+                    <TableCell component="th" scope="row">
+                        <b>Languages</b>
+                    </TableCell>
+                    <TableCell align="right">
+                        <ul style={{listStyle: 'none'}}>
+                            {applicant_languages}
                         </ul>
                     </TableCell>
                 </TableRow>

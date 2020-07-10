@@ -21,7 +21,7 @@ import { Link, withRouter } from 'react-router-dom'
 const ViewProject = (props) => {
     const { match: { params } } = props
     const projectId = params.projectId
-    const {projects, skills, loadingProjects, loadingUser, loadingCompany, hasCompany, dispatch} = props
+    const {projects, skills, languages, loadingProjects, loadingUser, loadingCompany, hasCompany, dispatch} = props
 
     const [tabValue, setTabValue] = useState(0);
     const handleTabChange = (event, newValue) => {
@@ -58,16 +58,16 @@ const ViewProject = (props) => {
                 </Grid>
                 
                 <Grid item xs={12} hidden={tabValue !== 0}>
-                    <OverviewView project={project} skills={skills} dispatch={dispatch} />
+                    <OverviewView project={project} skills={skills} languages={languages} dispatch={dispatch} />
                 </Grid>
                 <Grid item xs={12} hidden={tabValue !== 1}>
-                    <TeamView project={project} skills={skills} dispatch={dispatch} />
+                    <TeamView project={project} dispatch={dispatch} />
                 </Grid>
                 <Grid item xs={12} hidden={tabValue !== 2}>
-                    <TasksView project={project} skills={skills} dispatch={dispatch} />
+                    <TasksView project={project} dispatch={dispatch} />
                 </Grid>
                 <Grid item xs={12} hidden={tabValue !== 3}>
-                    <ReportsView project={project} skills={skills} dispatch={dispatch} />
+                    <ReportsView project={project} dispatch={dispatch} />
                 </Grid>
             </Grid>
             </div>
@@ -82,11 +82,9 @@ export default withRouter(connect((state) => {
     return {
       projects: state.project.projects,
       projectError: state.project.error,
-
       skills: state.project.skills,
-
+      languages: state.project.languages,
       hasCompany: state.company.userHasCompany,
-
       loadingProjects: state.project.loadingProjects,
       loadingUser: state.user.loadingUser,
       loadingCompany: state.company.loadingCompany,

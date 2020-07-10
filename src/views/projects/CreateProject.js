@@ -11,7 +11,7 @@ import { Link, withRouter } from 'react-router-dom'
 import {createProject} from '../../redux/actions/projectActions'
 
 const CreateProject = (props) => {
-    var {user, new_project, skills, loadingUser, loadingCompany, hasCompany, dispatch} = props
+    var {user, new_project, skills, languages, loadingUser, loadingCompany, hasCompany, dispatch} = props
 
     if (loadingUser || loadingCompany) {
         return <h1>Loading...</h1>
@@ -84,6 +84,31 @@ const CreateProject = (props) => {
                     }
                     </List>
                 </Grid>
+                <Grid item xs={12} style={{paddingTop:20}}>
+                    <InputLabel>Languages required</InputLabel>
+                    <List style={{maxHeight: '300px', overflow: 'auto'}}>
+                    {
+                        Object.keys(languages).map(key => 
+                            <ListItem key={key} style={{paddingTop: 5, paddingBottom: 5}}>
+                                <ListItemIcon>
+                                    <Checkbox
+                                        edge="start"
+                                        tabIndex={-1}
+                                        disableRipple
+                                        onChange={(e)=>{
+                                            const checked = e.target.checked
+                                            dispatch({type: "NEW_PROJECT_CHANGE_LANGUAGES", payload: {key: key, checked: checked}})
+                                        }}
+                                    />
+                                </ListItemIcon>
+                                <ListItemText
+                                    primary={languages[key].title}
+                                />
+                            </ListItem>
+                        )
+                    }
+                    </List>
+                </Grid>
                 <Grid item xs={12}>
                     <Button variant="contained" color="primary" onClick={()=>dispatch(createProject(new_project, user))}>Create</Button>
                 </Grid>
@@ -103,6 +128,7 @@ export default withRouter(connect((state) => {
         loadingUser: state.user.loadingUser,
         loadingCompany: state.user.loadingCompany,
         hasCompany: state.company.userHasCompany,
-        skills: state.project.skills
+        skills: state.project.skills,
+        languages: state.project.languages
     }
 })(CreateProject))

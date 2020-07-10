@@ -10,6 +10,7 @@ import BasicInfo from '../../applicants/applicant_form/BasicInfo'
 import PositionAppliedTo from '../../applicants/applicant_form/PositionAppliedTo'
 import UploadCV from '../../applicants/applicant_form/UploadCV'
 import PickSkills from '../../applicants/applicant_form/PickSkills'
+import PickLanguages from '../../applicants/applicant_form/PickLanguages'
 import Experience from '../../applicants/applicant_form/Experience'
 import Portfolio from '../../applicants/applicant_form/Portfolio'
 
@@ -19,7 +20,7 @@ const ViewLandingPageApply = (props) => {
     const { match: { params } } = props
     const companyId = params.companyId
 
-    var {new_applicant, new_portfolio, new_experience, uploadingCV, uploadingCVStatus, skills, dispatch} = props
+    var {new_applicant, new_portfolio, new_experience, uploadingCV, uploadingCVStatus, skills, languages, dispatch} = props
 
     const [company, setCompany] = useState({})
     const [openpositions, setOpenpositions] = useState({})
@@ -68,8 +69,8 @@ const ViewLandingPageApply = (props) => {
                         <Step key="BasicInfo">
                             <StepLabel>Basic Info</StepLabel>
                         </Step>
-                        <Step key="Skills">
-                            <StepLabel>Skills</StepLabel>
+                        <Step key="SkillsAndLanguages">
+                            <StepLabel>Skills and languages</StepLabel>
                         </Step>
                         <Step key="Experience">
                             <StepLabel>Experience</StepLabel>
@@ -86,6 +87,7 @@ const ViewLandingPageApply = (props) => {
                     </div>}
                     {activeStep === 1 && <div>
                         <PickSkills dispatch={dispatch} new_applicant={new_applicant} skills={skills} />
+                        <PickLanguages dispatch={dispatch} new_applicant={new_applicant} languages={languages} />
                     </div>}
                     {activeStep === 2 && <div>
                         <Experience dispatch={dispatch} new_applicant={new_applicant} new_experience={new_experience} />
@@ -98,7 +100,6 @@ const ViewLandingPageApply = (props) => {
                         <h2>We will be in touch sohrtly.</h2>
                         <p>If you have any questions, please contact us</p>
                     </div>}
-
 
                     <div style={{paddingTop: '50px', paddingBottom: '200px', float: 'right'}}>
                         <Button disabled={activeStep === 0 || activeStep === 4} size="large" onClick={() => {
@@ -132,6 +133,7 @@ export default connect((state) => {
         new_portfolio: state.applicants.new_portfolio,
         uploadingCV: state.applicants.uploadingCV,
         uploadingCVStatus: state.applicants.uploadingCVStatus,
-        skills: state.project.skills
+        skills: state.project.skills,
+        languages: state.project.languages
     }
 })(ViewLandingPageApply)
