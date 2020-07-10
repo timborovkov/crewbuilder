@@ -24,15 +24,21 @@ service cloud.firestore {
       allow read, write, update: if get(/databases/$(database)/documents/users/$(request.auth.uid)).data.company == resource.data.company
     }
     match /applicants/{applicantId}/reviews/{reviewId} {
-      allow read, write, update: if get(/databases/$(database)/documents/users/$(request.auth.uid)).data.company == get(/databases/$(database)/documents/applicants/$(applicantId)).data.company
+      allow read, write, update, create: if get(/databases/$(database)/documents/users/$(request.auth.uid)).data.company == get(/databases/$(database)/documents/applicants/$(applicantId)).data.company
     }
     match /applicants/{applicantId}/portfolio/{portfolioId} {
+      allow create: if true;
       allow read, write, update: if get(/databases/$(database)/documents/users/$(request.auth.uid)).data.company == get(/databases/$(database)/documents/applicants/$(applicantId)).data.company
     }
     match /applicants/{applicantId}/experience/{experienceId} {
+      allow create: if true;
       allow read, write, update: if get(/databases/$(database)/documents/users/$(request.auth.uid)).data.company == get(/databases/$(database)/documents/applicants/$(applicantId)).data.company
     }
-
+    match /applicants/{applicantId}/education/{educationId} {
+      allow create: if true;
+      allow read, write, update: if get(/databases/$(database)/documents/users/$(request.auth.uid)).data.company == get(/databases/$(database)/documents/applicants/$(applicantId)).data.company
+    }
+    
     match /company/{companyid} {
       allow read: if true;
       allow create: if get(/databases/$(database)/documents/users/$(request.auth.uid)).data.company == ""

@@ -3,6 +3,7 @@ const initial = {
     reviews: {},
     portfolio: {},
     experience: {},
+    education: {},
     new_review: {
         creator: '',
         note: '',
@@ -30,6 +31,7 @@ const initial = {
         company: '',
         date_created: new Date(),
         experience: [],
+        education: [],
         portfolio: []
     },
     new_portfolio: {
@@ -47,6 +49,14 @@ const initial = {
         description: "",
         location: "",
         position: ""        
+    },
+    new_education: {
+        school: "",
+        degree_and_field_of_studies: "",
+        description: "",
+        year_start: 2010,
+        year_end: 2013,
+        current: false,
     },
     uploadingCV: false,
     uploadingCVStatus: 0,
@@ -68,7 +78,8 @@ export default (state=initial, action) => {
         case "SET_EDIT_APPLICANT": {
             var SET_EDIT_APPLICANTnewPortfolio = Object.values(state.portfolio)
             var SET_EDIT_APPLICANTnewExperience = Object.values(state.experience)
-            return {...state, new_applicant: {...state.applicants[action.payload], portfolio: SET_EDIT_APPLICANTnewPortfolio, experience: SET_EDIT_APPLICANTnewExperience}}
+            var SET_EDIT_APPLICANTnewEducation = Object.values(state.education)
+            return {...state, new_applicant: {...state.applicants[action.payload], portfolio: SET_EDIT_APPLICANTnewPortfolio, experience: SET_EDIT_APPLICANTnewExperience, education: SET_EDIT_APPLICANTnewEducation}}
         }
         case "ADD_NEW_APPLICANT": {
             return {...state, applicants: {...state.applicants, ...action.payload}}
@@ -84,6 +95,14 @@ export default (state=initial, action) => {
             newExperience.splice(action.payload, 1)
             return {...state, new_applicant: {...state.new_applicant, experience: newExperience}}
         }
+        case "ADD_EDUCATION_TO_NEW_APPLICANT": {
+            return {...state, new_applicant: {...state.new_applicant, education: [...state.new_applicant.education, state.education] }}
+        }
+        case "REMOVE_EDUCATION_FROM_NEW_APPLICANT": {
+            var newEducation = [...state.new_applicant.education]
+            newEducation.splice(action.payload, 1)
+            return {...state, new_applicant: {...state.new_applicant, education: newEducation}}
+        }
         case "ADD_PORTFOLIO_TO_NEW_APPLICANT": {
             return {...state, new_applicant: {...state.new_applicant, portfolio: [...state.new_applicant.portfolio, state.new_portfolio] }}
         }
@@ -94,6 +113,9 @@ export default (state=initial, action) => {
         }
         case "NEW_EXPERIENCE_CHANGE": {
             return {...state, new_experience: {...state.new_experience, ...action.payload}}
+        }
+        case "NEW_EDUCATION_CHANGE": {
+            return {...state, new_education: {...state.new_education, ...action.payload}}
         }
         case "NEW_PORTFOLIO_CHANGE": {
             return {...state, new_portfolio: {...state.new_portfolio, ...action.payload}}
@@ -123,6 +145,9 @@ export default (state=initial, action) => {
         }
         case "APPLICANT_EXPERIENCE_FETCHED": {
             return {...state, experience: action.payload}
+        }
+        case "APPLICANT_EDUCATION_FETCHED": {
+            return {...state, education: action.payload}
         }
         case "APPLICANT_STAGE_CHANGE": {
             newApplicants[action.payload.applicant]['stage'] = action.payload.stage
