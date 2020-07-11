@@ -22,3 +22,9 @@ export function changeOpenPosition(positionId, user, payload, callback) {
         })
     }
 }
+
+export function fetchOpenPositionToEdit(positionId) {
+    return function(dispatch) {
+        dispatch({type: 'SET_OPENPOSITION_TO_EDIT', payload: positionId})
+    }
+}
