@@ -31,7 +31,8 @@ export function saveCompany(user, payload) {
             name: payload.name,
             state: payload.state,
             zip: payload.zip,
-            website: payload.website
+            website: payload.website,
+            contact_email: payload.contact_email
         }).then(()=>{
             dispatch({ 'type': 'COMPANY_SAVE' })
         });
