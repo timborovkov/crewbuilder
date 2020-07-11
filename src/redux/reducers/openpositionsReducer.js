@@ -46,6 +46,9 @@ export default (state=initial, action) => {
             theOneToChange[action.payload.positionId] = {...state.positions[action.payload.positionId], ...action.payload.content}
             return {...state, positions: {...state.positions, ...theOneToChange}}
         }
+        case "SET_OPENPOSITION_TO_EDIT": {
+            return {...state, new_position: {...state.new_position, ...state.positions[action.payload]}}
+        }
         case "NEW_OPENPOSTION_CHANGE": {
             return {...state, new_position: {...state.new_position, ...action.payload}}
         }
