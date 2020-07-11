@@ -13,3 +13,12 @@ export function createOpenPosition(position, user) {
         })
     }
 }
+
+export function changeOpenPosition(positionId, user, payload, callback) {
+    return function(dispatch) {
+        Firebase.firestore().collection('company').doc(user.company).collection('openpositions').doc(positionId).update(payload).then(()=>{
+            dispatch({type: "OPENPOSITION_CHANGE", payload: {positionId: positionId, content: payload}})
+            callback()
+        })
+    }
+}

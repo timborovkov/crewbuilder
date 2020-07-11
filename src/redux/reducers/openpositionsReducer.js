@@ -9,7 +9,8 @@ const initial = {
         required_experience: 0,
         skills_required: [],
         hero_banner: "",
-        release_date: new Date()
+        release_date: new Date(),
+        active: true
     },
     loadingOpenPositions: true,
     uploadingHeroBanner: false,
@@ -39,6 +40,11 @@ export default (state=initial, action) => {
             var new_position = {...state.positions}
             new_position[action.payload.key] = action.payload.position
             return {...state, positions: new_position}
+        }
+        case "OPENPOSITION_CHANGE": {
+            var theOneToChange = {}
+            theOneToChange[action.payload.positionId] = {...state.positions[action.payload.positionId], ...action.payload.content}
+            return {...state, positions: {...state.positions, ...theOneToChange}}
         }
         case "NEW_OPENPOSTION_CHANGE": {
             return {...state, new_position: {...state.new_position, ...action.payload}}

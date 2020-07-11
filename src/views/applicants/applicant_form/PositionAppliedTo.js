@@ -9,9 +9,11 @@ const PositionAppliedTo = (props) => {
             <Select native fullWidth value={new_applicant.position_applied_to} onChange={(e)=>dispatch({type: "NEW_APPLICANT_CHANGE", payload: {position_applied_to: e.target.value}})}>
                 <option value="">Please choose an open postion</option>
                 {Object.keys(positions).map((key) => {
-                    return (
-                        <option key={key} value={key}>{positions[key].title}</option>
-                    )
+                    if (positions[key].active) {
+                        return <option key={key} value={key}>{positions[key].title}</option>
+                    } else {
+                        return true
+                    }
                 })}
             </Select>
         </Grid>
