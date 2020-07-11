@@ -34,23 +34,29 @@ const PositionPopup = (props) => {
         <h2>Open positions in {company.name} </h2>
     </Grid>
     {
-        Object.keys(openpositions).map(key => 
-        <Grid item xs={12} md={6} style={{padding: '10px 20px'}} key={key} >
-            <Card style={{height: '100%', width: '100%'}} onClick={()=>{
-                setPopupContent(openpositions[key])
-                setPopupOpen(!popupOpen)
-            }}>
-                <CardActionArea>
-                <CardMedia image={openpositions[key].hero_banner} title={openpositions[key].title} style={{height:300}}/>
-                <CardContent>
-                    <Typography gutterBottom variant="h5" component="h2">
-                        {openpositions[key].title}
-                    </Typography>
-                </CardContent>
-                </CardActionArea>
-            </Card>
-        </Grid>
-        )
+        Object.keys(openpositions).map((key) => {
+        if ( openpositions[key].active ) {
+            return (
+            <Grid item xs={12} md={6} style={{padding: '10px 20px'}} key={key} >
+                    <Card style={{height: '100%', width: '100%'}} onClick={()=>{
+                        setPopupContent(openpositions[key])
+                        setPopupOpen(!popupOpen)
+                    }}>
+                        <CardActionArea>
+                        <CardMedia image={openpositions[key].hero_banner} title={openpositions[key].title} style={{height:300}}/>
+                        <CardContent>
+                            <Typography gutterBottom variant="h5" component="h2">
+                                {openpositions[key].title}
+                            </Typography>
+                        </CardContent>
+                        </CardActionArea>
+                    </Card>
+            </Grid>
+            )
+        } else {
+            return true
+        }
+        })
     }
     <Grid item xs={12}>
         <PositionPopup position={popupContent} open={popupOpen} onClose={()=>{

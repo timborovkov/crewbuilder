@@ -7,14 +7,26 @@ import { Link, withRouter } from 'react-router-dom'
 import Overview from './position/Overview'
 import Applicants from './position/Applicants'
 
+import { changeOpenPosition } from '../../redux/actions/openpositionsActions'
+
 const ViewOpenPositions = (props) => {
     const { match: { params } } = props
     const positionId = params.positionId
-    const {positions, applicants, skills, loadingOpenPositions, loadingUser, loadingCompany, hasCompany} = props
+    const {user, positions, applicants, skills, loadingOpenPositions, loadingUser, loadingCompany, hasCompany, dispatch} = props
 
     const [tabValue, setTabValue] = useState(0);
     const handleTabChange = (event, newValue) => {
         setTabValue(newValue);
+    }
+
+    const togglePositionActive = (setTo) => {
+        dispatch(changeOpenPosition(positionId, user, {active: setTo}, ()=>{
+            if (setTo) {
+                alert("This open position is now active")
+            } else {
+                alert("This open position is now disabled")
+            }
+        }))
     }
 
     if (loadingUser || loadingCompany || loadingOpenPositions) {
@@ -33,10 +45,13 @@ const ViewOpenPositions = (props) => {
             </Grid>
             <Grid container spacing={3} style={{maxWidth: 800, paddingBottom: 100, marginLeft: 'auto', marginRight: 'auto'}}>
                 <Grid item xs={6}>
-                    <Button variant="contained">Edit</Button>
+                    <Button variant="contained" to={'/openpositions/'+positionId+'/edit'} component={Link}>Edit</Button>
                 </Grid>
                 <Grid item xs={6}>
-                    <Button variant="contained" style={{float:'right'}}>Preview</Button>
+                    { position.active
+                    ? <Button variant="contained" style={{float:'right'}} onClick={()=>togglePositionActive(false)}>Disable</Button>
+                    : <Button variant="contained" style={{float:'right'}} onClick={()=>togglePositionActive(true)}>Activate</Button>
+                    } 
                 </Grid>
                 <Grid item xs={12}>
                     <h1>{position.title}</h1>
@@ -65,6 +80,7 @@ const ViewOpenPositions = (props) => {
 
 export default withRouter(connect((state) => {
     return {
+        user: state.user.user,
         positions: state.openpositions.positions,
         applicants: state.applicants.applicants,
         skills: state.project.skills,
