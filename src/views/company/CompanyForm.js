@@ -25,6 +25,9 @@ const CompanyForm = (props) => {
                     <Grid item xs={12}>
                         <TextField label="Website" fullWidth value={company.website} onChange={(e)=>dispatch({type: 'COMPANY_CHANGE', payload: {website: e.target.value}})} />
                     </Grid>
+                    <Grid item xs={12}>
+                        <TextField label="Contact email" fullWidth value={company.contact_email} onChange={(e)=>dispatch({type: 'COMPANY_CHANGE', payload: {contact_email: e.target.value}})} />
+                    </Grid>
                 </Grid>
             </Grid>
             <Grid item sm={6}>
