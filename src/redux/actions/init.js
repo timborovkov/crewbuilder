@@ -119,6 +119,21 @@ const fetchOpenPositions = (dispatch, user, callback) => {
     })
 }
 
+const fetchEmailtemplates = (dispatch, user, callback) => {
+    // Fetch email templates
+    dispatch({type: 'EMAILTEMPLATES_FETCH_START'})
+    Firebase.firestore().collection("company").doc(user.company).collection("emailtemplates").get().then((querySnapshot) => {
+        var emailtemplatesFound = {}
+        querySnapshot.forEach(function(doc) {
+            emailtemplatesFound[doc.id] = doc.data()
+        })
+        dispatch({type: 'EMAILTEMPLATES_FETCHED', 'payload': emailtemplatesFound})
+        callback(emailtemplatesFound)
+    }).catch((error)=>{
+        console.error(error)
+    })
+}
+
 const fetchAppicants = (dispatch, user, callback) => {
     // Fetch applicants
     dispatch({type: 'APPLICANTS_FETCH_START'})
@@ -174,6 +189,9 @@ export function initSession() {
                 })
                 fetchLandingpages(dispatch, user, (landingpages) => {
                     console.log("Landing pages loaded")
+                })
+                fetchEmailtemplates(dispatch, user, (emailtemplates) => {
+                    console.log("Email templates loaded")
                 })
             })
         })

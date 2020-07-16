@@ -13,6 +13,8 @@ import CloseIcon from '@material-ui/icons/Close'
 
 import CompanyForm from './CompanyForm'
 
+import { Link, withRouter } from 'react-router-dom'
+
 import { saveCompany, inviteToCompany, removeFromCompany, leaveCompany } from '../../redux/actions/companyActions'
 
 const EditCompany = (props) => {
@@ -21,6 +23,7 @@ const EditCompany = (props) => {
         <Grid container spacing={3} style={{maxWidth: 800, paddingBottom: 100, marginLeft: 'auto', marginRight: 'auto'}}>
             <Grid item xs={12}>
                 <h2>Edit company</h2> 
+                <Button variant="contained" color="primary" to={'/mycompany/emailtemplates'} component={Link}>Edit email templates</Button>
             </Grid>
             <Grid item xs={12}>
                 <CompanyForm />
@@ -80,4 +83,4 @@ const EditCompany = (props) => {
     )
 }
 
-export default EditCompany
+export default withRouter(EditCompany)
