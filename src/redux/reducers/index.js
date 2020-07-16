@@ -6,6 +6,7 @@ import project from './projectReducer'
 import openpositions from './openpositionsReducer'
 import applicants from './applicantsReducer'
 import landingpage from './landingpageReducer'
+import emailtemplates from './emailtemplatesReducer'
 
 export default combineReducers({
     user,
@@ -13,5 +14,6 @@ export default combineReducers({
     project,
     openpositions,
     applicants,
-    landingpage
+    landingpage,
+    emailtemplates
 })

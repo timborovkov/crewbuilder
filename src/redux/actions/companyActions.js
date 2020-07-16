@@ -48,7 +48,7 @@ export function createCompany (user, company) {
                 company: companyId,
                 role: "admin"
             })
-            Firebase.firestore().collection('landingpages').add({
+            Firebase.firestore().collection('company').doc(companyId).collection('landingpages').add({
                 company: companyId,
                 content: '',
                 hero_title: '',
@@ -56,6 +56,26 @@ export function createCompany (user, company) {
                 hero_image: '',
                 title_colour: '#000000'
             })
+
+            Firebase.firestore().collection('company').doc(companyId).collection('emailtemplates').doc('thank_you_for_your_application').set({
+                content: ''
+            })
+            Firebase.firestore().collection('company').doc(companyId).collection('emailtemplates').doc('interview_invitation').set({
+                content: ''
+            })
+            Firebase.firestore().collection('company').doc(companyId).collection('emailtemplates').doc('rejection_letter').set({
+                content: ''
+            })
+            Firebase.firestore().collection('company').doc(companyId).collection('emailtemplates').doc('acceptance_letter').set({
+                content: ''
+            })
+            Firebase.firestore().collection('company').doc(companyId).collection('emailtemplates').doc('offer_letter').set({
+                content: ''
+            })
+            Firebase.firestore().collection('company').doc(companyId).collection('emailtemplates').doc('video_call_calendar_invite').set({
+                content: ''
+            })
+
             dispatch({
                 type: 'COMPANY_CREATE',
                 payload: {

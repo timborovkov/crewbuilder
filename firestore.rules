@@ -53,7 +53,12 @@ service cloud.firestore {
       allow read: if true;
       allow create, write, update: if get(/databases/$(database)/documents/users/$(request.auth.uid)).data.company == companyid
     }
-
+    
+  	match /company/{companyid}/emailtemplates/{emailtemplateId} {
+      allow read: if true;
+      allow create, write, update: if get(/databases/$(database)/documents/users/$(request.auth.uid)).data.company == companyid
+    }
+    
     match /landingpages/{landingpageId} {
     	allow read: if true
       allow write, update: if get(/databases/$(database)/documents/users/$(request.auth.uid)).data.company == resource.data.company
