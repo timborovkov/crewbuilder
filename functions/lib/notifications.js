@@ -11,25 +11,43 @@ const msg = {
   html: ''
 }
 
+const formatMsg = (themsg, type, changeData, companyId) => {
+  // TODO: find replace certain tags
+
+  switch (type) {
+    case "thank_you_for_your_application": 
+      
+    break;
+    default: 
+
+  }
+
+  return themsg
+}
+
 exports.newApplicantCreated = (change, context) => {
     const applicantId = context.params.applicantId
 
-    msg.subject = 'Application received'
-    msg.to = change.data().email
-    msg.html = '<h1>New applicant</h1>'
-
-    sgMail.send(msg).then((error) => {
+    admin.firestore().collection("company").doc(change.data().company).collection('emailtemplates').doc('thank_you_for_your_application').get().then((doc) => {
+      msg.subject = 'Application received'
+      msg.to = change.data().email
+      msg.html = doc.data().content
+      sgMail.send(formatMsg(msg, 'thank_you_for_your_application', change.data(), change.data().company)).then((error) => {
         console.error(error);
         if (error.response) {
           console.error(error.response.body)
         }
         return "success"
-    }).catch((error) => {
+      }).catch((error) => {
         console.error(error);
         if (error.response) {
           console.error(error.response.body)
         }
         return "failed"
+      })
+      return true
+    }).catch((error)=>{
+      console.error(error)
     })
 
     return true

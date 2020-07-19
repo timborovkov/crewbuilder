@@ -3,25 +3,6 @@ const functions = require('firebase-functions')
 
 admin.initializeApp(functions.config().firebase)
 
-/*
-var serviceAccount = require("serviceAccountKey.json");
-
-admin.initializeApp({
-  credential: admin.credential.cert(serviceAccount),
-  databaseURL: "https://crewbuilder-fi.firebaseio.com"
-});
-*/
-
-/*
-const subscriptions = require('./lib/subscriptions')
-
-exports.updateStripeSubscription = functions
-  .firestore
-  .document('subscriptions/{subscriptionId}')
-  .onWrite(subscriptions.updateStripeSubscription)
-
-*/
-
 const company = require('./lib/company')
 
 exports.updateCompanyMembers = functions
