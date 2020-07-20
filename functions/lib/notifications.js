@@ -16,7 +16,7 @@ const formatMsg = (themsg, type, changeData, companyId) => {
 
   switch (type) {
     case "thank_you_for_your_application": 
-      
+      themsg = str.replace("$applicant_name", changeData.name);
     break;
     default: 
 
@@ -33,13 +33,11 @@ exports.newApplicantCreated = (change, context) => {
       msg.to = change.data().email
       msg.html = doc.data().content
       sgMail.send(formatMsg(msg, 'thank_you_for_your_application', change.data(), change.data().company)).then((error) => {
-        console.error(error);
         if (error.response) {
           console.error(error.response.body)
         }
         return "success"
       }).catch((error) => {
-        console.error(error);
         if (error.response) {
           console.error(error.response.body)
         }

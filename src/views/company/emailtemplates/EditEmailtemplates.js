@@ -25,6 +25,8 @@ const EditEmailTemplates = (props) => {
             <Grid container spacing={3} style={{maxWidth: 800, paddingBottom: 100, marginLeft: 'auto', marginRight: 'auto'}}>
                 <Grid item xs={12}>
                     <h1>Edit email templates</h1>
+                    <h5>Insert tags (type this to insert): </h5>
+                    <p>$applicant_name = applicant name</p>
                 </Grid>
                 <Grid item xs={12}>
                     <Wysiwyg title="Thank you for your application" templateId="thank_you_for_your_application" />
