@@ -187,6 +187,9 @@ function Layout(props) {
       <main className={classes.content}>
         <div className={classes.toolbar} />
         {children}
+        <footer>
+          <p>Created by Tim Borovkov</p>
+        </footer>
       </main>
     </div>
   );
