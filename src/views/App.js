@@ -7,6 +7,8 @@ import { BrowserRouter as Router, Route, Switch } from 'react-router-dom'
 import ViewLandingPage from './landingpage/view/ViewLandingPage'
 import ViewLandingPageApply from './landingpage/view/ViewLandingPageApply'
 
+import ViewApplicantPortal from './applicantportal/ViewApplicantPortal'
+
 import ErrorBoundary from './misc/ErrorBoundary'
 import Routes from './Routes'
 import Layout from './layout/Layout'
@@ -16,8 +18,12 @@ const App = () => (
   <FirestoreProvider firebase={Firebase}>
     <Router>
       <Switch>
+
         <Route exact path="/landingpage/view/:companyId" component={ViewLandingPage} />
         <Route exact path="/landingpage/view/:companyId/apply" component={ViewLandingPageApply} />
+
+        <Route exact path="/landingpage/view/:companyId/portal/:applicantId" component={ViewApplicantPortal} />
+
         <ErrorBoundary>
           <Layout>
             <Route path="/" component={ScrollToTop}/>
@@ -25,6 +31,7 @@ const App = () => (
             <Routes />
           </Layout>
         </ErrorBoundary>
+
       </Switch>
     </Router>
   </FirestoreProvider>
