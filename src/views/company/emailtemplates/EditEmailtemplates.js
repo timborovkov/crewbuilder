@@ -29,6 +29,7 @@ const EditEmailTemplates = (props) => {
                     <ul>
                         <li>$applicant_name = applicant name</li>
                         <li>$applicant_portal = portal for applicants</li>
+                        <li>$applicant_portal_password = password to the portal</li>
                     </ul>
                 </Grid>
                 <Grid item xs={12}>
