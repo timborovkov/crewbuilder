@@ -1,5 +1,15 @@
 import Firebase from 'firebase/app'
 
+function generatePassword(length) {
+    var result           = '';
+    var characters       = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+    var charactersLength = characters.length;
+    for ( var i = 0; i < length; i++ ) {
+       result += characters.charAt(Math.floor(Math.random() * charactersLength));
+    }
+    return result;
+} 
+
 export function fetchApplicantReviews(applicant) {
     return function(dispatch) {
         Firebase.firestore().collection("applicants").doc(applicant).collection('reviews').get().then((querySnapshot) => {
@@ -143,6 +153,7 @@ export function createNewApplicant(new_applicant, user) {
             expected_salary: new_applicant.expected_salary,
             company: user.company,
             date_created: new Date(),
+            portal_password: generatePassword(8)
         }
         Firebase.firestore().collection('applicants').add(applicantData).then( (doc) => {
             Object.keys(new_applicant.experience).map((key) => {
