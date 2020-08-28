@@ -58,22 +58,28 @@ export function createCompany (user, company) {
             })
 
             Firebase.firestore().collection('company').doc(companyId).collection('emailtemplates').doc('thank_you_for_your_application').set({
-                content: ''
+                content: '',
+                subject: ''
             })
             Firebase.firestore().collection('company').doc(companyId).collection('emailtemplates').doc('interview_invitation').set({
-                content: ''
+                content: '',
+                subject: ''
             })
             Firebase.firestore().collection('company').doc(companyId).collection('emailtemplates').doc('rejection_letter').set({
-                content: ''
+                content: '',
+                subject: ''
             })
             Firebase.firestore().collection('company').doc(companyId).collection('emailtemplates').doc('acceptance_letter').set({
-                content: ''
+                content: '',
+                subject: ''
             })
             Firebase.firestore().collection('company').doc(companyId).collection('emailtemplates').doc('offer_letter').set({
-                content: ''
+                content: '',
+                subject: ''
             })
             Firebase.firestore().collection('company').doc(companyId).collection('emailtemplates').doc('video_call_calendar_invite').set({
-                content: ''
+                content: '',
+                subject: ''
             })
 
             dispatch({

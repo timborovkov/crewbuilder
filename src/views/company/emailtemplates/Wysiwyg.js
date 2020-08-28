@@ -3,18 +3,22 @@ import { connect } from 'react-redux'
 import { Editor } from '@tinymce/tinymce-react';
 
 import {changeEmailtemplate} from '../../../redux/actions/emailtemplatesActions' 
-import {Button} from '@material-ui/core'
+import {Button, TextField} from '@material-ui/core'
 
 const Wysiwyg = (props) => {
     const {title, templateId, emailtemplates, user, dispatch} = props
 
     const handleEditorChange = (content, editor) => {
-        dispatch({type: "EMAILTEMPLATE_CHANGE", payload: {content: content, emailtemplateId: templateId}})
+        dispatch({type: "EMAILTEMPLATE_CHANGE", payload: {new_data: {content: content}, emailtemplateId: templateId}})
+    }
+    const handleSubjectChange = (subject) => {
+        dispatch({type: "EMAILTEMPLATE_CHANGE", payload: {new_data: {subject: subject}, emailtemplateId: templateId}})
     }
 
     return (
     <div>
-        <h2>{title}</h2>
+        <h2 style={{marginTop: '40px', marginBottom: '10px'}}>{title}</h2>
+        <TextField label="Email subject line" fullWidth style={{marginBottom: '10px'}} value={emailtemplates[templateId].subject} onChange={(e)=>handleSubjectChange(e.target.value)}/>
         <Editor
          apiKey="TINYMCE_API_KEY_REMOVED"
          value={emailtemplates[templateId].content}

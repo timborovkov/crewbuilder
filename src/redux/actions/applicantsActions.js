@@ -160,9 +160,8 @@ export function createNewApplicant(new_applicant, user) {
             var applicantToAdd = {}
             applicantToAdd[doc.id] = applicantData
             dispatch({type: 'ADD_NEW_APPLICANT', payload: applicantToAdd})
-            alert("New applicant added")
         }).catch( error => {
-            alert(`Whoops, couldn't create the project: ${error.message}`)
+            alert(`Whoops, couldn't send the application: ${error.message}`)
         })
     }
 }

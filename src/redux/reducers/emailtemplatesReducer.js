@@ -13,7 +13,7 @@ export default (state=initial, action) => {
         }
         case "EMAILTEMPLATE_CHANGE": {
             var theOneToChange = {}
-            theOneToChange[action.payload.emailtemplateId] = {...state.emailtemplates[action.payload.emailtemplateId], content: action.payload.content}
+            theOneToChange[action.payload.emailtemplateId] = {...state.emailtemplates[action.payload.emailtemplateId], ...action.payload.new_data}
             return {...state, emailtemplates: {...state.emailtemplates, ...theOneToChange}}
         }
         default: {
