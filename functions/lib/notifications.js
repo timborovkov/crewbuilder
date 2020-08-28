@@ -11,12 +11,12 @@ const msg = {
 }
 
 const formatMsg = (themsg, type, changeData, companyId) => {
-  // TODO: find replace certain tags
+  // Find replace certain tags
 
   switch (type) {
     case "thank_you_for_your_application": 
-      themsg = themsg.replace("$applicant_name", changeData.name);
-      themsg = themsg.replace("$applicant_portal", `http://localhost:3000/landingpage/view/${companyId}/portal/${changeData.id}`);
+      themsg.html = themsg.html.replace("$applicant_name", changeData.name);
+      themsg.html = themsg.html.replace("$applicant_portal", `http://localhost:3000/landingpage/view/${companyId}/portal/${changeData.id}`);
     break;
     default: 
 

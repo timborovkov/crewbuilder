@@ -109,12 +109,12 @@ const ViewLandingPageApply = (props) => {
                     </div>}
 
                     <div style={{paddingTop: '50px', paddingBottom: '200px', float: 'right'}}>
-                        <Button disabled={activeStep === 0 || activeStep === 5} size="large" onClick={() => {
+                        <Button disabled={activeStep === 0 || activeStep >= 5} size="large" onClick={() => {
                             setActiveStep(activeStep - 1)
                         }}>
                             Back
                         </Button>
-                        <Button variant="contained" color="primary" size="large" onClick={() => {
+                        <Button disabled={activeStep >= 5} variant="contained" color="primary" size="large" onClick={() => {
                             if (activeStep !== 4) {
                                 setActiveStep(activeStep + 1)
                             } else if(activeStep === 4) {
