@@ -25,7 +25,10 @@ const Overview = (props) => {
     const date_created = moment(new Date(applicant.date_created.seconds*1000)).format("DD.MM.YYYY HH.mm");
 
     return (<div>
-
+    <div style={{marginBottom: '30px'}}>
+        <h4>About</h4>
+        {applicant.about_me}
+    </div>
     <TableContainer component={Paper}>
         <Table aria-label="simple table">
             <TableBody>
@@ -148,14 +151,6 @@ const Overview = (props) => {
                             </Grid>
                         ))}
                         </Grid>
-                    </TableCell>
-                </TableRow>
-                <TableRow>
-                    <TableCell component="th" scope="row">
-                        <b>About</b>
-                    </TableCell>
-                    <TableCell>
-                        {applicant.about_me}
                     </TableCell>
                 </TableRow>
             </TableBody>
