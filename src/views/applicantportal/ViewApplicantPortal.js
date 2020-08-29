@@ -6,14 +6,35 @@ const ViewAppplicantPortal = (props) => {
     const { match: { params } } = props
     const companyId = params.companyId
     const applicantId = params.applicantId
-    
-    return <div>
-        <Grid container spacing={3} style={{maxWidth:1200, marginLeft: 'auto', marginRight: 'auto'}}>
-            <Grid item xs={12}>
-                <h1>{applicantId}</h1>
+
+    const [company, setCompany] = useState({})
+    const [loading, setLoading] = useState(true)
+
+    useEffect(() => {
+        // Fetch company data
+        Firebase.firestore().collection("company").doc(companyId).get().then((doc) => {
+            var theCompany = {}
+            if (doc.exists) {
+                theCompany = doc.data()
+            }
+            setCompany(theCompany)
+            setLoading(false)
+        }).catch((e)=>console.error(e))
+    }, [companyId])
+
+    if (loading) {
+        return <div style={{textAlign: 'center', padding: '100px 20px'}}>
+            <CircularProgress />
+        </div>
+    } else {
+        return <div>
+            <Grid container spacing={3} style={{maxWidth:1200, marginLeft: 'auto', marginRight: 'auto'}}>
+                <Grid item xs={12}>
+                    <h1>{applicantId}</h1>
+                </Grid>
             </Grid>
-        </Grid>
-    </div>
+        </div>
+    }
 }
 
 export default ViewAppplicantPortal
