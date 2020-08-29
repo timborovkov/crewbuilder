@@ -4,15 +4,18 @@ const functions = require('firebase-functions')
 admin.initializeApp(functions.config().firebase)
 
 const company = require('./lib/company')
-
 exports.updateCompanyMembers = functions
   .firestore
   .document('company/{companyId}')
   .onUpdate(company.updateCompanyMembers)
 
 const notifications = require('./lib/notifications')
-
 exports.notifyNewApplicants = functions
   .firestore
   .document('applicants/{applicantId}')
   .onCreate(notifications.newApplicantCreated)
+
+const applicantPortal = require('./lib/applicantPortal')
+exports.loginToApplicantPortal = functions
+  .https
+  .onCall(applicantPortal.loginToApplicantPortal)

@@ -16,7 +16,7 @@ const formatMsg = (themsg, type, changeData, companyId) => {
   switch (type) {
     case "thank_you_for_your_application": 
       themsg.html = themsg.html.replace("$applicant_name", changeData.name);
-      themsg.html = themsg.html.replace("$applicant_portal_password", changeData.portal_password);
+      themsg.html = themsg.html.replace("$applicant_portal_password", changeData.name);
       themsg.html = themsg.html.replace("$applicant_portal", `http://localhost:3000/landingpage/view/${companyId}/portal/${changeData.id}`);
     break;
     default: 

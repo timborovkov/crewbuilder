@@ -1,8 +1,10 @@
 import React, {useState, useEffect} from 'react'
 import Firebase from 'firebase/app'
-import {Paper, Grid, CircularProgress} from '@material-ui/core'
+import {Grid, CircularProgress} from '@material-ui/core'
 
 import Nav from '../landingpage/view/components/Nav'
+import Login from './components/Login'
+import Portal from './components/Portal'
 
 const ViewAppplicantPortal = (props) => {
     const { match: { params } } = props
@@ -11,6 +13,8 @@ const ViewAppplicantPortal = (props) => {
 
     const [company, setCompany] = useState({})
     const [loading, setLoading] = useState(true)
+    const [signedIn, setSignedIn] = useState(false)
+    const [applicant, setApplicant] = useState({})
 
     useEffect(() => {
         // Fetch company data
@@ -29,14 +33,22 @@ const ViewAppplicantPortal = (props) => {
             <CircularProgress />
         </div>
     } else {
-        return <div>
-            <Nav company={company} />
-            <Grid container spacing={3} style={{maxWidth:1200, marginLeft: 'auto', marginRight: 'auto', paddingTop: 70}}>
-                <Grid item xs={12}>
-                    <h1>{applicantId}</h1>
-                </Grid>
-            </Grid>
-        </div>
+        if (!signedIn) {
+            return <div>
+                <Nav company={company} />
+                <Login applicantId={applicantId} loginSuccess={(acceptedApplicant)=>{
+                    setApplicant(acceptedApplicant)
+                    setSignedIn(true)
+                }} loginFailed={() => {
+                    alert('Incorrect password')
+                }} />
+            </div>
+        } else {
+            return <div>
+                <Nav company={company} />
+                <Portal applicantId={applicantId} applicant={applicant} />
+            </div>
+        }
     }
 }
 
