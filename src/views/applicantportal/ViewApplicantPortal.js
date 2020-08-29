@@ -2,6 +2,8 @@ import React, {useState, useEffect} from 'react'
 import Firebase from 'firebase/app'
 import {Paper, Grid, CircularProgress} from '@material-ui/core'
 
+import Nav from '../landingpage/view/components/Nav'
+
 const ViewAppplicantPortal = (props) => {
     const { match: { params } } = props
     const companyId = params.companyId
@@ -28,7 +30,8 @@ const ViewAppplicantPortal = (props) => {
         </div>
     } else {
         return <div>
-            <Grid container spacing={3} style={{maxWidth:1200, marginLeft: 'auto', marginRight: 'auto'}}>
+            <Nav company={company} />
+            <Grid container spacing={3} style={{maxWidth:1200, marginLeft: 'auto', marginRight: 'auto', paddingTop: 70}}>
                 <Grid item xs={12}>
                     <h1>{applicantId}</h1>
                 </Grid>
