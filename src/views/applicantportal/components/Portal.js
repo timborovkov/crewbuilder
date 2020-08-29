@@ -10,6 +10,13 @@ const Portal = (props) => {
         <Grid container spacing={3} style={{maxWidth:1200, marginLeft: 'auto', marginRight: 'auto', paddingTop: 70}}>
             <Grid item xs={12}>
                 <h1>Welcome, {applicant.name}!</h1>
+                <h4>Application stage: {applicant.stage}</h4>
+            </Grid>
+            <Grid item md={8}>
+                
+            </Grid>
+            <Grid item md={4}>
+                
             </Grid>
         </Grid>
     </div>
