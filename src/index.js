@@ -4,6 +4,7 @@
 import Firebase from 'firebase/app'
 import 'firebase/auth'
 import 'firebase/firestore'
+import 'firebase/functions'
 import React from 'react'
 import ReactDOM from 'react-dom'
 import ReactGA from 'react-ga'
