@@ -50,9 +50,9 @@ exports.updateApplicantPortal = (data, context) => {
                     hourly_billing: new_applicant.hourly_billing,
                     expected_salary: new_applicant.expected_salary,
                 }
-                var portfolio = new_applicant.portfolio
-                var education = new_applicant.education
-                var experience = new_applicant.experience
+                const portfolio = new_applicant.portfolio
+                const education = new_applicant.education
+                const experience = new_applicant.experience
                 admin.firestore().collection("applicants").doc(applicantId).update(applicantData).then(()=>{
                     // Edit applicant save does not save education, portfolio, experience
                     replaceFirestoreCollectionContent(admin.firestore().collection("applicants").doc(applicantId).collection("portfolio"), portfolio)
