@@ -191,6 +191,21 @@ export function createNewApplicant(new_applicant, user) {
     }
 }
 
+const replaceFirestoreCollectionContent = (pathToCollection, newData) => {
+    // Empty the collection
+    pathToCollection.get().then(function(querySnapshot) {
+        querySnapshot.forEach(function(doc) {
+            pathToCollection.doc(doc.id).delete()
+        })
+        // Fill the collection with new data
+        newData.forEach(dataElement => {
+            pathToCollection.add(dataElement)
+        })
+        return true
+    }).catch(function(error) {
+        console.log("Error getting documents: ", error);
+    })
+}
 export function editApplicant(new_applicant, applicantId) {
     return function(dispatch) {
         var applicantData = {
@@ -211,8 +226,14 @@ export function editApplicant(new_applicant, applicantId) {
             hourly_billing: new_applicant.hourly_billing,
             expected_salary: new_applicant.expected_salary,
         }
+        const portfolio = new_applicant.portfolio
+        const education = new_applicant.education
+        const experience = new_applicant.experience
         Firebase.firestore().collection("applicants").doc(applicantId).update(applicantData).then(()=>{
-            // TODO: Edit applicant save does not save education, portfolio, experience
+            // Edit applicant save does not save education, portfolio, experience
+            replaceFirestoreCollectionContent(Firebase.firestore().collection("applicants").doc(applicantId).collection("portfolio"), portfolio)
+            replaceFirestoreCollectionContent(Firebase.firestore().collection("applicants").doc(applicantId).collection("education"), education)
+            replaceFirestoreCollectionContent(Firebase.firestore().collection("applicants").doc(applicantId).collection("experience"), experience)
             dispatch({type: 'APPLICANT_SAVE', payload: {
                 new_applicant: new_applicant,
                 applicantId: applicantId
