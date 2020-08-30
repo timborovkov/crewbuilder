@@ -23,7 +23,7 @@ const EditProfile = (props) => {
 
     return (
     <div>
-    <Grid container>
+    <Grid container spacing={3} style={{maxWidth: 800, paddingBottom: 100}}>
         <Grid item xs={12}>
             <BasicInfo dispatch={dispatch} new_applicant={new_applicant} />
         </Grid>
