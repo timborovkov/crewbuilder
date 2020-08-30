@@ -80,6 +80,9 @@ export default (state=initial, action) => {
             var SET_EDIT_APPLICANTnewEducation = Object.values(state.education)
             return {...state, new_applicant: {...state.applicants[action.payload], portfolio: SET_EDIT_APPLICANTnewPortfolio, experience: SET_EDIT_APPLICANTnewExperience, education: SET_EDIT_APPLICANTnewEducation}}
         }
+        case "SET_EDIT_APPLICANT_PORTAL": {
+            return {...state, new_applicant: {...state.new_applicant, ...action.payload}}
+        }
         case "ADD_NEW_APPLICANT": {
             return {...state, applicants: {...state.applicants, ...action.payload}}
         }

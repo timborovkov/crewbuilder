@@ -1,6 +1,6 @@
 import React, {useState, useEffect} from 'react'
 import Firebase from 'firebase/app'
-import {Grid, CircularProgress} from '@material-ui/core'
+import {CircularProgress} from '@material-ui/core'
 
 import Nav from '../landingpage/view/components/Nav'
 import Login from './components/Login'
@@ -14,7 +14,11 @@ const ViewAppplicantPortal = (props) => {
     const [company, setCompany] = useState({})
     const [loading, setLoading] = useState(true)
     const [signedIn, setSignedIn] = useState(false)
+    const [password, setPassword] = useState('')
     const [applicant, setApplicant] = useState({})
+    const [portfolio, setPortfolio] = useState({})
+    const [experience, setExperience] = useState({})
+    const [education, setEducation] = useState({})
 
     useEffect(() => {
         // Fetch company data
@@ -36,17 +40,22 @@ const ViewAppplicantPortal = (props) => {
         if (!signedIn) {
             return <div>
                 <Nav company={company} />
-                <Login applicantId={applicantId} loginSuccess={(acceptedApplicant)=>{
-                    setApplicant(acceptedApplicant)
+                <Login applicantId={applicantId} loginSuccess={(theProfile)=>{
+                    setApplicant(theProfile.applicant)
+                    setPortfolio(theProfile.portfolio)
+                    setExperience(theProfile.experience)
+                    setEducation(theProfile.education)
+                    setPassword(theProfile.password)
                     setSignedIn(true)
                 }} loginFailed={() => {
                     alert('Incorrect password')
                 }} />
             </div>
         } else {
+            console.log(applicant, portfolio, experience, education)
             return <div>
                 <Nav company={company} />
-                <Portal applicantId={applicantId} applicant={applicant} />
+                <Portal applicantId={applicantId} password={password} applicant={applicant} portfolio={portfolio} experience={experience} education={education} company={company} />
             </div>
         }
     }
