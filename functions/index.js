@@ -22,3 +22,9 @@ exports.loginToApplicantPortal = functions
 exports.updateApplicantPortal = functions
   .https
   .onCall(applicantPortal.updateApplicantPortal)
+
+const chat = require('./lib/chat')
+exports.createChat = functions
+  .firestore
+  .document('applicants/{applicantId}')
+  .onCreate(chat.createChat)
