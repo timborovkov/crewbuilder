@@ -13,11 +13,13 @@ import UploadCV from './applicant_form/UploadCV'
 import PickSkills from './applicant_form/PickSkills'
 import Experience from './applicant_form/Experience'
 import Portfolio from './applicant_form/Portfolio'
+import PickLanguages from './applicant_form/PickLanguages'
+import Education from './applicant_form/Education'
 
 const EditApplicant = (props) => {
     const { match: { params } } = props
     const applicantId = params.applicantId
-    const { new_applicant, new_experience, new_portfolio, positions, loadingApplicants, applicants, loadingOpenPositions, loadingUser, loadingCompany, hasCompany, uploadingCV, uploadingCVStatus, skills, dispatch} = props
+    const { new_applicant, new_education, new_experience, new_portfolio, positions, loadingApplicants, applicants, loadingOpenPositions, loadingUser, loadingCompany, hasCompany, uploadingCV, uploadingCVStatus, languages, skills, dispatch} = props
 
     useEffect(() => {
         if (!loadingUser || !loadingCompany || !loadingOpenPositions || !loadingApplicants) {
@@ -56,6 +58,12 @@ const EditApplicant = (props) => {
                     <PickSkills dispatch={dispatch} new_applicant={new_applicant} skills={skills} />
                 </Grid>
                 <Grid item xs={12}>
+                    <PickLanguages dispatch={dispatch} new_applicant={new_applicant} languages={languages} />
+                </Grid>
+                <Grid item xs={12}>
+                    <Education dispatch={dispatch} new_applicant={new_applicant} new_education={new_education} />
+                </Grid>
+                <Grid item xs={12}>
                     <Experience dispatch={dispatch} new_applicant={new_applicant} new_experience={new_experience} />
                 </Grid>
                 <Grid item xs={12}>
@@ -80,6 +88,7 @@ export default withRouter(connect((state) => {
         new_applicant: state.applicants.new_applicant,
         new_experience: state.applicants.new_experience,
         new_portfolio: state.applicants.new_portfolio,
+        new_education: state.applicants.new_education,
         applicants: state.applicants.applicants,
         positions: state.openpositions.positions,
         loadingUser: state.user.loadingUser,
@@ -89,6 +98,7 @@ export default withRouter(connect((state) => {
         hasCompany: state.company.userHasCompany,
         uploadingCV: state.applicants.uploadingCV, 
         uploadingCVStatus: state.applicants.uploadingCVStatus,
-        skills: state.project.skills
+        skills: state.project.skills,
+        languages: state.project.languages
     }
 })(EditApplicant))
