@@ -13,7 +13,10 @@ const Login = (props) => {
         loginToApplicantPortal({password: thepassword, applicantId: applicantId}).then(function(result) {
             var data = result.data
             if (data.passwordCorrect) {
-                loginSuccess(data.profile)
+                loginSuccess({
+                    ...data.profile,
+                    password: password
+                })
             } else {
                 loginFailed()
             }

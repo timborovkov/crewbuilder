@@ -98,6 +98,20 @@ export function changeApplicantStage(applicant, stage) {
     }
 }
 
+export function fetchApplicantPortalProfileEdit(applicant, portfolio, experience, education) {
+    return function(dispatch) {
+        dispatch({type: 'APPLICANT_PORTFOLIO_FETCHED', payload: portfolio})
+        dispatch({type: 'APPLICANT_EXPERIENCE_FETCHED', payload: experience})
+        dispatch({type: 'APPLICANT_EDUCATION_FETCHED', payload: education})
+        dispatch({type: 'SET_EDIT_APPLICANT_PORTAL', payload: {
+            ...applicant,
+            portfolio: Object.values(portfolio),
+            experience: Object.values(experience),
+            education: Object.values(education),
+        }})
+    }
+}
+
 export function fetchApplicantToEdit(applicant) {
     return function(dispatch) {
         Firebase.firestore().collection("applicants").doc(applicant).collection('portfolio').get().then((querySnapshot) => {
@@ -198,6 +212,7 @@ export function editApplicant(new_applicant, applicantId) {
             expected_salary: new_applicant.expected_salary,
         }
         Firebase.firestore().collection("applicants").doc(applicantId).update(applicantData).then(()=>{
+            // TODO: Edit applicant save does not save education, portfolio, experience
             dispatch({type: 'APPLICANT_SAVE', payload: {
                 new_applicant: new_applicant,
                 applicantId: applicantId

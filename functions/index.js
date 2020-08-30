@@ -19,3 +19,6 @@ const applicantPortal = require('./lib/applicantPortal')
 exports.loginToApplicantPortal = functions
   .https
   .onCall(applicantPortal.loginToApplicantPortal)
+exports.updateApplicantPortal = functions
+  .https
+  .onCall(applicantPortal.updateApplicantPortal)
