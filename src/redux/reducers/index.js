@@ -7,6 +7,7 @@ import openpositions from './openpositionsReducer'
 import applicants from './applicantsReducer'
 import landingpage from './landingpageReducer'
 import emailtemplates from './emailtemplatesReducer'
+import chat from './chatReducer'
 
 export default combineReducers({
     user,
@@ -15,5 +16,6 @@ export default combineReducers({
     openpositions,
     applicants,
     landingpage,
-    emailtemplates
+    emailtemplates,
+    chat
 })
