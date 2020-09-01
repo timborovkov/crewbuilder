@@ -44,7 +44,7 @@ service cloud.firestore {
       allow read: if get(/databases/$(database)/documents/users/$(request.auth.uid)).data.company == resource.data.companyId;
     }
     match /chats/{chatId}/messages/{messageId} {
-      allow write, read: if get(/databases/$(database)/documents/users/$(request.auth.uid)).data.company == resource.data.companyId;
+      allow write, read: if get(/databases/$(database)/documents/users/$(request.auth.uid)).data.company == get(/databases/$(database)/documents/chats/$(chatId)).data.companyId;
     }
     
     match /company/{companyid} {
