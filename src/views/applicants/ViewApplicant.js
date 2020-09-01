@@ -53,7 +53,7 @@ const ViewApplicant = (props) => {
                     <Button variant="contained" component={Link} to={'/applicants/'+applicantId+'/edit'}>Edit</Button>
                     <Button variant="contained" style={{marginLeft: 10}} href={'/applicants/'+applicantId+'/cv'}>Generate branded CV</Button>
                     <Button variant="contained" style={{marginLeft: 10}}>Start video call</Button>
-                    <Button variant="contained" style={{marginLeft: 10}}>Chat</Button>
+                    <Button variant="contained" style={{marginLeft: 10}} href={'/applicants/'+applicantId+'/chat'}>Chat</Button>
                 </Grid>
                 <Grid item xs={12}>
                     <AppBar position="static">
