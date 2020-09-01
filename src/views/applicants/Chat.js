@@ -1,24 +1,29 @@
-import React, {useEffect} from 'react'
+import React, {useEffect, useState} from 'react'
 
 import { Grid, TextField, Paper, Button, IconButton } from '@material-ui/core'
 import ArrowBack from '@material-ui/icons/ArrowBack'
 
 import { connect } from 'react-redux'
 import { Link, withRouter } from 'react-router-dom'
-import { fetchChat } from '../../redux/actions/chatActions'
+import { fetchChat, sendNewMessage, updateMessages } from '../../redux/actions/chatActions'
 
 const EditApplicant = (props) => {
     const { match: { params } } = props
     const applicantId = params.applicantId
-    const { user, loadingUser, applicants, loadingApplicants, messages, dispatch} = props
+    const { user, loadingUser, applicants, loadingApplicants, messages,  loadingChat, dispatch} = props
+
+    const [newmessage, setNewmessage] = useState('')
 
     useEffect(() => {
         if (!loadingUser && !loadingApplicants) {
             dispatch(fetchChat(applicantId, user.company))
+            setInterval(()=>{
+                dispatch(updateMessages(applicantId, user.company))
+            }, 10000)
         }
     }, [applicantId, loadingUser, loadingApplicants, dispatch])
 
-    if (loadingUser || loadingApplicants) {
+    if (loadingUser || loadingApplicants || loadingChat) {
         return (<h1>Loading...</h1>)
     } else {
         var applicant = applicants[applicantId];
@@ -35,6 +40,24 @@ const EditApplicant = (props) => {
             <Grid item xs={12}>
                 <h1>Chat with {applicant.name}</h1>
             </Grid>
+            <Grid item xs={12} style={{maxHeight: 800, overflowY: 'scroll'}}>
+            {Object.keys(messages).map((key) => { 
+                return <Paper key={key} style={{padding: 10, marginBottom: 10}}>
+                    {messages[key].sentByCompany
+                        ? <p style={{margin: 0, fontWeight: 'bold'}}>{"Me:"}</p>
+                        : <p style={{margin: 0, fontWeight: 'bold'}}>{applicant.name + ":"}</p>
+                    }
+                    <p style={{margin: 0}}>{messages[key].message}</p>
+                    <p style={{margin: 0, fontSize: 11}}><i>{new Date(messages[key].timestamp.seconds * 1000).toString()}</i></p>
+                </Paper> 
+            })}
+            </Grid>
+            <Grid item xs={12}>
+                <TextField label="New message" fullWidth style={{marginBottom: 10}} value={newmessage} onChange={(e)=>setNewmessage(e.target.value)} />
+                <Button variant="contained" color="primary" onClick={()=>{
+                    dispatch(sendNewMessage(newmessage, applicantId, user.company))
+                }}>Send</Button>
+            </Grid>
         </Grid>
         </div>
         )
@@ -48,5 +71,6 @@ export default withRouter(connect((state) => {
         applicants: state.applicants.applicants,
         loadingApplicants: state.applicants.loadingApplicants,
         messages: state.chat.messages,
+        loadingChat: state.chat. loadingChat
     }
 })(EditApplicant))
