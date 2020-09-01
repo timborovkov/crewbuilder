@@ -22,6 +22,7 @@ import ViewApplicant from './applicants/ViewApplicant'
 import EditApplicant from './applicants/EditApplicant'
 import AddApplicant from './applicants/AddApplicant'
 import GenerateCV from './applicants/generateCV/GenerateCV'
+import Chat from './applicants/Chat'
 
 import LandingPage from './landingpage/LandingPage'
 
@@ -51,6 +52,7 @@ const Routes = () => (
     <Route exact path="/applicants/:applicantId"component={ViewApplicant} />
     <Route exact path="/applicants/:applicantId/edit"component={EditApplicant} />
     <Route exact path="/applicants/:applicantId/cv"component={GenerateCV} />
+    <Route exact path="/applicants/:applicantId/chat"component={Chat} />
 
     <Route exact path="/landingpage" component={LandingPage} />
 
