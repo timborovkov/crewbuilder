@@ -23,6 +23,24 @@ const Chat = (props) => {
             setLoadingMessages(false)
         })
     }
+    const sendMessage = () => {
+        var sendMessageChat = Firebase.functions().httpsCallable('sendMessageChat')
+        sendMessageChat({
+            applicantId: applicantId,
+            company: companyId, 
+            portalPassword: password,
+            newMessageContent: {
+                message: newmessage,
+                sentByCompany: false,
+                timestamp: new Date()
+            }
+        }).then(function(result) {
+            var data = result.data
+            if (data.passwordCorrect) {
+                // Done
+            }
+        })
+    }
 
     useEffect(() => {
         // Fetch messages
@@ -55,7 +73,9 @@ const Chat = (props) => {
             </Grid>
             <Grid item xs={12}>
                 <TextField label="New message" fullWidth style={{marginBottom: 10}} value={newmessage} onChange={(e)=>setNewmessage(e.target.value)} />
-                <Button variant="contained" color="primary">Send</Button>
+                <Button variant="contained" color="primary" onClick={()=>{
+                    sendMessage()
+                }}>Send</Button>
             </Grid>
         </Grid>
         </div>
