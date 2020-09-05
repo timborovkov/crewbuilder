@@ -40,7 +40,7 @@ const EditApplicant = (props) => {
             <Grid item xs={12}>
                 <h1>Chat with {applicant.name}</h1>
             </Grid>
-            <Grid item xs={12} style={{maxHeight: 800, overflowY: 'scroll'}}>
+            <Grid item xs={12} style={{maxHeight: 600, overflowY: 'scroll'}}>
             {Object.keys(messages).map((key) => { 
                 return <Paper key={key} style={{padding: 10, marginBottom: 10}}>
                     {messages[key].sentByCompany
@@ -48,7 +48,7 @@ const EditApplicant = (props) => {
                         : <p style={{margin: 0, fontWeight: 'bold'}}>{applicant.name + ":"}</p>
                     }
                     <p style={{margin: 0}}>{messages[key].message}</p>
-                    <p style={{margin: 0, fontSize: 11}}><i>{new Date(messages[key].timestamp.seconds * 1000).toString()}</i></p>
+                    <p style={{margin: 0, fontSize: 11}}><i>{new Date(messages[key].timestamp._seconds * 1000).toString()}</i></p>
                 </Paper> 
             })}
             </Grid>

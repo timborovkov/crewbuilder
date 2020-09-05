@@ -28,3 +28,6 @@ exports.createChat = functions
   .firestore
   .document('applicants/{applicantId}')
   .onCreate(chat.createChat)
+exports.fetchMessagesChat = functions
+  .https
+  .onCall(chat.fetchMessagesChat)
