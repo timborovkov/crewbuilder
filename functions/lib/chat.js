@@ -57,3 +57,38 @@ exports.fetchMessagesChat = (data, context) => {
         return false
     })
 }
+
+exports.sendMessageChat = (data, context) => {
+    // Send message to chat
+    const applicantId = data.applicantId
+    const companyId = data.company
+    const portalPassword = data.portalPassword
+    const newMessageContent = data.newMessageContent
+    newMessageContent.timestamp = new Date()
+    return admin.firestore().collection("applicants").doc(applicantId).get().then(async (applicantdoc) => {
+        const promise = new Promise((resolve, reject) => {
+            var theResult = {
+                passwordCorrect: false,
+                sent: false
+            }
+            if (portalPassword === applicantdoc.data().portal_password) {
+                // Password is correct
+                theResult.passwordCorrect = true
+                admin.firestore().collection("chats").doc(companyId + applicantId).collection("messages").add(newMessageContent).then((event)=>{
+                    console.log("New message: " + event.id)
+                    return true
+                }).catch(function(error) {
+                    console.error("Error adding document: ", error);
+                })
+            } else {
+                // Password is incorrect
+                resolve(theResult)
+            }
+        })
+        const result = await promise
+        return result
+    }).catch((e)=>{
+        console.error(e)
+        return false
+    })
+}

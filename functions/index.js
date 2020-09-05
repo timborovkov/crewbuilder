@@ -31,3 +31,6 @@ exports.createChat = functions
 exports.fetchMessagesChat = functions
   .https
   .onCall(chat.fetchMessagesChat)
+exports.sendMessageChat = functions
+  .https
+  .onCall(chat.sendMessageChat)
