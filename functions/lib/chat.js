@@ -17,3 +17,43 @@ exports.createChat = (change, context) => {
 
     return true
 }
+
+exports.fetchMessagesChat = (data, context) => {
+    // Fetch messages in chat
+    const applicantId = data.applicantId
+    const companyId = data.company
+    const portalPassword = data.portalPassword
+
+    return admin.firestore().collection("applicants").doc(applicantId).get().then(async (applicantdoc) => {
+        const promise = new Promise((resolve, reject) => {
+            var theResult = {
+                passwordCorrect: false,
+                messages: {}
+            }
+            if (portalPassword === applicantdoc.data().portal_password) {
+                // Password is correct
+                theResult.passwordCorrect = true
+                admin.firestore().collection("chats").doc(companyId + applicantId).collection("messages").orderBy("timestamp", "asc").get().then(async (querySnapshot) => {
+                    var messagesFound = {}
+                    querySnapshot.forEach((messagedoc)=>{
+                        messagesFound[messagedoc.id] = messagedoc.data()
+                    })
+                    theResult.messages = messagesFound
+                    resolve(theResult)
+                    return true
+                }).catch((e)=>{
+                    console.error(e)
+                    resolve(theResult)
+                })
+            } else {
+                // Password is incorrect
+                resolve(theResult)
+            }
+        })
+        const result = await promise
+        return result
+    }).catch((e)=>{
+        console.error(e)
+        return false
+    })
+}

@@ -2,6 +2,7 @@ import React, {useState} from 'react'
 import {Grid, Button} from '@material-ui/core'
 
 import EditProfile from './EditProfile'
+import Chat from './Chat'
 
 const Portal = (props) => {
     const { applicantId, password, applicant, portfolio, experience, education, company } = props
@@ -32,7 +33,10 @@ const Portal = (props) => {
                 break;
             case 'chat':
                 return (
+                <div>
                     <h1>Chat</h1>
+                    <Chat password={password} applicantId={applicantId} companyId={applicant.company} company={company} applicant={applicant} />
+                </div>
                 )
             break;
             case 'contracts':
