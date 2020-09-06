@@ -9,7 +9,7 @@ import moment from 'moment'
 
 import { Page, Text, Image, View, Document, PDFViewer, StyleSheet, Font } from '@react-pdf/renderer'
 
-import {fetchApplicantExperience} from '../../../redux/actions/applicantsActions'
+import {fetchApplicantExperience, fetchApplicantEducation} from '../../../redux/actions/applicantsActions'
 
 Font.register({
     family: 'Open Sans',
@@ -42,10 +42,11 @@ const styles = StyleSheet.create({
 const GenerateCV = (props) => {
     const { match: { params } } = props
     const applicantId = params.applicantId
-    const {skills, applicants, company, experience, loadingApplicants, loadingOpenPositions, loadingUser, loadingCompany, dispatch} = props
+    const {skills, applicants, company, experience, education, loadingApplicants, loadingOpenPositions, loadingUser, loadingCompany, dispatch} = props
 
     useEffect(() => {
         dispatch(fetchApplicantExperience(params.applicantId))
+        dispatch(fetchApplicantEducation(params.applicantId))
     }, [params.applicantId, dispatch])
     
     if (loadingUser || loadingCompany || loadingOpenPositions || loadingApplicants) {
@@ -76,6 +77,14 @@ const GenerateCV = (props) => {
                     : <p>{moment(new Date(experience[key].date_start._seconds*1000)).format("DD.MM.YYYY")} - {moment(new Date(experience[key].date_end._seconds*1000)).format("DD.MM.YYYY")}</p>
                     }
                     </Text>
+                </View>
+                ))}
+                <Text style={styles.title}>Education</Text>
+                {Object.keys(education).map((key)=>(
+                <View style={{borderBottom: '1px solid #efefef', paddingBottom: '10px'}}>
+                    <Text style={{...styles.text, ...styles.bold}}>{education[key].degree_and_field_of_studies} @ {education[key].school}</Text>
+                    <Text style={styles.text}>{education[key].description}</Text>
+                    <Text style={styles.text}>{education[key].year_start} - {education[key].year_end}</Text>
                 </View>
                 ))}
               </Page>
@@ -110,6 +119,7 @@ export default withRouter(connect((state) => {
         applicants: state.applicants.applicants,
         company: state.company.company,
         experience: state.applicants.experience,
+        education: state.applicants.education,
         loadingApplicants: state.applicants.loadingApplicants,
         loadingOpenPositions: state.openpositions.loadingOpenPositions,
         loadingUser: state.user.loadingUser,
