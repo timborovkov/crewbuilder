@@ -25,11 +25,11 @@ const styles = StyleSheet.create({
     applicant_name: {fontWeight: 600, fontSize: '25px', marginTop: '10px'},
     text: {fontSize: '12px', marginTop: '10px'},
     bold: {fontWeight: 600},
-    title: {fontSize: '15px', marginTop: '10px', fontWeight: 600},
+    title: {fontSize: '15px', marginTop: '10px', marginBottom: '10px', fontWeight: 600},
     container: {display:'flex',flexDirection: 'row',  flexWrap: 'wrap'},
     skill: {
         fontSize: '12px',
-        margin: '2px 2px',
+        margin: '2px 4px 2px 0px',
         color: '#fff',
         backgroundColor: '#000',
         padding: '5px',
@@ -42,7 +42,7 @@ const styles = StyleSheet.create({
 const GenerateCV = (props) => {
     const { match: { params } } = props
     const applicantId = params.applicantId
-    const {skills, applicants, company, experience, education, loadingApplicants, loadingOpenPositions, loadingUser, loadingCompany, dispatch} = props
+    const {skills, languages, applicants, company, experience, education, loadingApplicants, loadingOpenPositions, loadingUser, loadingCompany, dispatch} = props
 
     useEffect(() => {
         dispatch(fetchApplicantExperience(params.applicantId))
@@ -64,6 +64,12 @@ const GenerateCV = (props) => {
                 <View style={styles.container}>
                 {Object.keys(applicant.skills).map((key)=>(
                     <Text style={styles.skill}>{skills[applicant.skills[key]].title}</Text>
+                ))}
+                </View>
+                <Text style={styles.title}>Languages</Text>
+                <View style={styles.container}>
+                {Object.keys(applicant.languages).map((key)=>(
+                    <Text style={styles.skill}>{languages[applicant.languages[key]].title}</Text>
                 ))}
                 </View>
                 <Text style={styles.title}>Experience</Text>
@@ -116,6 +122,7 @@ const GenerateCV = (props) => {
 export default withRouter(connect((state) => {
     return {
         skills: state.project.skills,
+        languages: state.project.languages,
         applicants: state.applicants.applicants,
         company: state.company.company,
         experience: state.applicants.experience,
