@@ -18,10 +18,12 @@ import ReportsView from './project/Reports'
 import { connect } from 'react-redux'
 import { Link, withRouter } from 'react-router-dom'
 
+import {deleteProject} from '../../redux/actions/projectActions'
+
 const ViewProject = (props) => {
     const { match: { params } } = props
     const projectId = params.projectId
-    const {projects, skills, languages, loadingProjects, loadingUser, loadingCompany, hasCompany, dispatch} = props
+    const {projects, skills, languages, loadingProjects, loadingUser, loadingCompany, hasCompany, user, dispatch} = props
 
     const [tabValue, setTabValue] = useState(0);
     const handleTabChange = (event, newValue) => {
@@ -33,45 +35,52 @@ const ViewProject = (props) => {
     } else {
         if (hasCompany) {
             var project = projects[projectId];
-            return (
-            <div>
-            <Grid container>
-                <Grid item xs={12}>
-                    <IconButton aria-label="back" to="/projects" component={Link}>
-                        <ArrowBack fontSize="large" />
-                    </IconButton>
+            if (project == null) {
+                return <h1>Project not found</h1>
+            } else {
+                return (
+                <div>
+                <Grid container>
+                    <Grid item xs={12}>
+                        <IconButton aria-label="back" to="/projects" component={Link}>
+                            <ArrowBack fontSize="large" />
+                        </IconButton>
+                    </Grid>
                 </Grid>
-            </Grid>
-            <Grid container spacing={3} style={{maxWidth: 800, paddingBottom: 100, marginLeft: 'auto', marginRight: 'auto'}}>
-                <Grid item xs={12}>
-                    <Button variant="contained">Edit</Button>
-                    <h1>{project.name}</h1>
-                    <p>{project.description}</p>
-                    <AppBar position="static">
-                        <Tabs value={tabValue} onChange={handleTabChange} aria-label="project tabs">
-                            <Tab label="Overview" id="overview" aria-controls="overview" />
-                            <Tab label="Team" id="team" aria-controls="team" />
-                            <Tab label="Tasks" id="tasks" aria-controls="tasks" />
-                            <Tab label="Reports" id="reports" aria-controls="reports" />
-                        </Tabs>
-                    </AppBar>
+                <Grid container spacing={3} style={{maxWidth: 800, paddingBottom: 100, marginLeft: 'auto', marginRight: 'auto'}}>
+                    <Grid item xs={12}>
+                        <Button variant="contained" color="primary">Edit</Button>
+                        <Button variant="contained" style={{marginLeft: 10}} onClick={()=>{
+                            dispatch(deleteProject(user, projectId))
+                        }}>Delete project</Button>
+                        <h1>{project.name}</h1>
+                        <p>{project.description}</p>
+                        <AppBar position="static">
+                            <Tabs value={tabValue} onChange={handleTabChange} aria-label="project tabs">
+                                <Tab label="Overview" id="overview" aria-controls="overview" />
+                                <Tab label="Team" id="team" aria-controls="team" />
+                                <Tab label="Tasks" id="tasks" aria-controls="tasks" />
+                                <Tab label="Reports" id="reports" aria-controls="reports" />
+                            </Tabs>
+                        </AppBar>
+                    </Grid>
+                    
+                    <Grid item xs={12} hidden={tabValue !== 0}>
+                        <OverviewView project={project} skills={skills} languages={languages} dispatch={dispatch} />
+                    </Grid>
+                    <Grid item xs={12} hidden={tabValue !== 1}>
+                        <TeamView project={project} dispatch={dispatch} />
+                    </Grid>
+                    <Grid item xs={12} hidden={tabValue !== 2}>
+                        <TasksView project={project} dispatch={dispatch} />
+                    </Grid>
+                    <Grid item xs={12} hidden={tabValue !== 3}>
+                        <ReportsView project={project} dispatch={dispatch} />
+                    </Grid>
                 </Grid>
-                
-                <Grid item xs={12} hidden={tabValue !== 0}>
-                    <OverviewView project={project} skills={skills} languages={languages} dispatch={dispatch} />
-                </Grid>
-                <Grid item xs={12} hidden={tabValue !== 1}>
-                    <TeamView project={project} dispatch={dispatch} />
-                </Grid>
-                <Grid item xs={12} hidden={tabValue !== 2}>
-                    <TasksView project={project} dispatch={dispatch} />
-                </Grid>
-                <Grid item xs={12} hidden={tabValue !== 3}>
-                    <ReportsView project={project} dispatch={dispatch} />
-                </Grid>
-            </Grid>
-            </div>
-            )
+                </div>
+                )
+            }
         } else {
             return <h1>User has no company assigned to it</h1>
         }
@@ -88,5 +97,6 @@ export default withRouter(connect((state) => {
       loadingProjects: state.project.loadingProjects,
       loadingUser: state.user.loadingUser,
       loadingCompany: state.company.loadingCompany,
+      user: state.user.user,
     }
 })(ViewProject))

@@ -13,3 +13,18 @@ export function createProject(project, user) {
         })
     }
 }
+
+export function deleteProject(user, projectId) {
+    return function(dispatch) {
+        var r = window.confirm("Are you sure you want to delete this project?");
+        if (r == true) {
+            Firebase.firestore().collection('company').doc(user.company).collection('projects').doc(projectId).delete().then(function() {
+                console.log("Document successfully deleted!");
+                dispatch({type: 'PROJECTS_REMOVE', payload: projectId})
+                window.location.href = '/projects'
+            }).catch(function(error) {
+                console.error("Error removing document: ", error);
+            })
+        }
+    }
+}
