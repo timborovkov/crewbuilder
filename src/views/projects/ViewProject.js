@@ -49,7 +49,7 @@ const ViewProject = (props) => {
                 </Grid>
                 <Grid container spacing={3} style={{maxWidth: 800, paddingBottom: 100, marginLeft: 'auto', marginRight: 'auto'}}>
                     <Grid item xs={12}>
-                        <Button variant="contained" color="primary">Edit</Button>
+                        <Button variant="contained" color="primary" to={`/projects/${projectId}/edit`} component={Link}>Edit</Button>
                         <Button variant="contained" style={{marginLeft: 10}} onClick={()=>{
                             dispatch(deleteProject(user, projectId))
                         }}>Delete project</Button>
