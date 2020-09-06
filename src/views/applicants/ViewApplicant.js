@@ -50,10 +50,10 @@ const ViewApplicant = (props) => {
                     { applicant.website !== '' && <a href={applicant.website} rel="noopener noreferrer" style={{color:'black'}} target="_blank"><Web style={{marginRight: 10}}/></a> }
                 </Grid>
                 <Grid item xs={12}>
-                    <Button variant="contained" component={Link} to={'/applicants/'+applicantId+'/edit'}>Edit</Button>
-                    <Button variant="contained" style={{marginLeft: 10}} href={'/applicants/'+applicantId+'/cv'}>Generate branded CV</Button>
-                    <Button variant="contained" style={{marginLeft: 10}}>Start video call</Button>
-                    <Button variant="contained" component={Link} style={{marginLeft: 10}} to={'/applicants/'+applicantId+'/chat'}>Chat</Button>
+                    <Button variant="contained" component={Link} to={`/applicants/${applicantId}/edit`}>Edit</Button>
+                    <Button variant="contained" style={{marginLeft: 10}} href={`/applicants/${applicantId}/cv`}>Generate branded CV</Button>
+                    <Button variant="contained" component={Link} style={{marginLeft: 10}} to={`/applicants/${applicantId}/chat`}>Chat</Button>
+                    <Button variant="contained" style={{marginLeft: 10}} href={`/landingpage/view/${user.company}/portal/${applicantId}`} target='_blank'>Applicant portal</Button>
                 </Grid>
                 <Grid item xs={12}>
                     <AppBar position="static">

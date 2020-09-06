@@ -46,6 +46,12 @@ const Overview = (props) => {
                 </TableRow>
                 <TableRow>
                     <TableCell component="th" scope="row">
+                        <b>Portal password</b>
+                    </TableCell>
+                    <TableCell align="right">{applicant.portal_password}</TableCell>
+                </TableRow>
+                <TableRow>
+                    <TableCell component="th" scope="row">
                         <b>Email</b>
                     </TableCell>
                     <TableCell align="right">{applicant.email}</TableCell>
