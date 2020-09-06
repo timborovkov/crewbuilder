@@ -47,6 +47,16 @@ export default (state=initial, action) => {
             delete new_projects[action.payload]
             return {...state, projects: new_projects}
         }
+        case "SET_PROJECT_TO_EDIT": {
+            return {...state, new_project: state.projects[action.payload]}
+        }
+        case "UPDATE_PROJECT": {
+            var newProjects = {...state.projects}
+            var projectId = action.payload.projectId
+            var new_project = action.payload.new_project
+            newProjects[projectId] = new_project
+            return {...state, projects: newProjects}
+        }
         case "NEW_PROJECT_CHANGE": {
             return {...state, new_project: {...state.new_project, ...action.payload}}
         }

@@ -9,6 +9,7 @@ import EditEmailtemplates from './company/emailtemplates/EditEmailtemplates'
 import Projects from './projects/Projects'
 import ViewProject from './projects/ViewProject'
 import CreateProject from './projects/CreateProject'
+import EditProject from './projects/EditProject'
 
 import Account from './account/Account'
 
@@ -38,6 +39,7 @@ const Routes = () => (
     <Route exact path="/projects" component={Projects} />
     <Route exact path="/projects/new" component={CreateProject} />
     <Route exact path="/projects/:projectId"component={ViewProject} />
+    <Route exact path="/projects/:projectId/edit"component={EditProject} />
 
     <Route exact path="/mycompany" component={MyCompany} />
     <Route exact path="/mycompany/emailtemplates" component={EditEmailtemplates} />

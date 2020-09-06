@@ -28,3 +28,17 @@ export function deleteProject(user, projectId) {
         }
     }
 }
+
+export function editProject(new_project, projectId, user) {
+    return function(dispatch) {
+        Firebase.firestore().collection('company').doc(user.company).collection('projects').doc(projectId).set(new_project).then( (doc) => {
+            dispatch({type: 'UPDATE_PROJECT', payload: {
+                projectId: projectId,
+                new_project: new_project
+            }})
+            alert("Project saved")
+        }).catch( error => {
+            alert(`Whoops, couldn't create the project: ${error.message}`)
+        })
+    }
+}
