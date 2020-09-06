@@ -30,6 +30,7 @@ function removeFromArray(arr) {
 }
 
 export default (state=initial, action) => {
+    var new_projects = {...state.projects}
     switch (action.type) {
         case "PROJECTS_FETCH_START": {
             return {...state, loadingProjects: true}
@@ -38,12 +39,10 @@ export default (state=initial, action) => {
             return {...state, projects: action.payload, loadingProjects: false, error: null}
         }
         case "PROJECTS_ADD": {
-            var new_projects = {...state.projects}
             new_projects[action.payload.key] = action.payload.project
             return {...state, projects: new_projects}
         }
         case "PROJECTS_REMOVE": {
-            var new_projects = {...state.projects}
             delete new_projects[action.payload]
             return {...state, projects: new_projects}
         }
