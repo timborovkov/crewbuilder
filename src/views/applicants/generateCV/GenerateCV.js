@@ -9,7 +9,7 @@ import moment from 'moment'
 
 import { Page, Text, Image, View, Document, PDFViewer, StyleSheet, Font } from '@react-pdf/renderer'
 
-import {fetchApplicantExperience, fetchApplicantEducation} from '../../../redux/actions/applicantsActions'
+import {fetchApplicantExperience, fetchApplicantEducation, fetchApplicantPortfolio} from '../../../redux/actions/applicantsActions'
 
 Font.register({
     family: 'Open Sans',
@@ -29,7 +29,7 @@ const styles = StyleSheet.create({
     container: {display:'flex',flexDirection: 'row',  flexWrap: 'wrap'},
     skill: {
         fontSize: '12px',
-        margin: '2px 4px 2px 0px',
+        margin: '0px 4px 4px 0px',
         color: '#fff',
         backgroundColor: '#000',
         padding: '5px',
@@ -42,11 +42,12 @@ const styles = StyleSheet.create({
 const GenerateCV = (props) => {
     const { match: { params } } = props
     const applicantId = params.applicantId
-    const {skills, languages, applicants, company, experience, education, loadingApplicants, loadingOpenPositions, loadingUser, loadingCompany, dispatch} = props
+    const {skills, languages, applicants, company, experience, portfolio, education, loadingApplicants, loadingOpenPositions, loadingUser, loadingCompany, dispatch} = props
 
     useEffect(() => {
         dispatch(fetchApplicantExperience(params.applicantId))
         dispatch(fetchApplicantEducation(params.applicantId))
+        dispatch(fetchApplicantPortfolio(params.applicantId))
     }, [params.applicantId, dispatch])
     
     if (loadingUser || loadingCompany || loadingOpenPositions || loadingApplicants) {
@@ -93,6 +94,15 @@ const GenerateCV = (props) => {
                     <Text style={styles.text}>{education[key].year_start} - {education[key].year_end}</Text>
                 </View>
                 ))}
+                <Text style={styles.title}>Portfolio</Text>
+                {Object.keys(portfolio).map((key)=>(
+                <View style={{borderBottom: '1px solid #efefef', paddingBottom: '10px'}}>
+                    <Text style={{...styles.text, ...styles.bold}}>{portfolio[key].title}</Text>
+                    <Text style={{...styles.text, ...styles.bold}}>{portfolio[key].url}</Text>
+                    <Text style={styles.text}>{portfolio[key].description}</Text>
+                    <Text style={styles.text}>{moment(new Date(portfolio[key].date._seconds*1000)).format("DD.MM.YYYY")}</Text>
+                </View>
+                ))}
               </Page>
             </Document>
         )
@@ -126,6 +136,7 @@ export default withRouter(connect((state) => {
         applicants: state.applicants.applicants,
         company: state.company.company,
         experience: state.applicants.experience,
+        portfolio: state.applicants.portfolio,
         education: state.applicants.education,
         loadingApplicants: state.applicants.loadingApplicants,
         loadingOpenPositions: state.openpositions.loadingOpenPositions,
