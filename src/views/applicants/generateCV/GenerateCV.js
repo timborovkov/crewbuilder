@@ -72,8 +72,8 @@ const GenerateCV = (props) => {
                     <Text style={styles.text}>{experience[key].description}</Text>
                     <Text style={styles.text}>
                     {experience[key].current
-                    ? <p>{moment(new Date(experience[key].date_start.seconds*1000)).format("DD.MM.YYYY")} - {"Current"}</p>
-                    : <p>{moment(new Date(experience[key].date_start.seconds*1000)).format("DD.MM.YYYY")} - {moment(new Date(experience[key].date_end.seconds*1000)).format("DD.MM.YYYY")}</p>
+                    ? <p>{moment(new Date(experience[key].date_start._seconds*1000)).format("DD.MM.YYYY")} - {"Current"}</p>
+                    : <p>{moment(new Date(experience[key].date_start._seconds*1000)).format("DD.MM.YYYY")} - {moment(new Date(experience[key].date_end._seconds*1000)).format("DD.MM.YYYY")}</p>
                     }
                     </Text>
                 </View>
@@ -95,7 +95,7 @@ const GenerateCV = (props) => {
                 <h1>{applicant.name}´s CV</h1>
             </Grid>
             <Grid item xs={12}>
-                <PDFViewer style={{width: '100%', minHeight: 1200}}>
+                <PDFViewer style={{width: '100%', minHeight: 1200, borderWidth: 0}}>
                     <TheCV />
                 </PDFViewer>
             </Grid>
