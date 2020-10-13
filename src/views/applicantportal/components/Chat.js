@@ -67,7 +67,10 @@ const Chat = (props) => {
                         : <p style={{margin: 0, fontWeight: 'bold'}}>{"Me:"}</p>
                     }
                     <p style={{margin: 0}}>{messages[key].message}</p>
-                    <p style={{margin: 0, fontSize: 11}}><i>{new Date(messages[key].timestamp._seconds * 1000).toString()}</i></p>
+                    {!messages[key].timestamp.seconds
+                        ? <p style={{margin: 0, fontSize: 11}}><i>{new Date(messages[key].timestamp._seconds * 1000).toString()}</i></p>
+                        : <p style={{margin: 0, fontSize: 11}}><i>{new Date(messages[key].timestamp.seconds * 1000).toString()}</i></p>
+                    }
                 </Paper> 
             })}
             </Grid>
