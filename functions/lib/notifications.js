@@ -32,21 +32,23 @@ exports.newApplicantCreated = (change, context) => {
     console.log("New application from " + applicantId)
 
     admin.firestore().collection("company").doc(change.data().company).collection('emailtemplates').doc('thank_you_for_your_application').get().then((doc) => {
-      msg.subject = doc.data().subject
-      msg.to = change.data().email
-      msg.html = doc.data().content
-      sgMail.send(formatMsg(msg, 'thank_you_for_your_application', {...change.data(), id: applicantId}, change.data().company)).then((error) => {
-        if (error.response) {
-          console.error(error.response.body)
-        }
-        return "success"
-      }).catch((error) => {
-        if (error.response) {
-          console.error(error.response.body)
-        }
-        return "failed"
-      })
-      sendNotificationToCompany()
+      if (!change.data().createdManually) {
+        msg.subject = doc.data().subject
+        msg.to = change.data().email
+        msg.html = doc.data().content
+        sgMail.send(formatMsg(msg, 'thank_you_for_your_application', {...change.data(), id: applicantId}, change.data().company)).then((error) => {
+          if (error.response) {
+            console.error(error.response.body)
+          }
+          return "success"
+        }).catch((error) => {
+          if (error.response) {
+            console.error(error.response.body)
+          }
+          return "failed"
+        })
+        sendNotificationToCompany()
+      }
       return true
     }).catch((error)=>{
       console.error(error)
