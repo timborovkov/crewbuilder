@@ -1,6 +1,6 @@
 import React from 'react'
 
-import { Grid, Button, IconButton } from '@material-ui/core'
+import { Grid, Button, IconButton, Switch, FormGroup, FormControlLabel } from '@material-ui/core'
 import ArrowBack from '@material-ui/icons/ArrowBack'
 
 import { connect } from 'react-redux'
@@ -61,9 +61,22 @@ const AddApplicant = (props) => {
                 <Grid item xs={12}>
                     <Portfolio dispatch={dispatch} new_applicant={new_applicant} new_portfolio={new_portfolio} />
                 </Grid>
+                <Grid item xs={12}>
+                    <FormControlLabel
+                        control={
+                        <Switch
+                            checked={new_applicant.createdManually}
+                            onChange={(e)=>dispatch({type: "NEW_APPLICANT_CHANGE", payload: {createdManually: e.target.checked}})}
+                            color="primary"
+                        />
+                        }
+                        label="Don't send notification email"
+                    />
+                </Grid>
                 <Grid item xs={12} style={{paddingTop:20, paddingBottom: 20}}>
                     <Button variant="contained" color="primary" onClick={()=>{
                         dispatch(createNewApplicant(new_applicant, user))
+                        alert("New applicant created")
                     }}>Create applicant</Button>
                 </Grid>
             </Grid>
