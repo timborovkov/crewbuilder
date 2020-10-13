@@ -1,9 +1,12 @@
 import { applyMiddleware, createStore } from 'redux'
-
-import logger from 'redux-logger'
-import thunk from 'redux-thunk'
 import reducers from './reducers'
+import thunk from 'redux-thunk'
 
-const middleware = applyMiddleware(thunk, logger)
+/*
+// Logger middleware
+import { createLogger } from 'redux-logger'
+*/
+
+const middleware = applyMiddleware(thunk)
 
 export default createStore(reducers, middleware)

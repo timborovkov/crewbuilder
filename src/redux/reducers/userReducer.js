@@ -8,6 +8,7 @@ const initial = {
 }
 
 export default (state=initial, action) => {
+    if (state == undefined ) return initial
     switch (action.type) {
         case "USER_CHANGE": {
             return {...state, user:{...state.user, ...action.payload}, saved: false}
