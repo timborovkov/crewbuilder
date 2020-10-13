@@ -32,7 +32,8 @@ const initial = {
         date_created: new Date(),
         experience: [],
         education: [],
-        portfolio: []
+        portfolio: [],
+        createdManually: false
     },
     new_portfolio: {
         title: "",

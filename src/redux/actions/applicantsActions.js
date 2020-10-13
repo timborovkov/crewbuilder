@@ -165,6 +165,7 @@ export function createNewApplicant(new_applicant, user) {
             position_applied_to: new_applicant.position_applied_to,
             hourly_billing: new_applicant.hourly_billing,
             expected_salary: new_applicant.expected_salary,
+            createdManually: new_applicant.createdManually,
             company: user.company,
             date_created: new Date(),
             portal_password: generatePassword(8)
