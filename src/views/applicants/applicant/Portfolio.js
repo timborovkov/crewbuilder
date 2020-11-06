@@ -13,7 +13,7 @@ const Portfolio = (props) => {
               <CardMedia component="img" alt={portfolio[key].title} height="280" image={portfolio[key].thumbnail} title={portfolio[key].title} />
               <CardContent>
                 <Typography gutterBottom variant="h5" component="h2">{portfolio[key].title}</Typography>
-                <Typography variant="body2" color="textSecondary" component="p">{moment(portfolio[key].date.seconds*1000).format("DD.MM.YYYY")} <br/> {portfolio[key].description}</Typography>
+                <Typography variant="body2" color="textSecondary" component="p">{moment(portfolio[key].date).format("DD.MM.YYYY")} <br/> {portfolio[key].description}</Typography>
               </CardContent>
             </CardActionArea>
             <CardActions>

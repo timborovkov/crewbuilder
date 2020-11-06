@@ -100,7 +100,7 @@ const GenerateCV = (props) => {
                     <Text style={{...styles.text, ...styles.bold}}>{portfolio[key].title}</Text>
                     <Text style={{...styles.text, ...styles.bold}}>{portfolio[key].url}</Text>
                     <Text style={styles.text}>{portfolio[key].description}</Text>
-                    <Text style={styles.text}>{moment(new Date(portfolio[key].date)).format("DD.MM.YYYY")}</Text>
+                    <Text style={styles.text}>{moment(portfolio[key].date).format("DD.MM.YYYY")}</Text>
                 </View>
                 ))}
               </Page>
