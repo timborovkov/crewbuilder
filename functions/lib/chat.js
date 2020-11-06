@@ -64,7 +64,6 @@ exports.sendMessageChat = (data, context) => {
     const companyId = data.company
     const portalPassword = data.portalPassword
     const newMessageContent = data.newMessageContent
-    newMessageContent.timestamp = new Date()
     return admin.firestore().collection("applicants").doc(applicantId).get().then(async (applicantdoc) => {
         const promise = new Promise((resolve, reject) => {
             var theResult = {

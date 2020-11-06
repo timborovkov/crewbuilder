@@ -7,6 +7,8 @@ import { connect } from 'react-redux'
 import { Link, withRouter } from 'react-router-dom'
 import { fetchChat, sendNewMessage, updateMessages } from '../../redux/actions/chatActions'
 
+import moment from 'moment'
+
 const EditApplicant = (props) => {
     const { match: { params } } = props
     const applicantId = params.applicantId
@@ -48,10 +50,7 @@ const EditApplicant = (props) => {
                         : <p style={{margin: 0, fontWeight: 'bold'}}>{applicant.name + ":"}</p>
                     }
                     <p style={{margin: 0}}>{messages[key].message}</p>
-                    {!messages[key].timestamp.seconds
-                        ? <p style={{margin: 0, fontSize: 11}}><i>{new Date(messages[key].timestamp._seconds * 1000).toString()}</i></p>
-                        : <p style={{margin: 0, fontSize: 11}}><i>{new Date(messages[key].timestamp.seconds * 1000).toString()}</i></p>
-                    }
+                    <p style={{margin: 0, fontSize: 11}}><i>{moment(messages[key].timestamp).format("DD.MM.YYYY HH.mm")}</i></p>
                 </Paper> 
             })}
             </Grid>
