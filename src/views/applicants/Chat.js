@@ -58,6 +58,7 @@ const EditApplicant = (props) => {
                 <TextField label="New message" fullWidth style={{marginBottom: 10}} value={newmessage} onChange={(e)=>setNewmessage(e.target.value)} />
                 <Button variant="contained" color="primary" onClick={()=>{
                     dispatch(sendNewMessage(newmessage, applicantId, user.company))
+                    setNewmessage('')
                 }}>Send</Button>
             </Grid>
         </Grid>

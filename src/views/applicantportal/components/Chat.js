@@ -27,12 +27,14 @@ const Chat = (props) => {
     }
     const sendMessage = () => {
         var sendMessageChat = Firebase.functions().httpsCallable('sendMessageChat')
+        var theMessageText = newmessage
+        setNewmessage('')
         sendMessageChat({
             applicantId: applicantId,
             company: companyId, 
             portalPassword: password,
             newMessageContent: {
-                message: newmessage,
+                message: theMessageText,
                 sentByCompany: false,
                 timestamp: moment().toString()
             }
