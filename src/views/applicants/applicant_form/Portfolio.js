@@ -14,11 +14,7 @@ const Portfolio = (props) => {
     const PortfolioTimeWidget = (props) => {
         const {portfolio} = props
         var time = ""
-        if (portfolio.date.seconds) {
-            time = moment(portfolio.date.seconds * 1000).format("DD.MM.YYYY")
-        } else {
-            time = moment(portfolio.date).format("DD.MM.YYYY")
-        }
+        time = moment(portfolio.date).format("DD.MM.YYYY")
         return <Typography variant="body2" color="textSecondary" component="p"><b>{time}</b></Typography>
     }
 
