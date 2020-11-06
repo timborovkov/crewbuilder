@@ -80,8 +80,8 @@ const GenerateCV = (props) => {
                     <Text style={styles.text}>{experience[key].description}</Text>
                     <Text style={styles.text}>
                     {experience[key].current
-                    ? <p>{moment(new Date(experience[key].date_start._seconds*1000)).format("DD.MM.YYYY")} - {"Current"}</p>
-                    : <p>{moment(new Date(experience[key].date_start._seconds*1000)).format("DD.MM.YYYY")} - {moment(new Date(experience[key].date_end._seconds*1000)).format("DD.MM.YYYY")}</p>
+                    ? <p>{moment(new Date(experience[key].date_start.seconds*1000)).format("DD.MM.YYYY")} - {"Current"}</p>
+                    : <p>{moment(new Date(experience[key].date_start.seconds*1000)).format("DD.MM.YYYY")} - {moment(new Date(experience[key].date_end.seconds*1000)).format("DD.MM.YYYY")}</p>
                     }
                     </Text>
                 </View>
@@ -100,7 +100,7 @@ const GenerateCV = (props) => {
                     <Text style={{...styles.text, ...styles.bold}}>{portfolio[key].title}</Text>
                     <Text style={{...styles.text, ...styles.bold}}>{portfolio[key].url}</Text>
                     <Text style={styles.text}>{portfolio[key].description}</Text>
-                    <Text style={styles.text}>{moment(new Date(portfolio[key].date._seconds*1000)).format("DD.MM.YYYY")}</Text>
+                    <Text style={styles.text}>{moment(new Date(portfolio[key].date)).format("DD.MM.YYYY")}</Text>
                 </View>
                 ))}
               </Page>

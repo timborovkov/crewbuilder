@@ -1,4 +1,5 @@
 import Firebase from 'firebase/app'
+import moment from 'moment'
 
 function generatePassword(length) {
     var result           = '';
@@ -27,7 +28,7 @@ export function createNewReview(new_review, applicant, user) {
         const newReview = {
             ...new_review,
             creator: user.name,
-            timestamp: new Date()
+            timestamp: moment().toString()
         }
         Firebase.firestore().collection('applicants').doc(applicant).collection('reviews').add(newReview).then( (doc) => {
             var thePayload = {}

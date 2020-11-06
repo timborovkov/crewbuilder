@@ -1,3 +1,5 @@
+import moment from 'moment'
+
 const initial = {
     applicants: {},
     reviews: {},
@@ -8,7 +10,7 @@ const initial = {
         creator: '',
         note: '',
         rating: 0,
-        timestamp: new Date()
+        timestamp: moment().toString()
     },
     new_applicant: {
         name: '',
@@ -29,7 +31,7 @@ const initial = {
         hourly_billing: 0,
         expected_salary: 0,
         company: '',
-        date_created: new Date(),
+        date_created: moment().toString(),
         experience: [],
         education: [],
         portfolio: [],
@@ -40,13 +42,13 @@ const initial = {
         url: "",
         description: "",
         thumbnail: false,
-        date: new Date()
+        date: moment().toString(),
     },
     new_experience: {
         company: "",
         current: false,
-        date_end: new Date(),
-        date_start: new Date(),
+        date_end: moment().toString(),
+        date_start: moment().toString(),
         description: "",
         location: "",
         position: ""        

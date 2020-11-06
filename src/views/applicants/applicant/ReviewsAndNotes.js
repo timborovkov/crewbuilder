@@ -34,8 +34,8 @@ const ReviewsAndNotes = (props) => {
                     <p><strong>{reviews[key].creator}</strong></p>
                     <h2>{reviews[key].rating} / 10</h2>
                     <p>{reviews[key].note}</p>
-                    <p>{moment(new Date(reviews[key].timestamp.seconds*1000)).format("DD.MM.YYYY HH.mm")}</p>
-                    <Button variant="contained" color="secondary" style={{marginTop: 10}} onClick={()=>dispatch(removeReview(applicantId, key))}>Remove</Button>
+                    <p>{moment(reviews[key].timestamp).format("DD.MM.YYYY HH.mm")}</p>
+                    <Button variant="contained" style={{marginTop: 10}} onClick={()=>dispatch(removeReview(applicantId, key))}>Remove</Button>
                 </Grid>
             </Grid>
         </Paper>
@@ -61,7 +61,6 @@ const ReviewsAndNotes = (props) => {
                 <option key={3} value={3}>{3}</option>
                 <option key={2} value={2}>{2}</option>
                 <option key={1} value={1}>{1}</option>
-                <option key={0} value={0}>{0}</option>
             </TextField>
         </Grid>
         <Grid item xs={12}>
