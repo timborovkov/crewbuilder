@@ -133,8 +133,8 @@ const Overview = (props) => {
                                 <p><strong>{experience[key].position} @ {experience[key].company} in {experience[key].location}</strong></p>
                                 <p>{experience[key].description}</p>
                                 {experience[key].current
-                                ? <p>{moment(new Date(experience[key].date_start.seconds*1000)).format("DD.MM.YYYY")} - {"Current"}</p>
-                                : <p>{moment(new Date(experience[key].date_start.seconds*1000)).format("DD.MM.YYYY")} - {moment(new Date(experience[key].date_end.seconds*1000)).format("DD.MM.YYYY")}</p>
+                                ? <p>{moment(experience[key].date_start).format("DD.MM.YYYY")} - {"Current"}</p>
+                                : <p>{moment(experience[key].date_start).format("DD.MM.YYYY")} - {moment(experience[key].date_end).format("DD.MM.YYYY")}</p>
                                 }
                                 <hr/>
                             </Grid>
