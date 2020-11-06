@@ -1,4 +1,5 @@
 import Firebase from 'firebase/app'
+import moment from 'moment'
 
 export function fetchChat(applicantId, companyId) {
     return function(dispatch) {
@@ -33,7 +34,7 @@ export function sendNewMessage(newmessage, applicantId, companyId) {
         var newMessageContent = {
             message: newmessage,
             sentByCompany: true,
-            timestamp: new Date()
+            timestamp: moment().toString()
         }
         Firebase.firestore().collection("chats").doc(companyId + applicantId).collection("messages").add(newMessageContent).then((event)=>{
             dispatch({type: 'ADD_NEW_MESSAGE', 'payload': {id: event.id, content: newMessageContent}})

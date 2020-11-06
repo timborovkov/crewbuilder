@@ -2,6 +2,8 @@ import React, {useEffect, useState} from 'react'
 import Firebase from 'firebase/app'
 import { Grid, TextField, Paper, Button, CircularProgress } from '@material-ui/core'
 
+import moment from 'moment'
+
 const Chat = (props) => {
     const { password, applicantId, companyId, applicant, company} = props
 
@@ -32,7 +34,7 @@ const Chat = (props) => {
             newMessageContent: {
                 message: newmessage,
                 sentByCompany: false,
-                timestamp: new Date()
+                timestamp: moment().toString()
             }
         }).then(function(result) {
             var data = result.data
@@ -67,10 +69,7 @@ const Chat = (props) => {
                         : <p style={{margin: 0, fontWeight: 'bold'}}>{"Me:"}</p>
                     }
                     <p style={{margin: 0}}>{messages[key].message}</p>
-                    {!messages[key].timestamp.seconds
-                        ? <p style={{margin: 0, fontSize: 11}}><i>{new Date(messages[key].timestamp._seconds * 1000).toString()}</i></p>
-                        : <p style={{margin: 0, fontSize: 11}}><i>{new Date(messages[key].timestamp.seconds * 1000).toString()}</i></p>
-                    }
+                    <p style={{margin: 0, fontSize: 11}}><i>{moment(messages[key].timestamp).format("DD.MM.YYYY HH.mm")}</i></p>
                 </Paper> 
             })}
             </Grid>
