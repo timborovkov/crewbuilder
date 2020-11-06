@@ -12,20 +12,11 @@ const Experience = (props) => {
         const {experience} = props
         var timeStart = ""
         var timeEnd = ""
-        if (experience.date_start.seconds) {
-            timeStart = moment(experience.date_start.seconds * 1000).format("DD.MM.YYYY")
-            if (experience.current) {
-                timeEnd = "Current"
-            } else {
-                timeEnd = moment(experience.date_end.seconds * 1000).format("DD.MM.YYYY")
-            }
+        timeStart = moment(experience.date_start).format("DD.MM.YYYY")
+        if (experience.current) {
+            timeEnd = "Current"
         } else {
-            timeStart = moment(experience.date_start).format("DD.MM.YYYY")
-            if (experience.current) {
-                timeEnd = "Current"
-            } else {
-                timeEnd = moment(experience.date_end).format("DD.MM.YYYY")
-            }
+            timeEnd = moment(experience.date_end).format("DD.MM.YYYY")
         }
         return <p>{timeStart} - {timeEnd}</p>
     }
@@ -59,9 +50,9 @@ const Experience = (props) => {
         <Grid item xs={12}>
             <Grid container spacing={3} style={{paddingTop:0, paddingBottom: 20}} component={Paper}>
                 <Grid item md={6}>
-                    <KeyboardDatePicker fullWidth margin="normal" label="Position start date" format="D.MM.yyyy" value={new_experience.start_date}
+                    <KeyboardDatePicker fullWidth margin="normal" label="Position start date" format="D.MM.yyyy" value={new_experience.date_start}
                     onChange={(date)=>{
-                        if (date !== null) dispatch({type: "NEW_EXPERIENCE_CHANGE", payload: {start_date: date.toString()}})
+                        if (date !== null) dispatch({type: "NEW_EXPERIENCE_CHANGE", payload: {date_start: date.toString()}})
                     }}
                     />
                 </Grid>

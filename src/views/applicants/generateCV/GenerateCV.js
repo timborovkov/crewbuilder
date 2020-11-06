@@ -80,8 +80,8 @@ const GenerateCV = (props) => {
                     <Text style={styles.text}>{experience[key].description}</Text>
                     <Text style={styles.text}>
                     {experience[key].current
-                    ? <p>{moment(new Date(experience[key].date_start.seconds*1000)).format("DD.MM.YYYY")} - {"Current"}</p>
-                    : <p>{moment(new Date(experience[key].date_start.seconds*1000)).format("DD.MM.YYYY")} - {moment(new Date(experience[key].date_end.seconds*1000)).format("DD.MM.YYYY")}</p>
+                    ? <p>{moment(experience[key].date_start).format("DD.MM.YYYY")} - {"Current"}</p>
+                    : <p>{moment(experience[key].date_start).format("DD.MM.YYYY")} - {moment(experience[key].date_end).format("DD.MM.YYYY")}</p>
                     }
                     </Text>
                 </View>
