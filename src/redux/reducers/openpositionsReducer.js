@@ -1,3 +1,5 @@
+import moment from 'moment'
+
 const initial = {
     positions: {},
     new_position: {
@@ -8,8 +10,9 @@ const initial = {
         type: "full-time", // Full-time, part-time, freelance, project
         required_experience: 0,
         skills_required: [],
+        languages_required: [],
         hero_banner: "",
-        release_date: new Date(),
+        release_date: moment().toString(),
         active: true
     },
     loadingOpenPositions: true,
@@ -60,6 +63,15 @@ export default (state=initial, action) => {
                 removeFromArray(new_skills, action.payload.key)
             }
             return {...state, new_position: {...state.new_position, skills_required: new_skills}}
+        }
+        case "NEW_OPENPOSTION_CHANGE_LANGUAGES": {
+            var new_languages = [...state.new_position.languages_required]
+            if (action.payload.checked) {
+                new_languages.push(action.payload.key)
+            } else {
+                removeFromArray(new_languages, action.payload.key)
+            }
+            return {...state, new_position: {...state.new_position, languages_required: new_languages}}
         }
         case "POSITION_UPLOADING_HERO_STATUS": {
             return {...state, uploadingHeroBanner: true}

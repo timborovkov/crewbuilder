@@ -12,6 +12,7 @@ const Overview = (props) => {
 
     const position = props.position
     const skills = props.skills
+    const languages = props.languages
 
     var skills_required = [];
     for (const key in position.skills_required) {
@@ -20,7 +21,14 @@ const Overview = (props) => {
         }
     }
 
-    const release_date = moment(new Date(position.release_date.seconds*1000)).format("DD.MM.YYYY HH.mm");
+    var languages_required = [];
+    for (const key in position.languages_required) {
+        if (position.languages_required.hasOwnProperty(key)) {
+            languages_required.push(<li key={key}>{languages[position.languages_required[key]].title}</li>)
+        }
+    }
+
+    const release_date = moment(position.release_date).format("DD.MM.YYYY HH.mm");
 
     return (<div>
 
@@ -72,6 +80,16 @@ const Overview = (props) => {
                 <TableCell align="right">
                     <ul style={{listStyle: 'none'}}>
                         {skills_required}
+                    </ul>
+                </TableCell>
+            </TableRow>
+            <TableRow>
+                <TableCell component="th" scope="row">
+                    <b>Required languages</b>
+                </TableCell>
+                <TableCell align="right">
+                    <ul style={{listStyle: 'none'}}>
+                        {languages_required}
                     </ul>
                 </TableCell>
             </TableRow>

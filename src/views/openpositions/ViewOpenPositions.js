@@ -12,7 +12,7 @@ import { changeOpenPosition } from '../../redux/actions/openpositionsActions'
 const ViewOpenPositions = (props) => {
     const { match: { params } } = props
     const positionId = params.positionId
-    const {user, positions, applicants, skills, loadingOpenPositions, loadingUser, loadingCompany, hasCompany, dispatch} = props
+    const {user, positions, applicants, skills, languages, loadingOpenPositions, loadingUser, loadingCompany, hasCompany, dispatch} = props
 
     const [tabValue, setTabValue] = useState(0);
     const handleTabChange = (event, newValue) => {
@@ -64,7 +64,7 @@ const ViewOpenPositions = (props) => {
                 </Grid>
                 
                 <Grid item xs={12} hidden={tabValue !== 0}>
-                    <Overview position={position} skills={skills} />
+                    <Overview position={position} skills={skills} languages={languages} />
                 </Grid>
                 <Grid item xs={12} hidden={tabValue !== 1}>
                     <Applicants applicants={applicants} positionId={positionId} />
@@ -84,6 +84,7 @@ export default withRouter(connect((state) => {
         positions: state.openpositions.positions,
         applicants: state.applicants.applicants,
         skills: state.project.skills,
+        languages: state.project.languages,
         loadingOpenPositions: state.openpositions.loadingOpenPositions,
         loadingUser: state.user.loadingUser,
         loadingCompany: state.company.loadingCompany,

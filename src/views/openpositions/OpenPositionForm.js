@@ -5,8 +5,11 @@ import Firebase from 'firebase/app'
 import 'firebase/storage'
 import FileUploader from 'react-firebase-file-uploader'
 
+import PickSkills from './form/PickSkills'
+import PickLanguages from './form/PickLanguages'
+
 const OpenPositionForm = (props) => {
-    const {new_position, skills, uploadingHeroBanner, uploadingHeroBannerStatus, dispatch} = props
+    const {new_position, skills, languages, uploadingHeroBanner, uploadingHeroBannerStatus, dispatch} = props
 
     return (
     <Grid container>
@@ -37,32 +40,7 @@ const OpenPositionForm = (props) => {
         <Grid item xs={12} style={{paddingTop:20}}>
             <TextField label="Required experience in years" fullWidth value={new_position.required_experience} onChange={(e)=>dispatch({type: "NEW_OPENPOSTION_CHANGE", payload: {required_experience: e.target.value}})} />
         </Grid>
-        <Grid item md={6} style={{paddingTop:20}}>
-            <InputLabel>Skills required</InputLabel>
-            <List style={{maxHeight: '300px', overflow: 'auto'}}>
-            {
-                Object.keys(skills).map(key => 
-                    <ListItem key={key} style={{paddingTop: 5, paddingBottom: 5}}>
-                        <ListItemIcon>
-                            <Checkbox
-                                edge="start"
-                                tabIndex={-1}
-                                disableRipple
-                                onChange={(e)=>{
-                                    const checked = e.target.checked
-                                    dispatch({type: "NEW_OPENPOSTION_CHANGE_SKILLS", payload: {key: key, checked: checked}})
-                                }}
-                            />
-                        </ListItemIcon>
-                        <ListItemText
-                            primary={skills[key].title}
-                        />
-                    </ListItem>
-                )
-            }
-            </List>
-        </Grid>
-        <Grid item md={6}>
+        <Grid item xs={12} style={{paddingTop:20}}>
             <center>
                 <img src={new_position.hero_banner ? new_position.hero_banner :  "https://via.placeholder.com/640x360?text=Upload+your+banner"} alt="Open position banner" style={{width:'100%',height:'auto'}} />
             </center>
@@ -87,6 +65,12 @@ const OpenPositionForm = (props) => {
                     }}/>
             </Button>
             { uploadingHeroBanner ? <center><br/><CircularProgress /><br/><LinearProgress variant="determinate" value={uploadingHeroBannerStatus} /></center> : null }
+        </Grid>
+        <Grid item xs={12}>
+            <PickSkills new_position={new_position} skills={skills} dispatch={dispatch} />
+        </Grid>
+        <Grid item xs={12}>
+            <PickLanguages new_position={new_position} languages={languages} dispatch={dispatch} />
         </Grid>
     </Grid>
     )

@@ -9,7 +9,7 @@ import OpenPositionForm from './OpenPositionForm'
 const EditOpenPositions = (props) => {
     const { match: { params } } = props
     const positionId = params.positionId
-    const {user, new_position, skills, loadingUser, loadingCompany, hasCompany, uploadingHeroBanner, uploadingHeroBannerStatus, dispatch} = props
+    const {user, new_position, skills, languages, loadingUser, loadingCompany, hasCompany, uploadingHeroBanner, uploadingHeroBannerStatus, dispatch} = props
 
     useEffect(() => {
         if (!loadingUser && !loadingCompany && hasCompany) {
@@ -35,7 +35,7 @@ const EditOpenPositions = (props) => {
                 <h1>Edit open position</h1>
             </Grid>
             <Grid item xs={12}>
-                <OpenPositionForm new_position={new_position} skills={skills} uploadingHeroBanner={uploadingHeroBanner} uploadingHeroBannerStatus={uploadingHeroBannerStatus} dispatch={dispatch} />
+                <OpenPositionForm new_position={new_position} skills={skills} languages={languages} uploadingHeroBanner={uploadingHeroBanner} uploadingHeroBannerStatus={uploadingHeroBannerStatus} dispatch={dispatch} />
             </Grid>
             <Grid item xs={12}>
                 <Button variant="contained" color="primary" onClick={()=>dispatch(changeOpenPosition(positionId, user, new_position, ()=>{
@@ -58,6 +58,7 @@ export default withRouter(connect((state) => {
         loadingUser: state.user.loadingUser,
         loadingCompany: state.user.loadingCompany,
         hasCompany: state.company.userHasCompany,
-        skills: state.project.skills
+        skills: state.project.skills,
+        languages: state.project.languages
     }
 })(EditOpenPositions))
