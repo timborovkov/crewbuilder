@@ -1,3 +1,5 @@
+import moment from 'moment'
+
 const initial = {
     projects: {},
     new_project: {
@@ -6,8 +8,8 @@ const initial = {
         hourly_billing: 0,
         hours_per_month: 0,
         required_experience: 0,
-        start_date: new Date(),
-        end_date: new Date(),
+        start_date: moment().toString(),
+        end_date: moment().toString(),
         skills_required: [],
         languages_required: [],
         applicants_assigned: [],

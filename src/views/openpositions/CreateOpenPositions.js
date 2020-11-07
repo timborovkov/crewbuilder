@@ -7,7 +7,7 @@ import { createOpenPosition } from '../../redux/actions/openpositionsActions'
 import OpenPositionForm from './OpenPositionForm'
 
 const CreateOpenPositions = (props) => {
-    var {user, new_position, skills, loadingUser, loadingCompany, hasCompany, uploadingHeroBanner, uploadingHeroBannerStatus, dispatch} = props
+    var {user, new_position, skills, languages, loadingUser, loadingCompany, hasCompany, uploadingHeroBanner, uploadingHeroBannerStatus, dispatch} = props
 
     if (loadingUser || loadingCompany) {
         return <h1>Loading...</h1>
@@ -27,7 +27,7 @@ const CreateOpenPositions = (props) => {
                     <h1>Create open position</h1>
                 </Grid>
                 <Grid item xs={12}>
-                    <OpenPositionForm new_position={new_position} skills={skills} uploadingHeroBanner={uploadingHeroBanner} uploadingHeroBannerStatus={uploadingHeroBannerStatus} dispatch={dispatch} />
+                    <OpenPositionForm new_position={new_position} skills={skills} languages={languages} uploadingHeroBanner={uploadingHeroBanner} uploadingHeroBannerStatus={uploadingHeroBannerStatus} dispatch={dispatch} />
                 </Grid>
                 <Grid item xs={12}>
                     <Button variant="contained" color="primary" onClick={()=>dispatch(createOpenPosition(new_position, user))}>Create</Button>
@@ -50,6 +50,7 @@ export default withRouter(connect((state) => {
         loadingUser: state.user.loadingUser,
         loadingCompany: state.user.loadingCompany,
         hasCompany: state.company.userHasCompany,
-        skills: state.project.skills
+        skills: state.project.skills,
+        languages: state.project.languages
     }
 })(CreateOpenPositions))
