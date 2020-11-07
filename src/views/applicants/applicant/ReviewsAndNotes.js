@@ -24,7 +24,11 @@ const ReviewsAndNotes = (props) => {
     <Grid container>
         <Grid item xs={12}>
             <h1>Reviews and notes</h1>
-            <h2>Average rating: {averageRating} / 10</h2>
+            {averageRating > 0 && 
+                <h2>
+                    Average rating: {averageRating} / 10
+                </h2>
+            }
         </Grid>
         <Grid item xs={12}>
         {Object.keys(reviews).map((key)=>(
