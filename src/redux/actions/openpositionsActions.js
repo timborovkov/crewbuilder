@@ -1,11 +1,13 @@
 import Firebase from 'firebase/app'
+import moment from 'moment'
 
 export function createOpenPosition(position, user) {
     return function(dispatch) {
-        Firebase.firestore().collection('company').doc(user.company).collection('openpositions').add(position).then( (doc) => {
+        var the_position = {...position, release_date: moment().toString()}
+        Firebase.firestore().collection('company').doc(user.company).collection('openpositions').add(the_position).then( (doc) => {
             dispatch({type: 'OPENPOSTIONS_ADD', payload: {
                 key: doc.id,
-                position: position
+                position: the_position
             }});
             alert("New open position added")
         }).catch( error => {
@@ -16,8 +18,9 @@ export function createOpenPosition(position, user) {
 
 export function changeOpenPosition(positionId, user, payload, callback) {
     return function(dispatch) {
-        Firebase.firestore().collection('company').doc(user.company).collection('openpositions').doc(positionId).update(payload).then(()=>{
-            dispatch({type: "OPENPOSITION_CHANGE", payload: {positionId: positionId, content: payload}})
+        var the_position = {...payload, release_date: moment().toString()}
+        Firebase.firestore().collection('company').doc(user.company).collection('openpositions').doc(positionId).update(the_position).then(()=>{
+            dispatch({type: "OPENPOSITION_CHANGE", payload: {positionId: positionId, content: the_position}})
             callback()
         })
     }
