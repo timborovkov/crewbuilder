@@ -56,7 +56,14 @@ const Overview = (props) => {
                 <TableCell component="th" scope="row">
                     <b>Timeline</b>
                 </TableCell>
-                <TableCell align="right">{moment(project.start_date).format("DD.MM.YYYY")} - {moment(project.end_date).format("DD.MM.YYYY")}</TableCell>
+                <TableCell align="right">
+                    {moment(project.start_date).format("DD.MM.YYYY")} 
+                    - 
+                    {!project.no_end_date
+                        ? moment(project.end_date).format("DD.MM.YYYY")
+                        : "no end date"
+                    }
+                </TableCell>
             </TableRow>
             <TableRow>
                 <TableCell component="th" scope="row">
