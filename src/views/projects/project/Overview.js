@@ -78,6 +78,14 @@ const Overview = (props) => {
                     </ul>
                 </TableCell>
             </TableRow>
+            <TableRow>
+                <TableCell component="th" scope="row">
+                    <b>Required experience</b>
+                </TableCell>
+                <TableCell align="right">
+                    {project.required_experience} years
+                </TableCell>
+            </TableRow>
         </TableBody>
       </Table>
     </TableContainer>
