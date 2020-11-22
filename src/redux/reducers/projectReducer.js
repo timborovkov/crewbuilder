@@ -10,6 +10,7 @@ const initial = {
         required_experience: 0,
         start_date: moment().toString(),
         end_date: moment().toString(),
+        no_end_date: false,
         skills_required: [],
         languages_required: [],
         applicants_assigned: [],
