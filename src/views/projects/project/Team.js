@@ -8,7 +8,10 @@ import {
   TableRow,
   Paper,
   Button,
+  IconButton
 } from "@material-ui/core";
+
+import DeleteIcon from '@material-ui/icons/Delete';
 
 function MatchPercent(props) {
   var { project, applicant } = props;
@@ -68,18 +71,19 @@ const Team = (props) => {
                     </b>
                   </TableCell>
                   <TableCell align="right">
-                    <p style={{ display: "inline" }}>
-                      {project.required_experience <
-                      applicants[applicant].experience_in_years
-                        ? "Has enough experience."
-                        : "Not enough experience."}
-                    </p>
                     <p style={{ display: "inline", marginLeft: 10 }}>
                       Match:{" "}
                       <MatchPercent
                         applicant={applicants[applicant]}
                         project={project}
                       />
+                      {" "}
+                    </p>
+                    <p style={{ display: "inline" }}>
+                      {project.required_experience <=
+                      applicants[applicant].experience_in_years
+                        ? "Has enough experience."
+                        : "Not enough experience."}
                     </p>
                     <Button
                       href={"/applicants/" + applicant}
@@ -89,6 +93,9 @@ const Team = (props) => {
                     >
                       View
                     </Button>
+                    <IconButton aria-label="delete" style={{ marginLeft: 10 }}>
+                        <DeleteIcon />
+                    </IconButton>
                   </TableCell>
                 </TableRow>
               ))}
