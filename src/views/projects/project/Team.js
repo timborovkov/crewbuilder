@@ -42,14 +42,10 @@ function MatchPercent(props) {
 }
 
 const Team = (props) => {
-  var {
+  const {
     applicants,
     project,
     loadingApplicants,
-    loadingOpenPositions,
-    loadingUser,
-    loadingCompany,
-    dispatch,
   } = props;
 
   if (loadingApplicants) {
@@ -66,7 +62,7 @@ const Team = (props) => {
                   <TableCell component="th" scope="row">
                     <b>
                       {applicants[applicant]
-                        ? applicants[applicant]["name"]
+                        ? <div>{applicants[applicant]["name"]} <br/> {applicants[applicant]["hourly_billing"] + " € / h VAT 0%"}</div>
                         : "undefined"}
                     </b>
                   </TableCell>
