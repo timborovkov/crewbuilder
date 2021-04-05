@@ -37,8 +37,10 @@ const Overview = (props) => {
     var averageCostPerHour = 0;
     const amountOfApplicants = project.applicants_assigned.length;
     project.applicants_assigned.map((applicant, i) => {
-        averageCostPerHour = averageCostPerHour + parseInt(applicants[applicant].hourly_billing);
-    })
+      averageCostPerHour =
+        averageCostPerHour + parseInt(applicants[applicant].hourly_billing);
+      return true;
+    });
     averageCostPerHour = Math.round(averageCostPerHour / amountOfApplicants);
     return (
       <div>
@@ -86,7 +88,9 @@ const Overview = (props) => {
                   <b>Estimated monthly profit</b>
                 </TableCell>
                 <TableCell align="right">
-                  {project.hourly_billing * project.hours_per_month - averageCostPerHour * project.hours_per_month} € VAT 0%
+                  {project.hourly_billing * project.hours_per_month -
+                    averageCostPerHour * project.hours_per_month}{" "}
+                  € VAT 0%
                 </TableCell>
               </TableRow>
               <TableRow>

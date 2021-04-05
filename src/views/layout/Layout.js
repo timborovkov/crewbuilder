@@ -1,61 +1,58 @@
-import React from 'react'
+import React from "react";
 
-import {
-  HomeLink,
-} from '../../styles/links'
-import Button from '@material-ui/core/Button';
+import { HomeLink } from "../../styles/links";
+import Button from "@material-ui/core/Button";
 
-import PropTypes from 'prop-types';
-import AppBar from '@material-ui/core/AppBar';
-import CssBaseline from '@material-ui/core/CssBaseline';
-import Drawer from '@material-ui/core/Drawer';
-import Hidden from '@material-ui/core/Hidden';
-import List from '@material-ui/core/List';
-import ListItem from '@material-ui/core/ListItem';
-import ListItemText from '@material-ui/core/ListItemText';
-import Toolbar from '@material-ui/core/Toolbar';
-import { makeStyles, useTheme } from '@material-ui/core/styles';
+import PropTypes from "prop-types";
+import AppBar from "@material-ui/core/AppBar";
+import CssBaseline from "@material-ui/core/CssBaseline";
+import Drawer from "@material-ui/core/Drawer";
+import Hidden from "@material-ui/core/Hidden";
+import List from "@material-ui/core/List";
+import ListItem from "@material-ui/core/ListItem";
+import ListItemText from "@material-ui/core/ListItemText";
+import Toolbar from "@material-ui/core/Toolbar";
+import { makeStyles, useTheme } from "@material-ui/core/styles";
 
-import AccountCircle from '@material-ui/icons/AccountCircle';
-import ListItemIcon from '@material-ui/core/ListItemIcon';
-import IconButton from '@material-ui/core/IconButton';
-import MenuIcon from '@material-ui/icons/Menu';
+import AccountCircle from "@material-ui/icons/AccountCircle";
+import ListItemIcon from "@material-ui/core/ListItemIcon";
+import IconButton from "@material-ui/core/IconButton";
+import MenuIcon from "@material-ui/icons/Menu";
 
-import HomeIcon from '@material-ui/icons/Home';
-import PeopleIcon from '@material-ui/icons/People';
-import FolderIcon from '@material-ui/icons/Folder';
-import WebIcon from '@material-ui/icons/Web';
-import BusinessCenterIcon from '@material-ui/icons/BusinessCenter';
-import ShareIcon from '@material-ui/icons/Share';
-import ContactMailIcon from '@material-ui/icons/ContactMail';
+import HomeIcon from "@material-ui/icons/Home";
+import PeopleIcon from "@material-ui/icons/People";
+import FolderIcon from "@material-ui/icons/Folder";
+import WebIcon from "@material-ui/icons/Web";
+import BusinessCenterIcon from "@material-ui/icons/BusinessCenter";
+import ContactMailIcon from "@material-ui/icons/ContactMail";
 
-import { Link, withRouter } from 'react-router-dom'
+import { Link, withRouter } from "react-router-dom";
 
-import { connect } from 'react-redux'
-import { loginUser } from '../../redux/actions/userActions'
+import { connect } from "react-redux";
+import { loginUser } from "../../redux/actions/userActions";
 
 const drawerWidth = 240;
 
 const useStyles = makeStyles((theme) => ({
   root: {
-    display: 'flex',
+    display: "flex",
   },
   drawer: {
-    [theme.breakpoints.up('sm')]: {
+    [theme.breakpoints.up("sm")]: {
       width: drawerWidth,
       flexShrink: 0,
     },
   },
   appBar: {
-    [theme.breakpoints.up('sm')]: {
+    [theme.breakpoints.up("sm")]: {
       width: `calc(100% - ${drawerWidth}px)`,
       marginLeft: drawerWidth,
     },
   },
   menuButton: {
     marginRight: theme.spacing(2),
-    [theme.breakpoints.up('sm')]: {
-      display: 'none',
+    [theme.breakpoints.up("sm")]: {
+      display: "none",
     },
   },
   // necessary for content to be below app bar
@@ -70,7 +67,6 @@ const useStyles = makeStyles((theme) => ({
 }));
 
 function Layout(props) {
-
   const { window, children, signedIn, dispatch } = props;
 
   const classes = useStyles();
@@ -86,42 +82,72 @@ function Layout(props) {
       <div className={classes.toolbar} />
       <List>
         <ListItem button key="Home" component={Link} to="/">
-          <ListItemIcon><HomeIcon /></ListItemIcon>
+          <ListItemIcon>
+            <HomeIcon />
+          </ListItemIcon>
           <ListItemText primary="Home" />
         </ListItem>
-        {signedIn
-            ? <div>
-                <ListItem button key="Projects" component={Link} to="/projects">
-                  <ListItemIcon><FolderIcon /></ListItemIcon>
-                  <ListItemText primary="Projects" />
-                </ListItem>
-                <ListItem button key="My Company" component={Link} to="/mycompany">
-                  <ListItemIcon><BusinessCenterIcon /></ListItemIcon>
-                  <ListItemText primary="My Company" />
-                </ListItem>
-                <ListItem button key="Open positions" component={Link} to="/openpositions">
-                  <ListItemIcon><ContactMailIcon /></ListItemIcon>
-                  <ListItemText primary="Open positions" />
-                </ListItem>
-                <ListItem button key="Team" component={Link} to="/applicants">
-                  <ListItemIcon><PeopleIcon /></ListItemIcon>
-                  <ListItemText primary="Team" />
-                </ListItem>
-                <ListItem button key="Landing page" component={Link} to="/landingpage">
-                  <ListItemIcon><WebIcon /></ListItemIcon>
-                  <ListItemText primary="Landing page" />
-                </ListItem>
-              </div>
-            : <ListItem button key="Login with Google" onClick={()=>dispatch(loginUser())}>
-                <ListItemIcon><AccountCircle /></ListItemIcon>
-                <ListItemText primary="Login with Google" />
-              </ListItem>
-        }
+        {signedIn ? (
+          <div>
+            <ListItem button key="Projects" component={Link} to="/projects">
+              <ListItemIcon>
+                <FolderIcon />
+              </ListItemIcon>
+              <ListItemText primary="Projects" />
+            </ListItem>
+            <ListItem button key="My Company" component={Link} to="/mycompany">
+              <ListItemIcon>
+                <BusinessCenterIcon />
+              </ListItemIcon>
+              <ListItemText primary="My Company" />
+            </ListItem>
+            <ListItem
+              button
+              key="Open positions"
+              component={Link}
+              to="/openpositions"
+            >
+              <ListItemIcon>
+                <ContactMailIcon />
+              </ListItemIcon>
+              <ListItemText primary="Open positions" />
+            </ListItem>
+            <ListItem button key="Team" component={Link} to="/applicants">
+              <ListItemIcon>
+                <PeopleIcon />
+              </ListItemIcon>
+              <ListItemText primary="Team" />
+            </ListItem>
+            <ListItem
+              button
+              key="Landing page"
+              component={Link}
+              to="/landingpage"
+            >
+              <ListItemIcon>
+                <WebIcon />
+              </ListItemIcon>
+              <ListItemText primary="Landing page" />
+            </ListItem>
+          </div>
+        ) : (
+          <ListItem
+            button
+            key="Login with Google"
+            onClick={() => dispatch(loginUser())}
+          >
+            <ListItemIcon>
+              <AccountCircle />
+            </ListItemIcon>
+            <ListItemText primary="Login with Google" />
+          </ListItem>
+        )}
       </List>
     </div>
   );
 
-  const container = window !== undefined ? () => window().document.body : undefined;
+  const container =
+    window !== undefined ? () => window().document.body : undefined;
 
   return (
     <div className={classes.root}>
@@ -137,15 +163,17 @@ function Layout(props) {
           >
             <MenuIcon />
           </IconButton>
-          <HomeLink to="/">
-            Crewbuilder
-          </HomeLink>
-          <div style={{position:"absolute",right:0}}>
-            {
-              signedIn
-              ? <Button color="inherit" to={`/account`} component={Link}><AccountCircle/></Button>
-              : <Button color="inherit" onClick={()=>dispatch(loginUser())}><AccountCircle/></Button>
-            }
+          <HomeLink to="/">Crewbuilder</HomeLink>
+          <div style={{ position: "absolute", right: 0 }}>
+            {signedIn ? (
+              <Button color="inherit" to={`/account`} component={Link}>
+                <AccountCircle />
+              </Button>
+            ) : (
+              <Button color="inherit" onClick={() => dispatch(loginUser())}>
+                <AccountCircle />
+              </Button>
+            )}
           </div>
         </Toolbar>
       </AppBar>
@@ -155,7 +183,7 @@ function Layout(props) {
           <Drawer
             container={container}
             variant="temporary"
-            anchor={theme.direction === 'rtl' ? 'right' : 'left'}
+            anchor={theme.direction === "rtl" ? "right" : "left"}
             open={mobileOpen}
             onClose={handleDrawerToggle}
             classes={{
@@ -199,9 +227,10 @@ Layout.propTypes = {
   window: PropTypes.func,
 };
 
-
-export default withRouter(connect((state) => {
-  return {
-    signedIn: state.user.userSignedIn,
-  }
-})(Layout))
+export default withRouter(
+  connect((state) => {
+    return {
+      signedIn: state.user.userSignedIn,
+    };
+  })(Layout)
+);
