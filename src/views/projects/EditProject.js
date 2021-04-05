@@ -6,7 +6,7 @@ import ArrowBack from '@material-ui/icons/ArrowBack'
 import { connect } from 'react-redux'
 import { Link, withRouter } from 'react-router-dom'
 
-import {setProjectToEdit, editProject} from '../../redux/actions/projectActions'
+import {editProject} from '../../redux/actions/projectActions'
 
 import BasicInfo from './project_form/BasicInfo'
 import StartEnd from './project_form/StartEnd'
