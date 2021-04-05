@@ -69,7 +69,7 @@ const ViewProject = (props) => {
                         <OverviewView project={project} skills={skills} languages={languages} dispatch={dispatch} />
                     </Grid>
                     <Grid item xs={12} hidden={tabValue !== 1}>
-                        <TeamView project={project} dispatch={dispatch} />
+                        <TeamView projectId={projectId} project={project} user={user} dispatch={dispatch} />
                     </Grid>
                     <Grid item xs={12} hidden={tabValue !== 2}>
                         <TasksView project={project} dispatch={dispatch} />

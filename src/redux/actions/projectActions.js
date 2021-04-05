@@ -42,3 +42,49 @@ export function editProject(new_project, projectId, user) {
         })
     }
 }
+
+export function addApplicantToProject(user, projectId, project, applicantId) {
+    return function(dispatch) {
+        var new_applicants_assigned = project.applicants_assigned;
+        new_applicants_assigned.push(applicantId);
+
+        var new_project = {
+            ...project,
+            applicants_assigned: new_applicants_assigned
+        }
+
+        Firebase.firestore().collection('company').doc(user.company).collection('projects').doc(projectId).set(new_project).then( (doc) => {
+            dispatch({type: 'UPDATE_PROJECT', payload: {
+                projectId: projectId,
+                new_project: new_project
+            }})
+        }).catch( error => {
+            alert(`Whoops, couldn't create the project: ${error.message}`)
+        })
+    }
+}
+
+export function removeApplicantFromProject(user, projectId, project, applicantId) {
+    return function(dispatch) {
+        var new_applicants_assigned = project.applicants_assigned;
+
+        var index = new_applicants_assigned.indexOf(applicantId);
+        if (index !== -1) {
+            new_applicants_assigned.splice(index, 1);
+        }
+
+        var new_project = {
+            ...project,
+            applicants_assigned: new_applicants_assigned
+        }
+
+        Firebase.firestore().collection('company').doc(user.company).collection('projects').doc(projectId).set(new_project).then( (doc) => {
+            dispatch({type: 'UPDATE_PROJECT', payload: {
+                projectId: projectId,
+                new_project: new_project
+            }})
+        }).catch( error => {
+            alert(`Whoops, couldn't create the project: ${error.message}`)
+        })
+    }
+}
