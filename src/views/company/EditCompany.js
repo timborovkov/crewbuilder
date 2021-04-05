@@ -22,7 +22,7 @@ const EditCompany = (props) => {
     return (
         <Grid container spacing={3} style={{maxWidth: 800, paddingBottom: 100, marginLeft: 'auto', marginRight: 'auto'}}>
             <Grid item xs={12}>
-                <h2>Edit company</h2> 
+                <h1>Edit company</h1> 
                 <Button variant="contained" color="primary" to={'/mycompany/emailtemplates'} component={Link}>Edit email templates</Button>
             </Grid>
             <Grid item xs={12}>
