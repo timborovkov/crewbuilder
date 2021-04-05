@@ -114,16 +114,7 @@ const Team = (props) => {
 
   return (
     <>
-      <Grid
-        container
-        spacing={3}
-        style={{
-          maxWidth: 800,
-          paddingBottom: 100,
-          marginLeft: "auto",
-          marginRight: "auto",
-        }}
-      >
+      <Grid container>
         <Grid item xs={7}>
           <h3>Assigned team</h3>
         </Grid>
