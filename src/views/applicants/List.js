@@ -19,10 +19,7 @@ const ApplicantList = ({applicants}) => {
       container
       spacing={3}
       style={{
-        maxWidth: 800,
-        paddingBottom: 100,
-        marginLeft: "auto",
-        marginRight: "auto",
+        paddingBottom: 100
       }}
     >
       <Grid item xs={12}>
