@@ -61,7 +61,6 @@ const ViewApplicant = (props) => {
                             <Tab label="Overview" id="overview" aria-controls="overview" />
                             <Tab label="Reviewes" id="reviewes_notes" aria-controls="reviewes_notes" />
                             <Tab label="Portfolio" id="portfolio" aria-controls="portfolio" />
-                            <Tab label="Contracts" id="contracts" aria-controls="contracts" />
                         </Tabs>
                     </AppBar>
                 </Grid>
@@ -73,15 +72,6 @@ const ViewApplicant = (props) => {
                 </Grid>
                 <Grid item xs={12} hidden={tabValue !== 2}>
                     <Portfolio portfolio={portfolio} />
-                </Grid>
-                <Grid item xs={12} hidden={tabValue !== 3}>
-                    <h1>Contracts</h1>
-                    <ul>
-                        <li>NDA</li>
-                        <li>Työsopimus</li>
-                        <li>Puitesopimus</li>
-                        <li>Toimeeksiantosopimus</li>
-                    </ul>
                 </Grid>
             </Grid>
             </div>

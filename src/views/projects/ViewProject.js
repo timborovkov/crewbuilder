@@ -12,8 +12,6 @@ import Tab from '@material-ui/core/Tab'
 
 import OverviewView from './project/Overview'
 import TeamView from './project/Team'
-import TasksView from './project/Tasks'
-import ReportsView from './project/Reports'
 
 import { connect } from 'react-redux'
 import { Link, withRouter } from 'react-router-dom'
@@ -59,8 +57,6 @@ const ViewProject = (props) => {
                             <Tabs value={tabValue} onChange={handleTabChange} aria-label="project tabs">
                                 <Tab label="Overview" id="overview" aria-controls="overview" />
                                 <Tab label="Team" id="team" aria-controls="team" />
-                                <Tab label="Tasks" id="tasks" aria-controls="tasks" />
-                                <Tab label="Reports" id="reports" aria-controls="reports" />
                             </Tabs>
                         </AppBar>
                     </Grid>
@@ -70,12 +66,6 @@ const ViewProject = (props) => {
                     </Grid>
                     <Grid item xs={12} hidden={tabValue !== 1}>
                         <TeamView projectId={projectId} project={project} user={user} dispatch={dispatch} />
-                    </Grid>
-                    <Grid item xs={12} hidden={tabValue !== 2}>
-                        <TasksView project={project} dispatch={dispatch} />
-                    </Grid>
-                    <Grid item xs={12} hidden={tabValue !== 3}>
-                        <ReportsView project={project} dispatch={dispatch} />
                     </Grid>
                 </Grid>
                 </div>
