@@ -12,6 +12,7 @@ const AddCompany = (props) => {
     return (
     <Grid container spacing={3} style={{maxWidth: 800, paddingBottom: 100, marginLeft: 'auto', marginRight: 'auto'}}>
         <Grid item xs={12}>
+            <h1>Create company</h1>
             <h2>You are not yet member of any company, get started by creating a new one.</h2>
         </Grid>
         <Grid item xs={12}>
