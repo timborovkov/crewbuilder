@@ -103,9 +103,9 @@ function Layout(props) {
                   <ListItemIcon><ContactMailIcon /></ListItemIcon>
                   <ListItemText primary="Open positions" />
                 </ListItem>
-                <ListItem button key="Applicants" component={Link} to="/applicants">
+                <ListItem button key="Team" component={Link} to="/applicants">
                   <ListItemIcon><PeopleIcon /></ListItemIcon>
-                  <ListItemText primary="Applicants" />
+                  <ListItemText primary="Team" />
                 </ListItem>
                 <ListItem button key="Landing page" component={Link} to="/landingpage">
                   <ListItemIcon><WebIcon /></ListItemIcon>

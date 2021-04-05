@@ -45,7 +45,7 @@ const Applicants = (props) => {
           }}
         >
           <Grid item xs={7}>
-            <h1>Applicants</h1>
+            <h1>Team</h1>
           </Grid>
           <Grid item xs={5}>
             <Fab
