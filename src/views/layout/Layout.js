@@ -111,10 +111,6 @@ function Layout(props) {
                   <ListItemIcon><WebIcon /></ListItemIcon>
                   <ListItemText primary="Landing page" />
                 </ListItem>
-                <ListItem button key="Promote listings" component={Link} to="/promote">
-                  <ListItemIcon><ShareIcon /></ListItemIcon>
-                  <ListItemText primary="Promote listings" />
-                </ListItem>
               </div>
             : <ListItem button key="Login with Google" onClick={()=>dispatch(loginUser())}>
                 <ListItemIcon><AccountCircle /></ListItemIcon>

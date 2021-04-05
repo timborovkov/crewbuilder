@@ -27,8 +27,6 @@ import Chat from './applicants/Chat'
 
 import LandingPage from './landingpage/LandingPage'
 
-import ComingSoon from './comingsoon/ComingSoon'
-
 import Error from './misc/Error'
 
 const Routes = () => (
@@ -58,7 +56,6 @@ const Routes = () => (
 
     <Route exact path="/landingpage" component={LandingPage} />
 
-    <Route exact path="/promote" component={ComingSoon} />
     <Route path="/account" component={Account} />
 
     <Route component={Error} />
