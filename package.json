@@ -11,7 +11,7 @@
     "@material-ui/pickers": "^3.2.10",
     "@react-pdf/renderer": "^2.0.0-beta.6",
     "@tinymce/tinymce-react": "^3.6.0",
-    "axios": "^0.19.2",
+    "axios": "^0.21.1",
     "firebase": "^8.1.2",
     "html-react-parser": "^0.13.0",
     "material-ui-color-picker": "^3.5.1",
