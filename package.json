@@ -13,6 +13,7 @@
     "@tinymce/tinymce-react": "^3.6.0",
     "axios": "^0.21.1",
     "chart.js": "^2.9.4",
+    "file-saver": "^2.0.5",
     "firebase": "^8.1.2",
     "html-react-parser": "^0.13.0",
     "material-ui-color-picker": "^3.5.1",
@@ -33,7 +34,8 @@
     "redux-logger": "^3.0.6",
     "redux-thunk": "^2.3.0",
     "slugify": "^1.4.6",
-    "styled-components": "^3.4.10"
+    "styled-components": "^3.4.10",
+    "xlsx": "^0.16.9"
   },
   "scripts": {
     "start": "sh -ac '. ./.env.dev;   firebase use dev   && react-scripts start'",

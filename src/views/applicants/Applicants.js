@@ -6,6 +6,7 @@ import { Link, withRouter } from "react-router-dom";
 import ApplicantBoard from "./Board";
 import ApplicantList from "./List";
 import ApplicantFilters from "./ApplicantFilters";
+import ExportCSV from './export/exportButton';
 
 const Applicants = (props) => {
   var {
@@ -47,7 +48,12 @@ const Applicants = (props) => {
           <Grid item xs={7}>
             <h1>Team</h1>
           </Grid>
-          <Grid item xs={5}>
+          <Grid item xs={3}>
+            <div style={{ float: "right", marginTop: 20 }}>
+              <ExportCSV csvData={applicants} />
+            </div>
+          </Grid>
+          <Grid item xs={2}>
             <Fab
               color="primary"
               aria-label="add"
