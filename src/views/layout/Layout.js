@@ -95,11 +95,11 @@ function Layout(props) {
               </ListItemIcon>
               <ListItemText primary="Projects" />
             </ListItem>
-            <ListItem button key="My Company" component={Link} to="/mycompany">
+            <ListItem button key="Team" component={Link} to="/applicants">
               <ListItemIcon>
-                <BusinessCenterIcon />
+                <PeopleIcon />
               </ListItemIcon>
-              <ListItemText primary="My Company" />
+              <ListItemText primary="Team" />
             </ListItem>
             <ListItem
               button
@@ -112,11 +112,11 @@ function Layout(props) {
               </ListItemIcon>
               <ListItemText primary="Open positions" />
             </ListItem>
-            <ListItem button key="Team" component={Link} to="/applicants">
+            <ListItem button key="My Company" component={Link} to="/mycompany">
               <ListItemIcon>
-                <PeopleIcon />
+                <BusinessCenterIcon />
               </ListItemIcon>
-              <ListItemText primary="Team" />
+              <ListItemText primary="My Company" />
             </ListItem>
             <ListItem
               button
