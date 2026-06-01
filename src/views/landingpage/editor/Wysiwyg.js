@@ -13,7 +13,7 @@ const Wysiwyg = (props) => {
     <div>
         <h2>Recruitment page content</h2>
         <Editor
-         apiKey="TINYMCE_API_KEY_REMOVED"
+         apiKey={process.env.REACT_APP_TINYMCE_API_KEY}
          value={landingpage.content}
          init={{
            height: 500,

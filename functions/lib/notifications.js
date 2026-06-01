@@ -1,11 +1,12 @@
 const admin = require('firebase-admin')
+const functions = require('firebase-functions')
 const sgMail = require('@sendgrid/mail')
 
-sgMail.setApiKey('SENDGRID_API_KEY_REMOVED')
+sgMail.setApiKey(functions.config().sendgrid.key)
 const msg = {
   to: '',
-  replyTo: 'reply-to@example.com',
-  from: 'noreply@example.com',
+  replyTo: functions.config().sendgrid.reply_to,
+  from: functions.config().sendgrid.from,
   subject: '',
   html: ''
 }

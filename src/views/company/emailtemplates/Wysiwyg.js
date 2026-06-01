@@ -20,7 +20,7 @@ const Wysiwyg = (props) => {
         <h2 style={{marginTop: '40px', marginBottom: '10px'}}>{title}</h2>
         <TextField label="Email subject line" fullWidth style={{marginBottom: '10px'}} value={emailtemplates[templateId].subject} onChange={(e)=>handleSubjectChange(e.target.value)}/>
         <Editor
-         apiKey="TINYMCE_API_KEY_REMOVED"
+         apiKey={process.env.REACT_APP_TINYMCE_API_KEY}
          value={emailtemplates[templateId].content}
          init={{
            height: 500,
